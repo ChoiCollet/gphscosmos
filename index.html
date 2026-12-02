@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPHScosmos · 김포호수고 물리지구 동아리 코스모스</title>
+<meta name="description" content="김포호수고등학교 물리지구 동아리 코스모스(GPHScosmos)의 프로젝트 모음. 엔진 고카트 3D 조립 가이드처럼 직접 만들고 측정한 물리공학 작업을 웹에 기록해요.">
+<link rel="canonical" href="https://gphscosmos.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPHScosmos">
+<meta property="og:title" content="GPHScosmos · 김포호수고 물리지구 동아리 코스모스">
+<meta property="og:description" content="김포호수고등학교 물리지구 동아리 코스모스(GPHScosmos)의 프로젝트 모음. 엔진 고카트 3D 조립 가이드처럼 직접 만들고 측정한 물리공학 작업을 웹에 기록해요.">
+<meta property="og:url" content="https://gphscosmos.pages.dev/">
+<meta property="og:image" content="https://gphscosmos.pages.dev/assets/img/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d23369">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-h"><div class="wrap">
+  <a class="brand" href="" aria-label="GPHScosmos 홈"><img src="assets/img/logo.svg" alt="" width="34" height="34"><b>GPHS</b><span>cosmos</span></a>
+  <nav class="site-nav" aria-label="사이트 메뉴"><a href="./#projects-sec">프로젝트</a><a href="about.html">소개</a><a href="contact.html">문의</a></nav>
+</div></header>
+<main id="main">
+<style>
+.hero{padding:clamp(28px,6vw,80px) 0 clamp(20px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.orbit{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
+.orbit svg{width:100%;height:100%;display:block}
+.orbit .spin{transform-origin:50% 50%;animation:sp 60s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.what{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
+.what div{background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:18px}
+.what b{display:block;font-size:18px;margin-bottom:4px}.what p{margin:0;color:var(--c-mute);font-size:15px}
+.band-s{background:var(--c-ink);color:var(--c-bg);border-radius:22px;padding:clamp(22px,4vw,40px)}
+.band-s .h2{color:var(--c-bg)}.band-s p{color:color-mix(in srgb,var(--c-bg) 78%,transparent);max-width:64ch}
+.band-s ul{margin:10px 0 0;padding-left:1.2em}.band-s li{margin:4px 0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:260px;order:-1}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">김포호수고등학교 물리지구 동아리</p>
+    <h1 class="h1">만들고, 재고, 계산하는<br>코스모스</h1>
+    <p class="lede">GPHScosmos는 김포호수(GPHS)와 동아리 이름 코스모스(cosmos)를 합친 이름이에요. 교과서 속 역학과 에너지를 실제 기계와 실험으로 확인하고, 그 과정을 누구나 따라 할 수 있게 웹에 남겨요.</p>
+    <div class="cta"><a class="btn pri" href="projects/go-kart/">고카트 프로젝트 보기</a><a class="btn" href="about.html">동아리 소개</a></div>
+  </div>
+  <div class="orbit"><svg viewBox="-60 -60 120 120" role="img" aria-label="코스모스 꽃잎처럼 겹친 네 개의 궤도">
+ <g class="spin"><g fill="none" stroke="#d23369" stroke-width="2.6" stroke-linecap="round" opacity=".95">
+  <ellipse rx="50" ry="15"/><ellipse rx="50" ry="15" transform="rotate(45)"/><ellipse rx="50" ry="15" transform="rotate(90)"/><ellipse rx="50" ry="15" transform="rotate(135)"/></g>
+  <circle r="3.6" cx="50" cy="0" fill="currentColor"/><circle r="2.6" cx="-10.6" cy="-10.6" transform="rotate(45) translate(-25 0)" fill="currentColor"/><circle r="3" cx="0" cy="15" transform="rotate(90)" fill="#f2b630"/></g>
+ <circle r="13" fill="#f2b630"/><circle r="13" fill="none" stroke="#e39c12" stroke-width="1.2"/>
+</svg></div>
+</div></section>
+
+<section class="sec" id="projects-sec" style="padding-top:12px"><div class="wrap">
+  <p class="kicker">프로젝트</p>
+  <h2 class="h2">지금까지 한 작업</h2>
+  <p class="lede">카드를 누르면 프로젝트 페이지로 넘어가요. 실험과 제작이 끝날 때마다 하나씩 늘어나요.</p>
+  <div class="grid-p" id="projects">
+    <a class="card-p" href="projects/go-kart/"><img src="assets/img/og-go-kart.png" alt="엔진 고카트 3D 조립 가이드 미리보기" width="1200" height="630"><div class="in"><span class="tag">물리공학 · 제작</span><h3>엔진 고카트 3D 조립 가이드</h3><p>설명서 없는 212cc 고카트 키트를 볼트 하나까지 3D로 조립하고, 엔진을 열어 보고, 물리 법칙대로 몰아 봐요.</p></div></a>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <p class="kicker">우리가 하는 것</p>
+  <h2 class="h2">물리를 손으로 확인해요</h2>
+  <div class="what">
+    <div><b>만들기</b><p>고카트처럼 실제로 움직이는 기계를 직접 조립하고 고쳐요. 설명서가 없으면 부품을 하나하나 확인해 순서를 만들어요.</p></div>
+    <div><b>재고 계산하기</b><p>토크, 감속비, 마찰, 원운동처럼 수업에서 배운 식에 실제 부품의 숫자를 넣어 결과를 예측하고 비교해요.</p></div>
+    <div><b>기록하고 나누기</b><p>3D 모델, 시뮬레이션, 체크리스트로 정리해 다음 기수와 다른 학교 친구들도 같은 작업을 할 수 있게 해요.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="band-s">
+  <p class="kicker" style="color:#f2b630">교과 연계</p>
+  <h2 class="h2">역학과 에너지로 보는 고카트</h2>
+  <p>고카트 한 대에는 고등학교 「역학과 에너지」 과목의 핵심이 거의 다 들어 있어요. 배경지식 페이지에서 실제 엔진 숫자로 계산해 볼 수 있어요.</p>
+  <ul><li>힘과 운동: 바퀴를 미는 힘 = 토크 × 감속비 ÷ 바퀴 반지름</li><li>일과 에너지: 브레이크가 운동 에너지를 열로 바꾸는 과정</li><li>원운동: 회전 반경과 구심 가속도, 미끄러지는 한계 속도</li><li>열기관: 4행정 엔진의 효율과 버려지는 열</li></ul>
+  <div class="cta"><a class="btn" href="projects/go-kart/physics.html">배경지식 + 계산기 열기</a></div>
+</div></div></section>
+</main>
+<footer class="site-f"><div class="wrap">
+  <a class="brand" href=""><img src="assets/img/logo.svg" alt="" width="24" height="24"><b>GPHS</b><span>cosmos</span></a>
+  <span>김포호수고등학교 물리지구 동아리 코스모스 · © <span id="year">2026</span></span>
+  <nav aria-label="사이트 정보"><a href="about.html">동아리 소개</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a><a href="https://github.com/ChoiCollet/gphscosmos" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+</div></footer>
+<script src="assets/js/projects.js"></script><script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="코스모스 로고">
+  <title>GPHScosmos</title>
+  <g fill="none" stroke="#d23369" stroke-width="4.2" stroke-linecap="round">
+    <ellipse rx="42" ry="13"/>
+    <ellipse rx="42" ry="13" transform="rotate(45)"/>
+    <ellipse rx="42" ry="13" transform="rotate(90)"/>
+    <ellipse rx="42" ry="13" transform="rotate(135)"/>
+  </g>
+  <circle r="11" fill="#f2b630"/>
+  <circle r="4.2" cx="29.7" cy="-29.7" fill="#14121a"/>
+</svg>

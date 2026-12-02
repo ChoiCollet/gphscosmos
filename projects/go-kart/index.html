@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔진 고카트 3D 조립 가이드 · 212cc 키트 조립·엔진·모의 주행 · GPHScosmos</title>
+<meta name="description" content="설명서 없는 212cc 엔진 고카트 키트를 볼트 하나까지 3D로 조립하는 가이드. 푸차이 FC170-1 엔진을 열고 시동 연습, 오일·휘발유 넣는 법, 물리 법칙대로 움직이는 모의 주행까지.">
+<link rel="canonical" href="https://gphscosmos.pages.dev/projects/go-kart/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPHScosmos">
+<meta property="og:title" content="엔진 고카트 3D 조립 가이드 · 212cc 키트 조립·엔진·모의 주행 · GPHScosmos">
+<meta property="og:description" content="설명서 없는 212cc 엔진 고카트 키트를 볼트 하나까지 3D로 조립하는 가이드. 푸차이 FC170-1 엔진을 열고 시동 연습, 오일·휘발유 넣는 법, 물리 법칙대로 움직이는 모의 주행까지.">
+<meta property="og:url" content="https://gphscosmos.pages.dev/projects/go-kart/">
+<meta property="og:image" content="https://gphscosmos.pages.dev/assets/img/og-go-kart.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d23369">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="kart.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-h"><div class="wrap">
+  <a class="brand" href="../../" aria-label="GPHScosmos 홈"><img src="../../assets/img/logo.svg" alt="" width="34" height="34"><b>GPHS</b><span>cosmos</span></a>
+  <nav class="site-nav" aria-label="사이트 메뉴"><a href="../../#projects-sec">프로젝트</a><a href="../../about.html">소개</a><a href="../../contact.html">문의</a></nav>
+</div></header>
+
+<header class="band top"><div class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="../../">홈</a> › <a href="../../#projects-sec">프로젝트</a> › 고카트</nav>
+  <p class="kick">프로젝트 01 · 물리공학 · 제작</p>
+  <h1>엔진 고카트 3D 조립 가이드</h1>
+  <p class="lede"><b>조립</b>은 볼트 하나하나까지 세부 순서로, <b>엔진</b>은 직접 열고 돌리며 시동까지, <b>주행</b>은 몰아 보며 원리를 익혀요.</p>
+</div></header>
+
+<main id="main" class="band" style="padding-top:0"><div class="wrap">
+  <nav class="mtabs" aria-label="보기">
+    <button id="mAsm" aria-pressed="true">조립</button>
+    <button id="mEng" aria-pressed="false">엔진</button>
+    <button id="mDrv" aria-pressed="false">주행</button>
+  </nav>
+  <div id="view">
+    <p id="msg">3D 모델 불러오는 중…</p>
+    <div id="labels"></div>
+    <div id="hud" hidden></div>
+    <div id="dhud" hidden></div>
+    <div id="dctl" hidden>
+      <div id="swUI" role="slider" aria-label="핸들 (끌어서 돌리기)" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" tabindex="0"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="41" fill="none" stroke="#151515" stroke-width="10"/><g fill="#c7ccd2"><path d="M-35 -4 L-9 -6 L-9 6 L-35 6 Z"/><path d="M35 -4 L9 -6 L9 6 L35 6 Z"/><path d="M-6 9 L6 9 L5 36 L-5 36 Z"/></g><circle r="12" fill="#151515"/><rect x="-3" y="-50" width="6" height="12" rx="2" fill="#d42a1f"/></svg></div>
+      <div class="pd"><button class="big" id="bBrk">브레이크</button><button class="big" id="bGas">가속</button></div>
+    </div>
+    <canvas id="mini" hidden></canvas>
+    <div id="dmsg" hidden></div>
+  </div>
+  <div class="tbar" id="tbar">
+    <button id="ex" aria-pressed="true">분해도</button>
+    <button id="play" aria-pressed="false">자동 재생</button>
+    <button id="pause" aria-pressed="false" hidden>멈춤</button>
+    <button id="dim" aria-pressed="false" hidden>치수</button>
+    <button id="bStart" aria-pressed="false" hidden>시동 걸기</button>
+    <button id="bCam" aria-pressed="true" hidden>카메라: 뒤에서</button>
+    <button id="dReset" hidden>초기화</button>
+    <button id="bGyro" aria-pressed="false" hidden>기울여 조향</button>
+    <button id="bFF" aria-pressed="false" hidden>소모 ×60</button>
+    <button id="lbl" aria-pressed="true">이름표</button>
+    <button id="reset">보기 초기화</button>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div id="asmPanel">
+    <div class="bar">
+      <button id="prev" aria-label="이전">이전</button>
+      <div class="mid"><span id="sn"></span><small id="pos"></small></div>
+      <button id="next" aria-label="다음">다음</button>
+    </div>
+    <nav id="dots" class="chiprow scroll" aria-label="조립 단계"></nav>
+    <section class="card" aria-live="polite">
+      <div class="num" id="num"></div>
+      <h2 id="ttl"></h2>
+      <p id="desc"></p>
+      <ol class="subs" id="subs"></ol>
+      <p id="unk" hidden></p>
+      <ol id="check" hidden></ol>
+      <details class="more" id="pwrap"><summary>이 단계 부품 <span id="pcount"></span></summary><ul class="chips" id="chips"></ul></details>
+      <p class="tip"><b>팁</b> <span id="tip"></span></p>
+      <p style="font-size:14px;color:var(--mute);margin:10px 0 0">왼쪽·오른쪽은 운전석에 앉았을 때 기준. 볼트 규격·공구 크기는 사진으로 짐작한 값이라 실제 구멍에 맞춰 확인하세요.</p>
+    </section>
+  </div>
+
+  <div id="engPanel" hidden>
+    <nav class="stabs chiprow scroll" data-g="eng" aria-label="엔진 보기">
+      <button data-p="e-ctl" aria-current="true">조작·시동</button>
+      <button data-p="e-part">부품 설명</button>
+      <button data-p="e-how">작동 원리</button>
+      <button data-p="e-id">기종·크기</button>
+      <button data-p="e-ops">손대는 곳 15</button>
+    </nav>
+    <section class="card pane" data-g="eng" id="e-ctl">
+      <div class="num">엔진 조작</div>
+      <h2>직접 열고 돌리고 시동 걸기</h2>
+      <p>3D에서 부품을 누르거나 아래 버튼을 눌러요. 처음은 공장 출고 상태(오일·휘발유 없음, 밸브·스위치 OFF)예요.</p>
+      <div class="specs" id="cg"></div>
+      <div class="cbtns" id="cb"></div>
+      <label class="rng">스로틀 레버 <input type="range" id="thr" min="0" max="100" value="0" aria-label="스로틀"> <span id="thrv">거북이(느림)</span></label>
+      <p class="tip" id="csel"><b>선택</b> 3D에서 부품을 누르면 이름과 하는 일이 여기 나와요.</p>
+      <div class="two">
+        <div><h3>기록 (최신이 위)</h3><ol class="log" id="clog"></ol></div>
+        <div><h3>정상 시동·정지 순서</h3><ol class="flow" id="csteps"></ol></div>
+      </div>
+      <p style="font-size:14px;color:var(--mute)">온도 상승·연료 소모는 보기 쉽게 빨리 감은 값이에요.</p>
+    </section>
+    <section class="card pane" data-g="eng" id="e-part" hidden>
+      <nav id="echips" class="chiprow scroll" aria-label="엔진 부품"></nav>
+      <div class="num" id="enum">엔진 부품</div>
+      <h2 id="en"></h2>
+      <p id="ef"></p>
+      <div id="especs" class="specs"></div>
+      <div id="ewrap"><h3>알아야 할 것</h3><ul class="know" id="ew"></ul></div>
+    </section>
+    <section class="card pane" data-g="eng" id="e-how" hidden>
+      <div class="num">작동 원리 · 4행정</div>
+      <h2 id="stt"></h2>
+      <p id="sd"></p>
+      <ol class="strokes" id="sl"></ol>
+      <h3>속 부품</h3>
+      <dl class="inner" id="inl"></dl>
+    </section>
+    <section class="card pane" data-g="eng" id="e-id" hidden>
+    <div class="num">우리 엔진 기종</div>
+    <h2>푸차이 FC170-1 · 212cc · 170F 계열</h2>
+    <p>엔진 명판, 크랭크케이스 각인, 기화기 각인, 설명서 기술표로 확인했어요. 확인한 것과 추정한 것을 구분했어요.</p>
+    <table class="stack"><thead><tr><th>항목</th><th>값</th><th>어디서 확인</th></tr></thead><tbody>
+      <tr><td data-l="항목">제조사</td><td data-l="값">충칭 푸차이 동력기계 (涪柴工业 FUCHAI INDUSTRY) · fuchaipower.com</td><td data-l="근거">명판, 탱크 스티커</td></tr>
+      <tr><td data-l="항목">엔진 형식</td><td data-l="값"><b>FC170-1</b></td><td data-l="근거">명판 '发动机型号', 크랭크케이스 각인</td></tr>
+      <tr><td data-l="항목">구조</td><td data-l="값">단기통 · 4행정 · OHV · 강제 공랭 · 수평축 (혼다 GX200과 같은 구조의 170F 계열)</td><td data-l="근거">설명서, 밸브 커버 OHV 각인</td></tr>
+      <tr><td data-l="항목">배기량</td><td data-l="값">212 cc (보어 70 × 스트로크 55 mm)</td><td data-l="근거">명판 212CC, 설명서 기술표</td></tr>
+      <tr><td data-l="항목">정격 출력</td><td data-l="값">4.0 kW / 3,600 rpm (약 5.4마력)</td><td data-l="근거">명판. 판매 페이지의 '6.5~7마력'은 다른 기준으로 잰 숫자예요</td></tr>
+      <tr><td data-l="항목">최대 토크</td><td data-l="값">11.5 N·m / 2,500 rpm</td><td data-l="근거">설명서</td></tr>
+      <tr><td data-l="항목">오일·연료</td><td data-l="값">10W-30 SF↑ 0.6 L · 92옥탄↑ 무연 휘발유, 탱크 3.6 L</td><td data-l="근거">탱크 라벨, 설명서</td></tr>
+      <tr><td data-l="항목">점화</td><td data-l="값">무접점 트랜지스터 점화, 플러그 F7TC (간극 0.7~0.8 mm)</td><td data-l="근거">설명서</td></tr>
+      <tr><td data-l="항목">기화기</td><td data-l="값">SPD P19형 (각인 P19 196 BF03071128-4)</td><td data-l="근거">기화기 몸통 각인. 교체할 때 이 번호로 찾아요</td></tr>
+      <tr><td data-l="항목">엔진 번호</td><td data-l="값">BF212DWBT0044 · ☆260408C10057☆</td><td data-l="근거">크랭크케이스 각인. 260408은 2026년 4월 8일 생산으로 보여요(추정)</td></tr>
+      <tr><td data-l="항목">배출 인증</td><td data-l="값">GB 26133-2010 제2단계 · 배출 내구 125시간 · 정보공개번호 CN FD G2 00 0H95000011 000001</td><td data-l="근거">명판 (중국 소형 비도로 가솔린 엔진 배출 기준)</td></tr>
+      <tr><td data-l="항목">실행 표준</td><td data-l="값">JB/T 5135.1-2013</td><td data-l="근거">명판</td></tr>
+      <tr><td data-l="항목">시동 방식</td><td data-l="값">리코일(손으로 당김)만. 설명서의 배터리·전기 시동 내용은 해당 없음</td><td data-l="근거">시동 모터·배터리 단자 없음</td></tr>
+      <tr><td data-l="항목">출력축</td><td data-l="값">키 홈 축 + 끝 암나사, 축 둘레 면에 나사 구멍 4개(감속기 같은 부착물용)</td><td data-l="근거">사진. 지름은 캘리퍼스로 재서 클러치 구멍과 맞춰 보세요</td></tr>
+      <tr><td data-l="항목">설명서 QR</td><td data-l="값">탱크 앞 QR '扫一扫 说明书 P44' = 스캔하면 설명서(44쪽)</td><td data-l="근거">탱크 스티커</td></tr>
+      <tr><td data-l="항목">오일 경고</td><td data-l="값">있는지 확인 못 함. 스위치 옆 검은 선과 투명 커넥터가 오일 경고 배선일 수 있어요(추정)</td><td data-l="근거">사진</td></tr>
+    </tbody></table>
+      <h3>실제 크기</h3>
+      <div class="specs">
+        <div><b>313 mm</b><span>길이 L (출력축 방향)</span></div>
+        <div><b>376 mm</b><span>폭 W (머플러↔공기필터)</span></div>
+        <div><b>약 335 mm</b><span>높이 H (탱크 캡까지)</span></div>
+        <div><b>약 16 kg</b><span>건조 중량 (170F 표 N.W 16 kg)</span></div>
+        <div><b>3.6 L</b><span>연료탱크 (FC170-1)</span></div>
+        <div><b>0.6 L</b><span>오일 (FC170-1)</span></div>
+      </div>
+      <p>푸차이는 FC170-1의 외형 치수를 공개하지 않아서, 같은 크기·구조로 만든 기준 엔진인 <b>혼다 GX200 공식 도면</b>(313 × 376 × 335~339 mm, 16.1 kg)과 170F 계열 사양표(순중량 16 kg)를 썼어요. 3D 엔진도 이 세 치수 비율에 맞췄어요. <b>치수</b> 버튼을 누르면 치수선이 나와요.</p>
+      <table class="stack"><thead><tr><th>부분</th><th>기준값 (GX200 도면·170F 계열)</th><th>우리 엔진에서 확인</th></tr></thead><tbody>
+        <tr><td data-l="부분">출력축</td><td data-l="기준">지름 20 mm(S형) 또는 3/4″=19.05 mm(Q형), 키 홈, 끝 암나사</td><td data-l="확인">캘리퍼스로 지름을 재서 클러치 구멍과 비교</td></tr>
+        <tr><td data-l="부분">출력축 면 나사 구멍</td><td data-l="기준">M8 × 1.25, 깊이 15 mm</td><td data-l="확인">사진에서 4개 확인. 감속기 등을 다는 곳이라 카트에선 비워 둠</td></tr>
+        <tr><td data-l="부분">엔진 받침</td><td data-l="기준">볼트 구멍 4개, M8급</td><td data-l="확인">엔진판 긴 구멍 4개와 겹치는지 대 보기</td></tr>
+        <tr><td data-l="부분">회전 방향</td><td data-l="기준">출력축 쪽에서 볼 때 반시계</td><td data-l="확인">설명서 공통 사양과 같음</td></tr>
+        <tr><td data-l="부분">보어 × 스트로크</td><td data-l="기준">70 × 55 mm, 212 cm³</td><td data-l="확인">설명서 FC170-1 열</td></tr>
+      </tbody></table>
+      <h3>원래 전기 키트였다면 확인할 것</h3>
+      <ul class="know">
+        <li>받은 부품 중 가속 케이블(쇠줄), 원심 클러치, 420 체인·48T 스프로킷, 긴 구멍 엔진판은 모두 가솔린 엔진용 구성이에요. 크게 바꿀 것은 없을 가능성이 높아요.</li>
+        <li>엔진판 긴 구멍 4개가 엔진 받침 구멍 4개와 겹치는지 먼저 대 보기. 안 맞으면 새로 뚫지 말고 선생님과 상의해요.</li>
+        <li>출력축 지름과 클러치 구멍 지름이 같은지 캘리퍼스로 재기.</li>
+        <li>머플러가 시트·브레이크 호스·가속 케이블에서 충분히 떨어지는지 (가장 뜨거운 곳).</li>
+        <li>가속 케이블이 페달에서 엔진 스로틀 레버까지 여유 있게 닿는지.</li>
+        <li>전기용 배선·컨트롤러·배터리는 필요 없어요. 이 엔진은 플라이휠 자석으로 스스로 점화해요.</li>
+        <li>연료 캡·오일 마개·리코일 손잡이에 손이 닿게 엔진 방향을 정하기.</li>
+      </ul>
+    </section>
+    <section class="card pane" data-g="eng" id="e-ops" hidden>
+    <div class="num">열고 돌리는 곳 총정리</div>
+    <h2>엔진에서 손대는 곳 15곳</h2>
+    <p>3D 버튼을 누르면 '엔진 조작' 탭에서 그 자리를 보여줘요.</p>
+    <table class="stack"><thead><tr><th>이름</th><th>어디</th><th>어떻게</th><th>하는 일·주의</th><th>조립할 때</th></tr></thead><tbody id="ops"></tbody></table>
+    </section>
+  </div>
+
+  <div id="drvPanel" hidden>
+    <section class="card">
+      <div class="num">모의 주행</div>
+      <h2>직접 몰면서 원리 익히기</h2>
+      <p><b>시동 걸기</b> 후 PC는 <b>W·↑ 가속, S·↓·스페이스 브레이크, A·D·← → 조향</b>, 휴대폰은 왼쪽 핸들을 손가락으로 돌리고 오른쪽 페달을 눌러요. 콘이나 타이어 벽에 막히면 <b>초기화</b>를 눌러요(후진 기어가 없어서 벽을 보고 서면 못 빠져나와요).</p>
+      <div class="wl" id="gauges"></div>
+      <ol class="flow" id="flow"></ol>
+      <details class="more"><summary>이 시뮬레이션이 쓰는 물리값</summary>
+        <ul class="know">
+          <li>무게: 카트 약 70 kg + 운전자 60 kg = 130 kg (추정). 뒤에 엔진이 있어 뒷바퀴에 무게 62%.</li>
+          <li>엔진: FC170-1 최대 토크 11.5 N·m (2,500 rpm), 정격 4.0 kW (3,600 rpm), 공회전 1,500 rpm, 연료 소비 395 g/kWh (설명서·170F 계열 표).</li>
+          <li>원심 클러치: 약 2,000 rpm부터 붙기 시작해 2,700 rpm에 완전히 붙는다고 가정 (클러치마다 달라요).</li>
+          <li>감속비 48 ÷ 10 = 4.8, 바퀴 반지름 0.165 m (13인치). 최고속도 ≈ 3,600 ÷ 4.8 × 2π × 0.165 ÷ 60 ≈ 13 m/s ≈ 47 km/h.</li>
+          <li>구름 저항 계수 0.02, 공기 저항 ½·1.2·0.6·v², 타이어 마찰 계수 0.85.</li>
+          <li>회전 반경 R = 축간거리(1.18 m) ÷ tan(앞바퀴 각). 옆 가속도 v²/R가 0.85 g를 넘으면 앞바퀴가 밀려(언더스티어) 덜 돌아요.</li>
+          <li>브레이크는 뒷바퀴만. 세게 밟아 뒷바퀴 마찰 한계를 넘으면 잠겨서 뒤가 미끄러져요(오버스티어). 코너에서 특히 위험.</li>
+          <li>엔진 온도·오일 소모는 이해를 돕는 추정 모델이에요. 오일 소모(약 4 g/kWh)는 실제 엔진마다 달라요. '소모 ×60'은 연료·오일 소모만 60배 빨리 보여줘요.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <section class="card" id="info">
+    <nav class="stabs chiprow scroll" data-g="info" aria-label="참고 정보">
+      <button data-p="p-oil" aria-current="true">오일·휘발유·시동</button>
+      <button data-p="p-bolts">볼트·너트</button>
+      <button data-p="p-crack">공기필터 균열</button>
+    </nav>
+  <div class="pane" data-g="info" id="p-oil">
+    <div class="num">엔진 오일·휘발유·시동·정지</div>
+    <h2>실제로 움직이기까지 순서</h2>
+    <p>엔진 설명서(푸차이 FC 시리즈, 한국어 번역본)가 우리 엔진 것이 맞는지 먼저 확인했어요. 엔진 각인의 <b>FC170-1</b>이 설명서 기술표에서 212 cc(70×55 mm)로 나와 라벨과 일치해요. 다만 카트 프레임 조립 내용은 없어서, 조립은 위 3D 단계를 따르세요. 버튼 <b>3D</b>를 누르면 엔진 탭에서 그 부품을 보여줘요.</p>
+    <table class="stack"><thead><tr><th>무엇</th><th>어디에</th><th>무엇을</th><th>얼마나</th></tr></thead><tbody>
+      <tr><td data-l="무엇">엔진 오일</td><td data-l="어디에">크랭크케이스 아래 회색 마개(오일 게이지) <button class="gobtn" data-go="oilcap">3D</button></td><td data-l="무엇을">4행정 엔진 오일 SAE 10W-30, SF 등급 이상</td><td data-l="얼마나">0.6 L. 상한선 = 주입구 아래쪽 가장자리</td></tr>
+      <tr><td data-l="무엇">휘발유</td><td data-l="어디에">연료탱크 위 연료 캡 <button class="gobtn" data-go="tank">3D</button></td><td data-l="무엇을">92옥탄 이상 무연 휘발유 (오일 섞지 않음)</td><td data-l="얼마나">탱크 3.6 L, 가득 채우지 말기(주유구 거름망 아래까지)</td></tr>
+    </tbody></table>
+    <div class="two">
+      <div>
+        <h3>① 운전 전 점검 (매번)</h3>
+        <ol class="plain steps3d">
+          <li>엔진을 수평에 두고 오일 게이지를 빼서 닦은 뒤, <b>돌려 잠그지 않고</b> 꽂았다 빼서 확인. 모자라면 상한선까지 보충 <button class="gobtn" data-go="oilcap">3D</button></li>
+          <li>연료량 확인. 흘렸으면 닦고 증기가 사라진 뒤 시동 <button class="gobtn" data-go="tank">3D</button></li>
+          <li>공기필터 커버를 열어 필터가 깨끗하고 제자리인지 확인. 필터 없이 운전 금지 <button class="gobtn" data-go="airfilter">3D</button></li>
+          <li>카트: 볼트 풀림, 브레이크(페달 밟고 뒷바퀴 밀어 보기), 체인 처짐, 타이어</li>
+          <li>건물·벽에서 1 m 이상 떨어진, 환기 잘 되는 바깥에서</li>
+        </ol>
+        <h3>② 시동 걸기</h3>
+        <ol class="plain steps3d">
+          <li>연료 밸브 <b>ON(열림)</b> <button class="gobtn" data-go="carb">3D</button></li>
+          <li>초크 레버 <b>CLOSED(닫힘)</b>. 엔진이 따뜻하면 생략 <button class="gobtn" data-go="carb">3D</button></li>
+          <li>엔진 스위치 <b>ON</b> <button class="gobtn" data-go="switch">3D</button></li>
+          <li>카트에선 가속 페달을 밟지 말고, <b>브레이크를 밟은 채</b>(다른 사람이 카트를 잡고) 시동해요. 설명서의 "스로틀을 살짝"은 페달을 아주 조금만 뜻해요. 많이 밟으면 클러치가 붙어 카트가 튀어나가요 <button class="gobtn" data-go="govern">3D</button></li>
+          <li>리코일 손잡이를 저항이 느껴질 때까지 천천히 당긴 뒤 빠르고 힘 있게. 손잡이를 놓지 말고 천천히 되감기 <button class="gobtn" data-go="recoil">3D</button></li>
+          <li>엔진이 예열되면 초크를 서서히 <b>OPEN(열림)</b>으로 <button class="gobtn" data-go="carb">3D</button></li>
+        </ol>
+      </div>
+      <div>
+        <h3>③ 운전</h3>
+        <ol class="plain">
+          <li>공회전은 약 1,500 rpm(설명서 1,500±150). 이때는 클러치가 떨어져 있어 카트가 서 있어요.</li>
+          <li>가속 페달을 밟으면 회전수가 올라 클러치가 붙고 출발해요. 모의 주행 탭에서 연습할 수 있어요 <button class="gobtn" data-go="drive">주행</button></li>
+          <li>오일 경고 기능이 있는 모델은 오일이 부족하면 엔진이 저절로 꺼져요(스위치는 ON 그대로). 그러면 오일부터 확인해요.</li>
+        </ol>
+        <h3>④ 정상적으로 끄기</h3>
+        <ol class="plain steps3d">
+          <li>가속 페달을 놓고 카트를 멈춰요(고속에서 갑자기 끄지 않기).</li>
+          <li>엔진 스위치 <b>OFF</b> <button class="gobtn" data-go="switch">3D</button></li>
+          <li>연료 밸브 <b>OFF(닫힘)</b> <button class="gobtn" data-go="carb">3D</button></li>
+          <li>머플러와 엔진 겉면이 식을 때까지 만지지 않아요 <button class="gobtn" data-go="muffler">3D</button></li>
+          <li>운반·보관 전엔 스위치 OFF, 연료 밸브 닫힘 확인. 불꽃에서 먼 환기되는 곳에 보관</li>
+        </ol>
+        <h3>오일 교환</h3>
+        <p>엔진이 따뜻할 때 아래쪽 배출 플러그를 풀어 빼면 빠르고 깨끗하게 빠져요. 플러그를 다시 조이고 새 오일을 넣은 뒤 양을 확인해요. 폐유는 땅·하수구에 버리지 말고 수거 장소로.</p>
+      </div>
+    </div>
+    <details class="more"><summary>정비 주기 · 고장 · 보관 (설명서)</summary>
+    <h3>정비 주기</h3>
+    <table class="stack"><thead><tr><th>항목</th><th>언제·무엇을</th></tr></thead><tbody>
+      <tr><td data-l="항목">엔진 오일</td><td data-l="언제">매번 점검 · <b>첫 1개월 또는 20시간에 첫 교환</b> · 이후 6개월 또는 100시간마다 교환</td></tr>
+      <tr><td data-l="항목">공기필터</td><td data-l="언제">매번 점검 · 3개월 또는 50시간마다 청소 · 1년 또는 300시간마다 교환. 스펀지는 세척·건조, 종이는 털어 내고 심하면 교환</td></tr>
+      <tr><td data-l="항목">침전 컵</td><td data-l="언제">6개월 또는 100시간마다 청소 (연료 밸브 OFF 후 분리)</td></tr>
+      <tr><td data-l="항목">점화플러그</td><td data-l="언제">6개월 또는 100시간마다 청소·간극 조정(F7TC, 0.70~0.80 mm) · 1년 또는 300시간마다 교환. 엔진이 뜨거울 때 빼지 않기</td></tr>
+      <tr><td data-l="항목">밸브 간극</td><td data-l="언제">1년 또는 300시간마다 점검·조정 (전문가)</td></tr>
+      <tr><td data-l="항목">연료 라인</td><td data-l="언제">매번 점검 · 2년마다 또는 필요할 때 교환</td></tr>
+    </tbody></table>
+    <h3>시동이 안 걸리거나 꺼질 때 (설명서 요약)</h3>
+    <table class="stack"><thead><tr><th>증상</th><th>먼저 볼 것</th></tr></thead><tbody>
+      <tr><td data-l="증상">시동 안 걸림</td><td data-l="먼저 볼 것">연료 밸브 닫힘·연료 부족 → 열고 보충 · 스위치 OFF → ON · 플러그 오염·간극 → 청소·0.7~0.8 mm · 오일 부족(경고) → 보충 · 기화기 막힘 → 청소</td></tr>
+      <tr><td data-l="증상">운전 중 꺼짐</td><td data-l="먼저 볼 것">연료 부족·통로 막힘 · 플러그·배선 · 과열·오일 부족 → 식히고 오일 확인</td></tr>
+    </tbody></table>
+    <p class="tip"><b>보관</b> 1개월 이내는 그대로 · 1~2개월은 탱크 연료를 새것으로 · 2개월~1년은 탱크와 기화기 연료를 빼기 · 1년 이상은 플러그를 빼고 실린더를 보호한 뒤 보관 (설명서).</p>
+    </details>
+  </div>
+  <div class="pane" data-g="info" id="p-bolts" hidden>
+    <div class="num">볼트·너트 가이드</div>
+    <h2>상자 속 볼트, 이렇게 구별해요</h2>
+    <p>사진 속 볼트 상자에는 아래 종류가 섞여 있어요. 단계별로 어디에 쓰는지는 조립 카드의 '볼트·너트' 표에 있어요.</p>
+    <div class="fgrid" id="fgrid"></div>
+    <h3>규격별 조립표 (사진 기준 예상 규격)</h3>
+    <table class="stack"><thead><tr><th>종류</th><th>알아보는 법</th><th>쓰는 곳</th><th>조립법</th></tr></thead><tbody id="spec"></tbody></table>
+    <p style="font-size:14px;color:var(--mute)">개수·길이는 사진으로 센 것이 아니라 자리별로 필요한 수예요. 상자에서 종류별로 나눈 뒤 이 표와 맞춰 보고, 남거나 모자라면 그 자리를 다시 확인하세요.</p>
+    <div class="two">
+      <div>
+        <h3>나사 굵기와 공구 크기 (보통)</h3>
+        <table class="stack"><thead><tr><th>나사</th><th>육각 머리·너트</th><th>쓰이는 곳(예상)</th></tr></thead>
+          <tbody>
+            <tr><td data-l="나사">M6</td><td data-l="공구">10 mm</td><td data-l="자리">체인 커버, 작은 브래킷</td></tr>
+            <tr><td data-l="나사">M8</td><td data-l="공구">12~13 mm</td><td data-l="자리">엔진 받침, 시트, 스프로킷</td></tr>
+            <tr><td data-l="나사">M10</td><td data-l="공구">14~17 mm</td><td data-l="자리">쇼바, 킹핀, 피벗</td></tr>
+            <tr><td data-l="나사">M12</td><td data-l="공구">17~19 mm</td><td data-l="자리">긴 피벗 볼트</td></tr>
+          </tbody></table>
+        <p style="font-size:14px;color:var(--mute)">나사 굵기는 버니어캘리퍼스로 나사 바깥지름을 재면 알 수 있어요(M8 ≈ 8 mm). 소켓 세트, 스패너 2개, 육각렌치, 플라이어, 중강도 나사고정제를 준비하세요.</p>
+      </div>
+      <div>
+        <h3>조이는 요령</h3>
+        <ol class="plain">
+          <li>처음엔 손으로 2~3바퀴 돌려 끼워요. 나사산이 엇물리는 걸 막아요.</li>
+          <li>토크렌치가 있으면 참고값(일반 8.8 볼트): M6 약 10, M8 약 25, M10 약 45 N·m. 플라스틱·알루미늄에 닿는 곳은 더 약하게.</li>
+          <li>전부 가조립 → 위치 맞춤 → 마지막에 꽉 조여요.</li>
+          <li>볼트가 여러 개면 X자(대각선) 순서로 조금씩.</li>
+          <li>나일론 너트는 볼트 끝이 1~2산 밖으로 나오게. 여러 번 푼 건 새것으로.</li>
+          <li>페달·너클·스윙암처럼 <b>돌아야 하는 곳</b>은 끝까지 짓누르지 않아요.</li>
+          <li>다 조인 볼트엔 유성펜으로 선을 그어 두면 풀렸는지 한눈에 보여요.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="pane crack" data-g="info" id="p-crack" hidden>
+    <span class="verdict">3D펜 보수는 비추천</span>
+    <h2>공기필터 커버에 금이 갔어요</h2>
+    <dl>
+      <dt>무슨 부품?</dt>
+      <dd>엔진이 빨아들이는 공기를 걸러 주는 필터를 덮고 고정하는 뚜껑이에요. 엔진 탭에서 '공기필터'를 누르면 빨간 선으로 금 간 곳이 보여요.</dd>
+      <dt>이대로 써도 돼?</dt>
+      <dd>공기를 실제로 거르는 건 안쪽 필터예요. 금이 커버에만 있고 필터와 뒤쪽 받침판이 멀쩡하면 당장 큰 문제는 아니지만, 진동으로 금이 커질 수 있어요.</dd>
+      <dt>먼저 확인</dt>
+      <dd>나비너트를 풀고 커버를 열어 필터가 제자리에 있는지, 기화기 쪽 받침판에 금이 없는지 보세요. 받침판이 깨졌으면 고치기 전까지 시동 금지.</dd>
+      <dt>3D펜은?</dt>
+      <dd>이런 커버는 PP 계열 플라스틱인 경우가 많은데, 3D펜의 PLA·ABS는 PP에 잘 붙지 않고 진동에 떨어져요. 열 때문에 커버가 휠 수도 있어요.</dd>
+      <dt>추천 순서</dt>
+      <dd><ol>
+        <li>판매처에 배송 파손으로 교환 요청 (사진 남기기)</li>
+        <li>그동안 안쪽엔 플라스틱용 에폭시, 바깥은 알루미늄 테이프로 임시 보강</li>
+        <li>교환이 안 되면 212cc용 커버나 필터 세트를 따로 구하기</li>
+      </ol></dd>
+    </dl>
+  </div>
+  </section>
+
+  <section class="card" id="photos">
+    <div class="num">실물 사진</div>
+    <h2>받은 키트 부품</h2>
+    <p>3D 모델을 만들 때 기준으로 삼은 실제 부품 사진이에요. 사람이 나온 사진은 뺐어요. 사진을 누르면 크게 볼 수 있어요.</p>
+    <div class="gal">
+      <figure class=""><a href="../../assets/img/go-kart/frame-seat-layout.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/frame-seat-layout.jpg" alt="프레임 위에 놓아 본 배치 — 시트 뒤에 검은 M자 가드가 서는 자리를 확인한 사진" loading="lazy" decoding="async"></a><figcaption><b>프레임 위에 놓아 본 배치</b>시트 뒤에 검은 M자 가드가 서는 자리를 확인한 사진</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/rear-frame-m-guard.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/rear-frame-m-guard.jpg" alt="뒤 프레임과 M자 가드 — 앞쪽 굵은 파이프가 뒤 차축 하우징, 가운데가 긴 구멍 엔진판" loading="lazy" decoding="async"></a><figcaption><b>뒤 프레임과 M자 가드</b>앞쪽 굵은 파이프가 뒤 차축 하우징, 가운데가 긴 구멍 엔진판</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/steering-column-support.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/steering-column-support.jpg" alt="조향축·지지대·핸들 캡 — 고리 다리 2개 U자 지지대가 조향축 위를 받쳐요" loading="lazy" decoding="async"></a><figcaption><b>조향축·지지대·핸들 캡</b>고리 다리 2개 U자 지지대가 조향축 위를 받쳐요</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/knuckles-hubs.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/knuckles-hubs.jpg" alt="너클(검정)과 허브(금색) — 귀 3개는 바퀴용, 귀 4개는 스프로킷·디스크용" loading="lazy" decoding="async"></a><figcaption><b>너클(검정)과 허브(금색)</b>귀 3개는 바퀴용, 귀 4개는 스프로킷·디스크용</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/hubs-sprocket-chain.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/hubs-sprocket-chain.jpg" alt="48T 스프로킷·체인·디스크 — 420 체인과 구멍 4개 스프로킷" loading="lazy" decoding="async"></a><figcaption><b>48T 스프로킷·체인·디스크</b>420 체인과 구멍 4개 스프로킷</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/hydraulic-brake.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/hydraulic-brake.jpg" alt="유압 브레이크 세트 — 마스터실린더·오일통·호스·캘리퍼가 이미 연결된 상태" loading="lazy" decoding="async"></a><figcaption><b>유압 브레이크 세트</b>마스터실린더·오일통·호스·캘리퍼가 이미 연결된 상태</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/shocks-clutch.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/shocks-clutch.jpg" alt="쇼바 2개와 원심 클러치 — 흰 부싱 쇼바(650 lb/in)" loading="lazy" decoding="async"></a><figcaption><b>쇼바 2개와 원심 클러치</b>흰 부싱 쇼바(650 lb/in)</figcaption></figure>
+      <figure class="w"><a href="../../assets/img/go-kart/clutch-front.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/clutch-front.jpg" alt="원심 클러치 앞 — 톱니 10개, 구멍 6개 사이로 스프링이 보여요" loading="lazy" decoding="async"></a><figcaption><b>원심 클러치 앞</b>톱니 10개, 구멍 6개 사이로 스프링이 보여요</figcaption></figure>
+      <figure class="w"><a href="../../assets/img/go-kart/clutch-back.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/clutch-back.jpg" alt="원심 클러치 뒤 — 회색 슈 3개가 원심력으로 벌어져 드럼을 잡아요" loading="lazy" decoding="async"></a><figcaption><b>원심 클러치 뒤</b>회색 슈 3개가 원심력으로 벌어져 드럼을 잡아요</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/seat-wheel.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/seat-wheel.jpg" alt="버킷 시트·핸들 — 시트 바닥의 작은 구멍 줄이 볼트 자리" loading="lazy" decoding="async"></a><figcaption><b>버킷 시트·핸들</b>시트 바닥의 작은 구멍 줄이 볼트 자리</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/wheels-tierods.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/wheels-tierods.jpg" alt="바퀴 13×5.00-6·타이로드 — 긴 것·짧은 것 타이로드 2개" loading="lazy" decoding="async"></a><figcaption><b>바퀴 13×5.00-6·타이로드</b>긴 것·짧은 것 타이로드 2개</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/bolt-box.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/bolt-box.jpg" alt="볼트 상자 — 플랜지 볼트·나일론 너트·큰 금색 너트가 섞여 있어요" loading="lazy" decoding="async"></a><figcaption><b>볼트 상자</b>플랜지 볼트·나일론 너트·큰 금색 너트가 섞여 있어요</figcaption></figure>
+      <figure class="w"><a href="../../assets/img/go-kart/engine-pto-side.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/engine-pto-side.jpg" alt="212cc 엔진 출력축 쪽 — 키 홈 축과 축 면의 나사 구멍 4개" loading="lazy" decoding="async"></a><figcaption><b>212cc 엔진 출력축 쪽</b>키 홈 축과 축 면의 나사 구멍 4개</figcaption></figure>
+      <figure class="w"><a href="../../assets/img/go-kart/engine-top.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/engine-top.jpg" alt="엔진 위 — 연료 캡, 오일 10W-30 0.6 L 라벨" loading="lazy" decoding="async"></a><figcaption><b>엔진 위</b>연료 캡, 오일 10W-30 0.6 L 라벨</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/engine-pto.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/engine-pto.jpg" alt="출력축과 크랭크케이스 — 회색 오일 마개(게이지)가 출력축 아래에" loading="lazy" decoding="async"></a><figcaption><b>출력축과 크랭크케이스</b>회색 오일 마개(게이지)가 출력축 아래에</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/choke-fuel-valve.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/choke-fuel-valve.jpg" alt="초크·연료 밸브 — 흰 레버 초크, 검은 레버 연료 밸브(→ON)" loading="lazy" decoding="async"></a><figcaption><b>초크·연료 밸브</b>흰 레버 초크, 검은 레버 연료 밸브(→ON)</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/muffler.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/muffler.jpg" alt="머플러 커버 — 엔진에서 가장 뜨거운 곳" loading="lazy" decoding="async"></a><figcaption><b>머플러 커버</b>엔진에서 가장 뜨거운 곳</figcaption></figure>
+      <figure class=""><a href="../../assets/img/go-kart/air-filter-crack.jpg" target="_blank" rel="noopener"><img src="../../assets/img/go-kart/air-filter-crack.jpg" alt="공기필터 커버 — 오른쪽 아래 모서리의 금 간 곳" loading="lazy" decoding="async"></a><figcaption><b>공기필터 커버</b>오른쪽 아래 모서리의 금 간 곳</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card faq" id="faq">
+    <div class="num">자주 묻는 질문</div>
+    <h2>조립하기 전에 많이 묻는 것</h2>
+    <details><summary>설명서가 없는데 이 순서를 믿어도 되나요?</summary><p>부품 사진, 공식 완성 사진, 엔진 설명서(푸차이 FC 시리즈)를 하나씩 맞춰 보고 만든 순서예요. 볼트 규격이나 부품 위치처럼 '추정'으로 표시한 곳은 실제 구멍에 대 보고 정하세요. 다르면 문의 페이지로 알려 주세요.</p></details>
+    <details><summary>엔진 오일은 꼭 넣어야 하나요?</summary><p>네. 이런 엔진은 오일 없이 출고돼요. 4행정용 10W-30을 0.6 L 넣고, 수평에서 게이지로 확인한 뒤 시동해요. 오일 없이 시동을 걸면 몇 분 만에 엔진이 망가질 수 있어요.</p></details>
+    <details><summary>휘발유에 오일을 섞나요?</summary><p>아니요. 4행정 엔진이라 일반 무연 휘발유(92옥탄 이상)만 넣어요. 오일은 크랭크케이스에 따로 넣어요.</p></details>
+    <details><summary>체인과 스프로킷은 왜 왼쪽에 다나요?</summary><p>설명서에 출력축이 축 쪽에서 볼 때 반시계로 돈다고 나와요. 체인은 회전 방향을 바꾸지 않으니, 축이 왼쪽을 봐야 카트가 앞으로 가요.</p></details>
+    <details><summary>공기필터 커버에 금이 갔는데 3D펜으로 붙여도 되나요?</summary><p>추천하지 않아요. 커버는 PP 계열인 경우가 많아 3D펜 재료가 잘 붙지 않고 진동에 떨어져요. 판매처 교환이 먼저이고, 그동안은 에폭시와 알루미늄 테이프로 임시 보강해요.</p></details>
+    <details><summary>휴대폰을 기울여서 조종할 수 있나요?</summary><p>주행 탭의 '기울여 조향'을 누르면 돼요. 아이폰은 한 번 권한을 물어봐요. 센서가 없거나 막힌 브라우저에서는 화면 핸들을 손으로 돌려요.</p></details>
+    <details><summary>실제 최고속도는 얼마인가요?</summary><p>감속비 4.8, 13인치 바퀴, 거버너 3,600 rpm으로 계산하면 약 47 km/h예요. 실제로는 바람·무게·클러치 때문에 더 느려요. 처음 탈 때는 넓은 곳에서 천천히, 헬멧을 쓰고 지도 교사와 함께 타요.</p></details>
+  </section>
+
+  <section class="card" id="more">
+    <div class="num">더 알아보기</div>
+    <h2>역학과 에너지로 계산해 보기</h2>
+    <p>토크와 감속비, 구동력과 가속도, 마찰과 공기 저항, 원운동, 제동 거리, 열기관 효율을 이 카트의 실제 숫자로 풀었어요. 톱니 수나 무게를 바꿔 보는 계산기도 있어요.</p>
+    <div class="nextp"><a class="pri" href="physics.html">배경지식 + 계산기</a><a href="../../contact.html">틀린 곳 알려 주기</a></div>
+  </section>
+</div></main>
+
+<div class="band note" role="note"><div class="wrap">사진을 보고 만든 모델이라 실제 치수, 구멍 위치, 볼트 규격과 다를 수 있어요. '추정'·'예상'이라고 적힌 내용은 실제 키트에 대 보고 정하세요. 엔진 사양·정비 내용은 푸차이 FC 시리즈 설명서(번역본) 기준이에요. 모의 주행은 이해를 돕는 단순한 계산이에요. 시동과 주행은 선생님과 함께, 헬멧을 쓰고 하세요.</div></div>
+
+<footer class="site-f"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/img/logo.svg" alt="" width="24" height="24"><b>GPHS</b><span>cosmos</span></a>
+  <span>김포호수고등학교 물리지구 동아리 코스모스 · © <span id="year">2026</span></span>
+  <nav aria-label="사이트 정보"><a href="../../about.html">동아리 소개</a><a href="../../privacy.html">개인정보처리방침</a><a href="../../contact.html">문의</a><a href="https://github.com/ChoiCollet/gphscosmos" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

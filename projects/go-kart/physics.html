@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역학과 에너지로 보는 고카트 · 배경지식과 계산기 · GPHScosmos</title>
+<meta name="description" content="212cc 엔진 고카트를 고등학교 역학과 에너지 개념으로 풀어요: 토크와 감속비, 구동력과 가속도, 마찰과 공기 저항, 원운동, 제동 거리, 열기관 효율. 실제 엔진 수치로 계산하는 계산기 포함.">
+<link rel="canonical" href="https://gphscosmos.pages.dev/projects/go-kart/physics.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPHScosmos">
+<meta property="og:title" content="역학과 에너지로 보는 고카트 · 배경지식과 계산기 · GPHScosmos">
+<meta property="og:description" content="212cc 엔진 고카트를 고등학교 역학과 에너지 개념으로 풀어요: 토크와 감속비, 구동력과 가속도, 마찰과 공기 저항, 원운동, 제동 거리, 열기관 효율. 실제 엔진 수치로 계산하는 계산기 포함.">
+<meta property="og:url" content="https://gphscosmos.pages.dev/projects/go-kart/physics.html">
+<meta property="og:image" content="https://gphscosmos.pages.dev/assets/img/og-physics.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d23369">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-h"><div class="wrap">
+  <a class="brand" href="../../" aria-label="GPHScosmos 홈"><img src="../../assets/img/logo.svg" alt="" width="34" height="34"><b>GPHS</b><span>cosmos</span></a>
+  <nav class="site-nav" aria-label="사이트 메뉴"><a href="../../#projects-sec">프로젝트</a><a href="../../about.html">소개</a><a href="../../contact.html">문의</a></nav>
+</div></header>
+<main id="main">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.calc label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+.calc input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-ink)}
+.calc input:focus-visible{outline:3px solid var(--c-pink)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.out div{background:var(--c-bg);border:1px solid var(--c-line);border-radius:14px;padding:12px}
+.out b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.1;white-space:nowrap}
+.out span{font-size:13px;color:var(--c-mute)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:14px 0 0}.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--c-line);border-radius:999px;min-height:40px;display:flex;align-items:center}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec"><div class="wrap">
+<nav class="crumb" aria-label="현재 위치"><a href="../../">홈</a> › <a href="./">고카트</a> › 배경지식</nav>
+<p class="kicker">고카트 프로젝트 · 배경지식</p>
+<h1 class="h1">역학과 에너지로 보는 고카트</h1>
+<p class="lede">우리 고카트(푸차이 FC170-1 212cc, 감속비 4.8, 13인치 바퀴)의 실제 숫자로 「역학과 에너지」 개념을 계산해요. 맨 아래 계산기에서 값을 바꿔 보세요.</p>
+<nav class="toc" aria-label="목차"><a href="#torque">토크와 감속비</a><a href="#force">구동력과 가속도</a><a href="#resist">마찰과 공기 저항</a><a href="#circle">원운동</a><a href="#brake">제동과 에너지</a><a href="#heat">열기관 효율</a><a href="#impulse">충격량</a><a href="#calc">계산기</a></nav>
+</div></section>
+
+<section style="padding-bottom:20px"><div class="wrap prose">
+<h2 id="torque">1. 토크와 감속비: 힘을 키우고 속도를 줄인다</h2>
+<p>엔진은 축을 돌리는 힘, 즉 <b>토크</b>(돌림힘)를 만들어요. FC170-1의 최대 토크는 2,500 rpm에서 11.5 N·m예요. 클러치의 작은 톱니(10개)가 체인으로 뒤 차축의 큰 톱니(48개)를 돌리니까 감속비는 48 ÷ 10 = 4.8이에요.</p>
+<span class="eq">바퀴 토크 = 엔진 토크 × 감속비 × 효율 = 11.5 × 4.8 × 0.9 ≈ 49.7 N·m</span>
+<p>대신 바퀴는 엔진보다 4.8배 느리게 돌아요. 일률 P = τω는 (손실을 빼면) 그대로라서, 토크가 커진 만큼 각속도가 줄어요. 지렛대에서 힘을 얻으면 거리를 잃는 것과 같은 원리예요.</p>
+<span class="eq">최고속도 = (3,600 rpm ÷ 4.8) × 2π × 0.165 m ÷ 60 ≈ 13.0 m/s ≈ 47 km/h</span>
+
+<h2 id="force">2. 구동력과 가속도: 뉴턴 제2법칙</h2>
+<p>바퀴 토크를 반지름으로 나누면 땅을 미는 힘(구동력)이 나와요.</p>
+<span class="eq">F = τ바퀴 ÷ r = 49.7 ÷ 0.165 ≈ 301 N</span>
+<p>카트(약 70 kg)와 운전자(60 kg)를 합한 130 kg에 이 힘이 작용하면 저항이 없을 때 가속도는</p>
+<span class="eq">a = F ÷ m = 301 ÷ 130 ≈ 2.3 m/s²</span>
+<p>실제로는 원심 클러치가 2,000 rpm쯤부터 미끄러지며 붙고, 아래의 저항이 빼져서 출발은 이보다 느려요. 모의 주행에서 '클러치 미끄럼'이 켜지는 구간이에요.</p>
+
+<h2 id="resist">3. 마찰과 공기 저항</h2>
+<p>타이어가 구르며 찌그러지는 데 드는 <b>구름 저항</b>은 무게에 비례하고, <b>공기 저항</b>은 속도의 제곱에 비례해요.</p>
+<span class="eq">구름 저항 = C<sub>rr</sub> m g = 0.02 × 130 × 9.8 ≈ 25 N</span>
+<span class="eq">공기 저항 = ½ ρ C<sub>d</sub>A v² = ½ × 1.2 × 0.6 × 13² ≈ 61 N</span>
+<p>최고속도에서 둘을 합한 약 86 N을 이기는 데 필요한 일률은 P = Fv ≈ 86 × 13 ≈ 1.1 kW로, 엔진 정격 4.0 kW보다 작아요. 그래서 이 카트의 최고속도는 힘이 아니라 엔진 <b>거버너</b>(3,600 rpm 제한)와 감속비가 정해요.</p>
+
+<h2 id="circle">4. 원운동: 회전 반경과 미끄러지는 한계</h2>
+<p>앞바퀴를 δ만큼 꺾으면 카트는 반지름 R인 원을 따라 돌아요(축간거리 L ≈ 1.18 m).</p>
+<span class="eq">R = L ÷ tan δ  →  δ = 26°일 때 R ≈ 2.4 m</span>
+<p>원운동에는 중심을 향하는 <b>구심력</b>이 필요하고, 그 힘은 타이어 마찰력이 만들어요. 마찰 계수 μ ≈ 0.85라면</p>
+<span class="eq">m v² ÷ R ≤ μ m g  →  v<sub>최대</sub> = √(μ g R) = √(0.85 × 9.8 × 2.4) ≈ 4.5 m/s ≈ 16 km/h</span>
+<p>이보다 빠르게 꺾으면 앞바퀴가 밀려 덜 도는 <b>언더스티어</b>가 생겨요. 질량이 식에서 지워지는 것도 눈여겨보세요. 무거워도 한계 속도는 같아요.</p>
+
+<h2 id="brake">5. 제동: 운동 에너지가 열로</h2>
+<p>47 km/h(13 m/s)로 달리는 카트의 운동 에너지는</p>
+<span class="eq">E = ½ m v² = ½ × 130 × 13² ≈ 11,000 J</span>
+<p>브레이크는 이 에너지를 디스크와 패드의 <b>열</b>로 바꿔요. 이 카트는 뒷바퀴만 제동하고 무게의 약 62%가 뒤에 실려 있어서, 최대 감속도와 제동 거리는</p>
+<span class="eq">a = μ g × 0.62 ≈ 5.2 m/s²,  s = v² ÷ 2a = 13² ÷ (2 × 5.2) ≈ 16 m</span>
+<p>더 세게 밟으면 뒷바퀴가 잠겨 미끄러지고(운동 마찰), 오히려 덜 서고 뒤가 돌 수 있어요. 코너 전에 미리 감속하는 이유예요.</p>
+
+<h2 id="heat">6. 열기관: 휘발유 에너지의 몇 %가 바퀴로 갈까</h2>
+<p>4행정 엔진은 흡입 → 압축 → 폭발 → 배기를 반복하며 연료의 화학 에너지를 일로 바꿔요. 170F 계열 엔진의 연료 소비율은 약 395 g/kWh, 휘발유의 발열량은 약 44 MJ/kg이니</p>
+<span class="eq">효율 = 3.6 MJ ÷ (0.395 kg × 44 MJ/kg) ≈ 0.21 → 약 21%</span>
+<p>나머지 약 79%는 배기가스와 엔진 몸통의 열로 빠져나가요. 그래서 실린더에 냉각 핀이 있고, 플라이휠 날개가 바람을 불어 식히는 <b>공랭식</b>이에요. 열역학 제2법칙 때문에 열기관의 효율은 100%가 될 수 없어요.</p>
+
+<h2 id="impulse">7. 충격량: 왜 헬멧을 쓰나</h2>
+<p>5 m/s(18 km/h)로 달리다 벽에 부딪혀 0.1초 만에 멈추면, 운동량 변화 Δp = m v = 130 × 5 = 650 kg·m/s를 짧은 시간에 받아요.</p>
+<span class="eq">평균 힘 F = Δp ÷ Δt = 650 ÷ 0.1 = 6,500 N</span>
+<p>멈추는 시간을 늘리면 같은 충격량이라도 힘이 줄어요. 헬멧의 완충재, 타이어 벽이 하는 일이에요.</p>
+<p class="note">숫자 중 질량, 마찰 계수, 효율, 클러치 회전수는 계산을 위한 추정값이에요. 엔진 수치는 설명서 기술표(FC170-1)와 170F 계열 사양을 따랐어요.</p>
+</div></section>
+
+<section class="sec" id="calc" style="padding-top:20px"><div class="wrap"><div class="box">
+<p class="kicker">계산기</p>
+<h2 class="h2">우리 카트 숫자 바꿔 보기</h2>
+<p class="note" style="margin-top:0">톱니 수를 바꾸면 최고속도와 힘이 어떻게 바뀌는지, 무게나 바닥 마찰이 제동 거리와 코너 속도를 어떻게 바꾸는지 확인해요.</p>
+<div class="calc">
+  <form id="cf" onsubmit="return false">
+    <label for="i_rpm">엔진 최고 회전수 (rpm)</label><input id="i_rpm" type="number" inputmode="decimal" value="3600" min="1000" max="8000" step="100">
+    <label for="i_tq">엔진 최대 토크 (N·m)</label><input id="i_tq" type="number" inputmode="decimal" value="11.5" min="1" max="40" step=".1">
+    <label for="i_z1">클러치 톱니 수</label><input id="i_z1" type="number" inputmode="numeric" value="10" min="6" max="30" step="1">
+    <label for="i_z2">뒤 스프로킷 톱니 수</label><input id="i_z2" type="number" inputmode="numeric" value="48" min="20" max="90" step="1">
+    <label for="i_d">타이어 지름 (인치)</label><input id="i_d" type="number" inputmode="decimal" value="13" min="6" max="20" step=".5">
+    <label for="i_m">전체 질량 (kg, 운전자 포함)</label><input id="i_m" type="number" inputmode="decimal" value="130" min="40" max="300" step="1">
+    <label for="i_mu">타이어 마찰 계수 μ (마른 아스팔트 약 0.8, 젖은 바닥 약 0.5)</label><input id="i_mu" type="number" inputmode="decimal" value="0.85" min=".1" max="1.5" step=".05">
+    <label for="i_a">앞바퀴 꺾는 각 (°)</label><input id="i_a" type="number" inputmode="decimal" value="26" min="1" max="45" step="1">
+  </form>
+  <div class="out" aria-live="polite">
+    <div><b id="o_g">–</b><span>감속비</span></div>
+    <div><b id="o_v">–</b><span>최고속도 (거버너 기준)</span></div>
+    <div><b id="o_f">–</b><span>바퀴 구동력 (효율 90%)</span></div>
+    <div><b id="o_a">–</b><span>저항 없을 때 가속도</span></div>
+    <div><b id="o_t">–</b><span>0 → 최고속도 대략 시간</span></div>
+    <div><b id="o_r">–</b><span>회전 반경</span></div>
+    <div><b id="o_c">–</b><span>이 반경에서 미끄러지지 않는 최고 속도</span></div>
+    <div><b id="o_s">–</b><span>최고속도에서 제동 거리 (뒷바퀴만)</span></div>
+    <div><b id="o_e">–</b><span>최고속도의 운동 에너지</span></div>
+  </div>
+</div>
+</div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><a class="btn pri" href="./">3D 가이드로 돌아가기</a></div></section>
+<script>
+{const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value);
+ const f=(x,d)=>isFinite(x)?x.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d}):'–';
+ function run(){const rpm=num('i_rpm'),tq=num('i_tq'),G=num('i_z2')/num('i_z1'),r=num('i_d')*.0254/2,m=num('i_m'),mu=num('i_mu'),del=num('i_a')*Math.PI/180,g=9.81,L=1.18;
+  const v=rpm/G*2*Math.PI*r/60,F=tq*G*.9/r,a=F/m,R=L/Math.tan(del),vc=Math.sqrt(mu*g*R),s=v*v/(2*mu*g*.62),E=.5*m*v*v;
+  let t=0,vv=0;for(let i=0;i<4000&&vv<v*.98;i++){const res=.02*m*g+.36*vv*vv,Fd=Math.min(F,4000/Math.max(vv,.1)*.9);vv+=Math.max(0,(Fd-res)/m)*.01;t+=.01}
+  $('o_g').textContent=f(G,2)+' : 1';$('o_v').textContent=f(v*3.6,1)+' km/h';$('o_f').textContent=f(F,0)+' N';$('o_a').textContent=f(a,2)+' m/s²';
+  $('o_t').textContent=vv<v*.98?'도달 못 함':f(t,1)+' 초';$('o_r').textContent=f(R,2)+' m';$('o_c').textContent=f(vc*3.6,1)+' km/h';$('o_s').textContent=f(s,1)+' m';$('o_e').textContent=f(E/1000,1)+' kJ'}
+ document.getElementById('cf').addEventListener('input',run);run()}
+</script>
+</main>
+<footer class="site-f"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/img/logo.svg" alt="" width="24" height="24"><b>GPHS</b><span>cosmos</span></a>
+  <span>김포호수고등학교 물리지구 동아리 코스모스 · © <span id="year">2026</span></span>
+  <nav aria-label="사이트 정보"><a href="../../about.html">동아리 소개</a><a href="../../privacy.html">개인정보처리방침</a><a href="../../contact.html">문의</a><a href="https://github.com/ChoiCollet/gphscosmos" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+</div></footer>
+<script src="../../assets/js/projects.js"></script><script src="../../assets/js/site.js"></script>
+</body>
+</html>
