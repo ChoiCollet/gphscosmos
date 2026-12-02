@@ -34,7 +34,6 @@
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
 .orbit{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
 .orbit svg{width:100%;height:100%;display:block}
-.orbit .spin{transform-origin:50% 50%;animation:sp 60s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .what{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
 .what div{background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:18px}
@@ -52,12 +51,17 @@
     <div class="cta"><a class="btn pri" href="projects/go-kart/">고카트 프로젝트 보기</a><a class="btn" href="about.html">동아리 소개</a></div>
   </div>
   <div class="orbit"><svg viewBox="-60 -60 120 120" role="img" aria-label="코스모스 꽃잎처럼 겹친 네 개의 궤도">
- <g class="spin"><g fill="none" stroke="#d23369" stroke-width="2.6" stroke-linecap="round" opacity=".95">
+ <g class="spin"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="90s" repeatCount="indefinite"/>
+  <g fill="none" stroke="#d23369" stroke-width="2.6" stroke-linecap="round" opacity=".95">
   <ellipse rx="50" ry="15"/><ellipse rx="50" ry="15" transform="rotate(45)"/><ellipse rx="50" ry="15" transform="rotate(90)"/><ellipse rx="50" ry="15" transform="rotate(135)"/></g>
-  <circle r="3.6" cx="50" cy="0" fill="currentColor"/><circle r="2.6" cx="-10.6" cy="-10.6" transform="rotate(45) translate(-25 0)" fill="currentColor"/><circle r="3" cx="0" cy="15" transform="rotate(90)" fill="#f2b630"/></g>
+  <circle r="3.6" fill="currentColor"><animateMotion dur="9s" repeatCount="indefinite" path="M50,0 A50,15 0 1,1 -50,0 A50,15 0 1,1 50,0"/></circle>
+  <g transform="rotate(45)"><circle r="2.6" fill="currentColor"><animateMotion dur="14s" begin="-5s" repeatCount="indefinite" path="M50,0 A50,15 0 1,1 -50,0 A50,15 0 1,1 50,0"/></circle></g>
+  <g transform="rotate(90)"><circle r="3" fill="#f2b630"><animateMotion dur="11s" begin="-3s" repeatCount="indefinite" path="M50,0 A50,15 0 1,1 -50,0 A50,15 0 1,1 50,0"/></circle></g>
+  <g transform="rotate(135)"><circle r="2.2" fill="currentColor"><animateMotion dur="17s" begin="-9s" repeatCount="indefinite" path="M50,0 A50,15 0 1,1 -50,0 A50,15 0 1,1 50,0"/></circle></g></g>
  <circle r="13" fill="#f2b630"/><circle r="13" fill="none" stroke="#e39c12" stroke-width="1.2"/>
 </svg></div>
 </div></section>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.orbit svg').pauseAnimations()</script>
 
 <section class="sec" id="projects-sec" style="padding-top:12px"><div class="wrap">
   <p class="kicker">프로젝트</p>
