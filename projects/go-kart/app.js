@@ -940,7 +940,7 @@ function build(){
   function enterDrive(){mk.visible=false;mkS=null;for(const key in G){const gg=G[key],u=gg.userData;gg.visible=true;u.f=0;u.tgt=0;u.delay=0;gg.position.set(0,0,0)}
     mv=null;resetDrive(false);cones.visible=field.visible=true;Sa.userData.floor.visible=false;cam.near=.08;cam.far=170;cam.updateProjectionMatrix();setLabels([]);ctl.autoRotate=false;ctl.enabled=!DR.chase;theme();
     cam.position.set(-6.2,1.1,11.1);ctl.target.set(-3.7,.3,10.5);driveUI(DR);drawMini()}
-  function exitDrive(){resetDrive(false);G.engine.position.y=0;cones.visible=field.visible=false;Sa.userData.floor.visible=true;cam.near=.03;cam.far=50;cam.updateProjectionMatrix();ctl.enabled=true;
+  function exitDrive(){resetDrive(false);kartRoot.position.set(0,0,0);kartRoot.rotation.set(0,0,0);G.engine.position.y=0;cones.visible=field.visible=false;Sa.userData.floor.visible=true;cam.near=.03;cam.far=50;cam.updateProjectionMatrix();ctl.enabled=true;
     sunA.position.set(2,3.5,1.5);sunA.target.position.set(0,0,0);sunA.target.updateMatrixWorld();theme()}
   function crash(v0,msg){DR.hits++;DR.crashT=2.5;DR.v=0;DR.we*=.6;dmsg(msg||(v0>5?'세게 부딪혔어요! 실제라면 위험해요. [초기화]로 다시':'부딪혔어요. 후진이 없어서 막히면 [초기화]'),2.5)}
   function driveStep(dt){const K=KM_,cl01=x=>Math.max(0,Math.min(1,x));
@@ -948,7 +948,7 @@ function build(){
     const sIn=Math.max(-1,Math.min(1,(INP.l?1:0)-(INP.r?1:0)+INP.wheel+(INP.gyOn?INP.gy:0)));
     DR.wd+=(sIn*2.6-DR.wd)*Math.min(1,dt*6);DR.st=DR.wd/2.6*.45;
     // 엔진·클러치·구동 (작은 단계로 나눠 계산)
-    const n=8,h=dt/n;let Fx=0,P=0,lock=false,slipT=0;
+    const n=Math.max(8,Math.ceil(dt/.00625)),h=dt/n;let Fx=0,P=0,lock=false,slipT=0;
     const Nr=K.m*K.g*K.rearN,grip=K.mu*Nr;
     for(let i=0;i<n;i++){
       const rpm=DR.we*60/(2*Math.PI),tgt=1500+DR.th*2100,gov=DR.on?cl01((tgt-rpm)/180+.05):0;
@@ -1037,7 +1037,7 @@ function build(){
     case 'plug':if(CS.run&&CS.plug){CS.plug=false;stopEng('운전 중에 플러그 캡을 빼면 감전될 수 있어요! 불꽃이 끊겨 엔진이 멈췄어요.','bad');break}CS.plug=!CS.plug;log(CS.plug?'플러그 캡을 끝까지 눌러 끼웠어요.':'플러그 캡을 뺐어요. 이제 실수로 시동이 걸리지 않아요 (체인·클러치 작업 전에).');break;
     case 'vc':if(CS.run)return log('운전 중에는 밸브 커버를 열지 않아요.','bad');if(CS.temp>45)return log('아직 뜨거워요. 식힌 뒤에 열어요.','warn');CS.vc=!CS.vc;log(CS.vc?'볼트 4개를 풀고 커버를 뺐어요. 로커암 2개와 밸브 스프링이 보여요. 밸브 간극 조정(1년·300시간)은 전문가 작업이에요.':'개스킷을 맞춰 커버를 덮고 볼트 4개를 대각선 순서로 조였어요.');break;
     case 'pull':if(CS.run)return log('이미 시동이 걸려 있어요. 돌아가는 중에 당기면 손잡이가 튀어요.','bad');if(pullT>=0)return;pullT=0;pullDone=false;break;
-    case 'reset':Object.assign(CS,CS0());LOG.length=0;log('처음 상태(공장 출고)로 돌렸어요: 오일·휘발유 없음, 밸브·스위치 OFF.');break}
+    case 'reset':pullT=-1;MV.handle.position.copy(MV.handle.userData.p0);MV.setRope();Object.assign(CS,CS0());LOG.length=0;log('처음 상태(공장 출고)로 돌렸어요: 오일·휘발유 없음, 밸브·스위치 OFF.');break}
     ctlUIt=0}
   function tryStart(){CS.pulls++;
     const op=Object.keys(OPEN).filter(k=>CS[k]);if(op.length)return log('먼저 닫으세요: '+op.map(k=>OPEN[k]).join(', '),'bad');
@@ -1059,7 +1059,7 @@ function build(){
   const puffs=[];{const pg=new THREE.SphereGeometry(.03,10,8);for(let i=0;i<16;i++){const m=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({color:0x9a9a9a,transparent:true,opacity:0,depthWrite:false,roughness:1}));m.visible=false;Se.add(m);puffs.push({m,t:9})}}
   const mufMs=engB.parts.muffler,uA=V(Math.cos(AA),Math.sin(AA),0),pdir=V(1,.15,-.35).normalize();
   function enterCtrl(){hiPart(sel);clB.visible=false;inner.visible=false;camTo(...CTLV);ctlLabels();ctlUIt=0}
-  function exitCtrl(){engB.E.position.copy(EB);puffs.forEach(p=>{p.t=9;p.m.visible=false});hiPart('');clB.visible=true}
+  function exitCtrl(){if(pullT>=0){pullT=-1;MV.handle.position.copy(MV.handle.userData.p0);MV.setRope()}engB.E.position.copy(EB);puffs.forEach(p=>{p.t=9;p.m.visible=false});hiPart('');clB.visible=true}
   function ctrlStep(dt){const sm=k=>Math.min(1,dt*k);
     if(CS.valve&&CS.fuel>0&&!CS.cup)CS.bowl=Math.min(1,CS.bowl+dt*.4);
     if(CS.valve&&CS.cup&&CS.fuel>0)CS.fuel=Math.max(0,CS.fuel-dt*.05);
@@ -1118,8 +1118,8 @@ function build(){
     const loc=phi-si*Math.PI;let col=0x7fb7ff,op=.3,em=0;if(si===1){col=0x3f7fff;op=.3+.3*(loc/Math.PI)}if(si===2){col=0xff7a1a;op=.6;em=Math.max(0,1-loc/1.2)}if(si===3){col=0x8a8a8a;op=.35}
     gasM.color.setHex(col);gasM.opacity=op;gasM.emissive.setHex(si===2?0xff5a00:0);gasM.emissiveIntensity=em;
     const fl=si===2&&loc<.5;flash.visible=fl;flashL.intensity=fl?(1-loc/.5)*3:0}
-  (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);
-    if(mode==='drive')driveStep(dt);
+  (function loop(){requestAnimationFrame(loop);const raw=clock.getDelta(),dt=Math.min(raw,.05);
+    if(mode==='drive')driveStep(Math.min(raw,.1));
     else if(mode==='asm'){for(const key in G){const gg=G[key],u=gg.userData;if(!gg.visible)continue;if(u.delay>0)u.delay-=dt;else u.f+=(u.tgt-u.f)*(1-Math.exp(-dt*3.2));gg.position.copy(u.off).multiplyScalar(u.f)}
       if(playing){playT+=dt;if(playT>3.5){playT=0;next()}}
       if(mk.visible&&mkS){mk.position.copy(subPos(mkS));mk.scale.setScalar(1+.18*Math.sin(performance.now()/160))}}
