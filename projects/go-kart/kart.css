@@ -126,34 +126,64 @@ details.more{margin:8px 0}details.more summary{cursor:pointer;font-weight:600;mi
  .crack dl,dl.inner{grid-template-columns:minmax(0,1fr);gap:2px}.crack dd,dl.inner dd{margin-bottom:10px}
  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:600;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.lb{transition:none}}
-/* 직접 조립(정비 게임) */
-#gHud{position:absolute;inset:0;z-index:3;pointer-events:none}#gHud[hidden]{display:none}
-#gHud .gjob,#gBelt,#gHold{pointer-events:auto}
-.gjob{position:absolute;left:12px;top:12px;width:min(370px,calc(100% - 24px));background:color-mix(in srgb,var(--card) 93%,transparent);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:3px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-.gjob .gt{display:flex;justify-content:space-between;align-items:center;gap:8px}.gjob small{color:var(--mute);font-size:12.5px}
-.glv{display:flex;align-items:center;gap:6px;font-size:12.5px}.glv i,.gbar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.glv i{width:64px}
-.glv s,.gbar s{display:block;height:100%;width:0;background:#f2b630;border-radius:9px;transition:width .3s}.gbar{margin-top:4px}.gbar s{background:#32d17d}
-#gTask{font-size:16px;line-height:1.3}#gDo{font-size:14px;line-height:1.45}
-#gBelt{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 136px);display:flex;gap:6px;overflow-x:auto;padding:5px;scrollbar-width:none;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:14px}
-#gBelt::-webkit-scrollbar{display:none}
-#gBelt button{flex:0 0 auto;width:66px;height:58px;display:grid;place-items:center;align-content:center;gap:2px;padding:4px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:600;font-size:11.5px;line-height:1.1;cursor:pointer}
-#gBelt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#gBelt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#gBelt button.need{box-shadow:0 0 0 2px #32d17d inset;animation:gneed 1.1s ease-in-out infinite}
-@keyframes gneed{50%{box-shadow:0 0 0 4px #32d17d inset}}
-#gHold{position:absolute;right:12px;bottom:12px;width:104px;height:104px;border-radius:50%;border:0;padding:0;background:conic-gradient(#32d17d calc(var(--p,0) * 1turn),color-mix(in srgb,var(--ink) 20%,transparent) 0);display:grid;place-content:center;gap:2px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:inherit}
-#gHold::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--red);box-shadow:0 4px 14px rgba(212,42,31,.35);transition:transform .1s}
-#gHold.on::before{transform:scale(.93)}
-#gHold span,#gHold small{position:relative;color:#fff;text-align:center;font-weight:800;font-size:14px;line-height:1.2;padding:0 10px}#gHold small{font-weight:600;font-size:11.5px;opacity:.92}
-#gToast{position:absolute;left:50%;transform:translateX(-50%);bottom:136px;width:max-content;max-width:min(440px,86%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.45;text-align:center;pointer-events:none}
-#gToast.bad{background:var(--red);color:#fff}#gToast.lv,#gToast.ach{background:#f2b630;color:#17151c}#gToast[hidden]{display:none}
-#gDone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,14,.38);pointer-events:auto;z-index:2}#gDone[hidden]{display:none}
-.gcard{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;width:min(340px,88%);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.gcard small{color:var(--mute)}.gcard h3{margin:4px 0 0;font-size:21px;line-height:1.3}.gcard .stars{font-size:30px;color:#f2b630;letter-spacing:4px;margin:2px 0 8px}
-.gcard ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:5px;text-align:left}.gcard li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:4px}
-.gcard .note{font-size:13px;color:var(--mute);margin:0 0 10px}.gcard .row{display:flex;gap:8px}
-.gcard button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}.gcard .pri{background:var(--red);border-color:var(--red);color:#fff}
-body.gm #labels .lb{max-width:170px}
-@media(max-width:600px){.gjob{left:8px;top:8px;width:calc(100% - 16px);padding:8px 10px}#gTask{font-size:15px}#gDo{font-size:13px}
-  #gBelt{left:8px;bottom:8px;max-width:calc(100% - 110px);padding:4px;gap:5px}#gBelt button{width:56px;height:54px;font-size:10.5px}#gHold{right:8px;bottom:8px;width:88px;height:88px}#gHold span{font-size:13px}#gToast{bottom:74px;font-size:13px}}
+/* 3D 화면 도구 */
+#vTools{position:absolute;right:10px;top:10px;z-index:4;display:flex;flex-direction:column;gap:6px}
+#vTools button{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#vTools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vRot[aria-pressed=true]{background:var(--ink);color:var(--bg)}#vFs .fc{display:none}#vFs[aria-pressed=true] .fo{display:none}#vFs[aria-pressed=true] .fc{display:inline}
+#view[data-mode=drive] #vTools{top:136px}
+#vModes,#vNav{display:none}
+#view:fullscreen,#view.fs{height:100vh;height:100dvh;border-radius:0;border:0}
+#view.fs{position:fixed;inset:0;z-index:2000;width:100vw}
+body.fsOn{overflow:hidden}
+body.fsOn #vModes{display:flex;position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:4;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line)}
+#vModes button{border:0;border-radius:9px;padding:7px 14px;background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}#vModes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.fsOn:not(.gm) #view[data-mode=asm] #vNav{display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:4;gap:8px;align-items:center;padding:6px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);max-width:calc(100% - 24px)}
+#vNav button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;cursor:pointer}#vNav #vNext{background:var(--red);border-color:var(--red);color:#fff}
+#vNav span{font-weight:700;font-size:14px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fsOn #view[data-mode=drive] #vModes{top:10px}
+@media(max-width:600px){body.fsOn #view[data-mode=drive] #vModes{top:106px}body.fsOn #vModes button{padding:6px 11px;font-size:13px}}
+body.fsOn #view[data-mode=asm].garage #vModes{display:none}
+/* 직접 조립(정비소) */
+#view.garage{background:radial-gradient(120% 90% at 50% 15%,#30343b,#121317)}
+#view.garage #vTools button{background:rgba(24,26,31,.85);color:#eef0f3;border-color:rgba(255,255,255,.12)}#view.garage #vRot[aria-pressed=true]{background:#f2b630;color:#17151c}
+body.gm #view{height:clamp(460px,74vh,780px)}
+#gHud{position:absolute;inset:0;z-index:3;pointer-events:none;--gp:rgba(22,24,29,.88);--gl:rgba(255,255,255,.12);--gt:#eef0f3;--gm:#a9aeb7;--ga:#f2b630;--gg:#3ddc84;color:var(--gt)}#gHud[hidden]{display:none}
+#gHud .gjob,#gHud .gdock{pointer-events:auto}
+.gjob{position:absolute;left:12px;top:12px;width:min(380px,calc(100% - 76px));background:var(--gp);border:1px solid var(--gl);border-radius:14px;padding:10px 12px;display:grid;gap:3px;box-shadow:0 8px 26px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gjob .gt{display:flex;justify-content:space-between;align-items:center;gap:8px}.gjob small{color:var(--gm);font-size:12.5px;font-weight:600;letter-spacing:.2px}
+.glv{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ga)}.glv i,.gbar{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.glv i{width:64px}
+.glv s,.gbar s{display:block;height:100%;width:0;background:var(--ga);border-radius:9px;transition:width .35s}.gbar{margin-top:4px}.gbar s{background:var(--gg)}
+#gTask{font-size:16px;line-height:1.3}#gDo{font-size:14px;line-height:1.45;color:#ffe3a3}
+.gbtns{display:flex;gap:6px;margin-top:4px}.gbtns button{border:1px solid var(--gl);background:rgba(255,255,255,.06);color:var(--gt);border-radius:8px;padding:4px 10px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.gbtns button[aria-expanded=true]{background:var(--gt);color:#17151c}
+#gOrders{margin:4px 0 0;padding-left:20px;display:grid;gap:2px;font-size:13px;max-height:30vh;overflow:auto}#gOrders li{color:var(--gm)}#gOrders li.on{color:var(--gt);font-weight:700}#gOrders li.ok{color:var(--gg);text-decoration:line-through}#gOrders[hidden],#gTip[hidden]{display:none}
+#gTip{margin:4px 0 0;font-size:13px;line-height:1.55;white-space:pre-line;color:#d9dce2;max-height:28vh;overflow:auto}
+.gdock{position:absolute;left:12px;right:12px;bottom:12px;background:var(--gp);border:1px solid var(--gl);border-radius:14px;padding:6px;box-shadow:0 8px 26px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gtabs{display:flex;gap:4px;margin-bottom:6px}.gtabs button{flex:1;border:0;border-radius:9px;padding:6px 4px;background:rgba(255,255,255,.06);color:var(--gm);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.gtabs button[aria-selected=true]{background:var(--ga);color:#17151c}
+.gtray{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-height:74px;align-items:stretch}.gtray::-webkit-scrollbar{display:none}.gtray[hidden]{display:none}
+.gtray button{flex:0 0 auto;display:grid;justify-items:center;align-content:center;gap:2px;padding:5px 6px;border-radius:10px;border:1px solid var(--gl);background:rgba(255,255,255,.05);color:var(--gt);font-family:inherit;cursor:pointer;min-width:74px}
+.gtray button span{font-weight:700;font-size:12px;line-height:1.15;text-align:center}.gtray button small{font-size:10.5px;color:var(--gm);line-height:1.15;text-align:center;max-width:96px}
+.gtray svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#gT_parts button{width:96px}#gT_parts img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}#gT_parts small{color:var(--gg)}
+#gT_bolts button{width:104px}#gT_tools button{width:70px}
+.gtray button[aria-pressed=true]{background:var(--gt);color:#17151c}.gtray button[aria-pressed=true] small{color:#55595f}
+.gtray button.need{box-shadow:0 0 0 2px var(--gg) inset;animation:gneed 1.1s ease-in-out infinite}@keyframes gneed{50%{box-shadow:0 0 0 4px var(--gg) inset;background:rgba(61,220,132,.16)}}
+.gempty{align-self:center;color:var(--gm);font-size:12.5px;margin:0 8px;white-space:nowrap}
+#gRing{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--gg) calc(var(--p,0) * 1turn),rgba(255,255,255,.18) 0);-webkit-mask:radial-gradient(circle,transparent 21px,#000 22px);mask:radial-gradient(circle,transparent 21px,#000 22px)}#gRing[hidden]{display:none}
+.gpop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:14px;color:var(--ga);text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;animation:gpop 1.1s ease-out forwards;white-space:nowrap}@keyframes gpop{to{transform:translate(-50%,-180%);opacity:0}}
+#gToast{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;width:max-content;max-width:min(460px,88%);background:rgba(240,242,245,.97);color:#17151c;padding:9px 14px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.45;text-align:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#gToast.bad{background:#d42a1f;color:#fff}#gToast.lv,#gToast.ach{background:var(--ga);color:#17151c}#gToast[hidden]{display:none}
+#gDone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,12,.5);pointer-events:auto;z-index:2;padding:12px}#gDone[hidden]{display:none}
+.gcard{background:#1c1e24;color:#eef0f3;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 20px;width:min(380px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.gcard small{color:#f2b630;font-weight:700}.gcard h3{margin:6px 0 4px;font-size:20px;line-height:1.35}.gcard .stars{font-size:30px;color:#f2b630;letter-spacing:4px;margin:2px 0 8px}
+.gcard ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:5px;text-align:left}.gcard ul li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:4px}
+.gcard .note{font-size:13.5px;color:#c4c8cf;margin:4px 0 10px;line-height:1.6;text-align:left;white-space:pre-line}.gcard .row{display:flex;gap:8px;margin-top:6px}
+.gcard ol{text-align:left;margin:6px 0 10px;padding-left:30px;display:grid;gap:4px;font-size:14px;line-height:1.5}.gcard .gorder{max-height:34vh;overflow:auto}
+.gcard button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#eef0f3;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}.gcard .pri{background:#d42a1f;border-color:#d42a1f;color:#fff}
 .steps-g{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;line-height:1.6}
+@media(max-width:600px){#vTools{right:8px;top:8px}#vTools button{width:36px;height:36px}#view[data-mode=drive] #vTools{top:106px}
+  body.gm #view{height:calc(100svh - 120px);min-height:480px}
+  .gjob{left:8px;top:8px;width:calc(100% - 60px);padding:8px 10px;gap:2px}#gTask{font-size:14.5px}#gDo{font-size:13px}.gjob small,.glv{font-size:11.5px}.glv i{width:44px}
+  .gdock{left:6px;right:6px;bottom:6px;padding:5px}.gtabs button{font-size:12.5px;padding:5px 2px}.gtray{min-height:66px}
+  #gT_parts button{width:84px}#gT_parts img{width:46px;height:46px}#gT_bolts button{width:92px}#gT_tools button{width:62px;min-width:62px}.gtray button small{font-size:10px}
+  #gToast{bottom:128px;font-size:13px}#vNav span{max-width:38vw}}
