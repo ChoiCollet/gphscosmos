@@ -54,10 +54,20 @@
     </div>
     <canvas id="mini" hidden></canvas>
     <div id="dmsg" hidden></div>
+    <div id="gHud" hidden>
+      <div class="gjob"><div class="gt"><small id="gStep"></small><span class="glv"><b id="gLv">Lv 1</b><i><s id="gXp"></s></i></span></div><b id="gTask"></b><span id="gDo"></span><i class="gbar"><s id="gBar"></s></i></div>
+      <div id="gBelt" role="toolbar" aria-label="공구칸"></div>
+      <button id="gHold" type="button" aria-label="길게 눌러 작업하기"><span id="gHoldT">조이기</span><small id="gHoldS"></small></button>
+      <div id="gToast" role="status" hidden></div>
+      <div id="gDone" hidden></div>
+    </div>
   </div>
   <div class="tbar" id="tbar">
     <button id="ex" aria-pressed="true">분해도</button>
     <button id="play" aria-pressed="false">자동 재생</button>
+    <button id="bGame" aria-pressed="false">직접 조립</button>
+    <button id="gExpert" aria-pressed="false" hidden>전문가 모드</button>
+    <button id="gMute" aria-pressed="true" hidden>효과음 켬</button>
     <button id="pause" aria-pressed="false" hidden>멈춤</button>
     <button id="dim" aria-pressed="false" hidden>치수</button>
     <button id="bStart" aria-pressed="false" hidden>시동 걸기</button>
@@ -87,6 +97,19 @@
       <details class="more" id="pwrap"><summary>이 단계 부품 <span id="pcount"></span></summary><ul class="chips" id="chips"></ul></details>
       <p class="tip"><b>팁</b> <span id="tip"></span></p>
       <p style="font-size:14px;color:var(--mute);margin:10px 0 0">왼쪽·오른쪽은 운전석에 앉았을 때 기준. 볼트 규격·공구 크기는 사진으로 짐작한 값이라 실제 구멍에 맞춰 확인하세요.</p>
+    </section>
+    <section class="card">
+      <div class="num">직접 조립</div>
+      <h2>볼트 하나씩 내 손으로 조여 보기</h2>
+      <p>보기 아래 <b>직접 조립</b>을 누르면 정비 게임처럼 한 작업씩 직접 해요. 부품을 끼우고 볼트를 조일 때마다 소리가 나요.</p>
+      <ol class="steps-g">
+        <li><b>부품 끼우기</b>: 다음에 달 부품이 <b>초록 반투명</b>으로 보여요. 오른쪽 아래 빨간 버튼(또는 초록 부품)을 길게 누르면 제자리로 쏙 들어가요.</li>
+        <li><b>손으로 먼저</b>: 빨간 볼트는 먼저 <b>손</b>으로 2~3바퀴 끼워요. 공구로 바로 돌리면 나사산이 비뚤게 물려 망가질 수 있어서, 실제로도 꼭 이렇게 해요.</li>
+        <li><b>맞는 공구로 조이기</b>: 아래 공구칸에서 크기가 맞는 공구(10·12·13·14·17·19·24 mm, 고무망치, 플라이어, 자, 케이블 타이)를 골라 길게 누르면 라쳇 소리와 함께 조여지고, 토크 참고값에 닿으면 '딸깍' 소리와 함께 노란 마킹이 생겨요. 4개짜리는 X자 순서로 조여요.</li>
+        <li><b>틀리면 이유를 알려줘요</b>: 소켓 크기가 안 맞거나 손으로 먼저 끼우지 않으면 경고음과 함께 왜 안 되는지 알려줘요. 이건 실수로 세요.</li>
+        <li><b>단계 완료</b>: 실수 횟수로 별 1~3개를 받고, 경험치가 쌓여 레벨이 오르면 조이는 속도가 빨라져요. 업적도 8개 있어요. 진행 기록은 이 기기에만 저장돼요.</li>
+      </ol>
+      <p style="font-size:14px;color:var(--mute);margin:8px 0 0"><b>전문가 모드</b>는 위치 표시·초록 부품·추천 공구 표시를 숨겨요. 순서를 익힌 뒤 도전해 보세요. PC에서는 스페이스(또는 F)로 길게 누르고, 숫자 1~0으로 공구를 골라요. 공구 크기는 사진으로 짐작한 값이라 실제 볼트에 먼저 대 보세요.</p>
     </section>
   </div>
 
@@ -369,6 +392,7 @@
     <details><summary>휘발유에 오일을 섞나요?</summary><p>아니요. 4행정 엔진이라 일반 무연 휘발유(92옥탄 이상)만 넣어요. 오일은 크랭크케이스에 따로 넣어요.</p></details>
     <details><summary>체인과 스프로킷은 왜 왼쪽에 다나요?</summary><p>설명서에 출력축이 축 쪽에서 볼 때 반시계로 돈다고 나와요. 체인은 회전 방향을 바꾸지 않으니, 축이 왼쪽을 봐야 카트가 앞으로 가요.</p></details>
     <details><summary>공기필터 커버에 금이 갔는데 3D펜으로 붙여도 되나요?</summary><p>추천하지 않아요. 커버는 PP 계열인 경우가 많아 3D펜 재료가 잘 붙지 않고 진동에 떨어져요. 판매처 교환이 먼저이고, 그동안은 에폭시와 알루미늄 테이프로 임시 보강해요.</p></details>
+    <details><summary>직접 조립 모드는 실제 조립과 같은가요?</summary><p>순서(부품 → 손으로 끼우기 → 맞는 공구로 조이기 → X자 순서 → 마킹)는 실제와 같게 만들었어요. 다만 볼트 위치는 작업 자리 근처에 모아서 보여 주고, 공구 크기와 토크는 사진·일반 규격으로 짐작한 참고값이에요. 실제로는 볼트에 공구를 먼저 대 보고, 토크렌치가 없으면 '단단히 조인 뒤 조금 더' 정도로 조여요. 게임처럼 Car Mechanic Simulator 2021의 조립 모드(초록으로 다음 부품을 표시하고 길게 눌러 장착)를 참고했어요.</p></details>
     <details><summary>휴대폰을 기울여서 조종할 수 있나요?</summary><p>주행 탭의 '기울여 조향'을 누르면 돼요. 아이폰은 한 번 권한을 물어봐요. 센서가 없거나 막힌 브라우저에서는 화면 핸들을 손으로 돌려요.</p></details>
     <details><summary>실제 최고속도는 얼마인가요?</summary><p>감속비 4.8, 13인치 바퀴, 거버너 3,600 rpm으로 계산하면 약 47 km/h예요. 실제로는 바람·무게·클러치 때문에 더 느려요. 처음 탈 때는 넓은 곳에서 천천히, 헬멧을 쓰고 지도 교사와 함께 타요.</p></details>
   </section>
