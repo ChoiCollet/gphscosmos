@@ -101,62 +101,64 @@ const SUB=[
  [{t:'뒤 프레임을 메인 프레임 뒤에 맞추기',a:[-.335,.13,0],g:'frameRear',u:'뒤 프레임, 보조 1명',h:'차축 하우징 앞쪽 짧은 팔 끝 파이프를 메인 프레임 뒤 아래 브래킷 사이에 넣고 구멍을 일직선으로.'},
   {t:'피벗 볼트 끼우기',a:[-.335,.13,-.2],g:'frameRear',u:'긴 반나사 볼트(M10~M12) 1 + 평와셔 1(머리 쪽)',w:'고무망치(살살)',h:'볼트에 그리스를 살짝 바르고 왼쪽에서 밀어 넣어요. 나사 없는 부분이 파이프 안에 와야 해요.'},
   {t:'반대쪽 와셔·나일론 너트',a:[-.335,.13,.2],g:'frameRear',u:'평와셔 1 + 나일론 너트 1',w:'스패너 2개 (17~19 mm 예상)',h:'볼트 머리를 한 스패너로 잡고 너트를 돌려요. 스윙암이 손으로 위아래 움직일 만큼만, 볼트 끝 나사산이 1~2개 보이게.'}],
- [{t:'M자 가드 대 보기',a:[-.45,.17,0],g:'mguard',h:'하우징 위 탭 4곳(바깥 2, 가운데 2)에 나팔 모양 끝을 맞춰 구멍 위치를 확인해요. 고리가 시트 쪽으로 살짝 기울게.'},
-  {t:'왼쪽 쇼바 아래 고리',a:[-.45,.2,-.19],g:'shocks',u:'볼트 M10 1 + 나일론 너트 1',w:'스패너 2개 (14~17 mm)',h:'하우징 위 탭 사이에 흰 부싱 고리를 넣고 바깥에서 안쪽으로 볼트. 아직 꽉 조이지 않기.'},
-  {t:'왼쪽 쇼바 위 고리',a:[-.37,.5,-.205],g:'shocks',u:'볼트 M10 1 + 나일론 너트 1',h:'한 사람이 프레임을 들어 구멍을 맞춰요.'},
-  {t:'오른쪽 쇼바 아래·위',a:[-.45,.2,.19],g:'shocks',u:'볼트 M10 2 + 나일론 너트 2',h:'왼쪽과 같은 방향으로 볼트를 끼워요.'},
-  {t:'네 곳 최종 조임',a:[-.37,.5,.205],g:'shocks',w:'스패너 2개',h:'고리 안에 금속 슬리브가 있으면 끝까지(약 45 N·m 참고), 부싱만 있으면 쇼바가 살짝 돌 정도. 은색 톱니 링 높이를 좌우 같게.'},
-  {t:'M자 가드 고정',a:[-.45,.17,-.155],g:'mguard',u:'M8 볼트 4 + 평와셔 4 + 나일론 너트 4',w:'12~13 mm 2개',h:'바깥쪽 2개를 먼저 손으로, 가운데 2개를 끼운 뒤 대각선으로 조여요(약 25 N·m 참고). 쇼바·체인과 닿지 않는지 확인.'}],
+ [{t:'M자 가드 대 보기',a:[-.5,.17,0],g:'mguard',h:'차축 하우징 뒤로 나온 탭 4곳(바깥 2, 가운데 2)에 나팔 모양 끝의 받침판을 올려 구멍을 맞춰요. 고리가 시트 쪽으로 살짝 기울게.'},
+  {t:'왼쪽 쇼바 아래 고리',a:[-.5,.2,-.18],g:'shocks',u:'볼트 M10 1 + 나일론 너트 1',w:'스패너 2개 (14~17 mm)',h:'뒤 프레임 옆 파이프 위 탭 2장 사이에 흰 부싱 고리를 넣고, 바깥 탭 → 고리 → 안쪽 탭 순서로 볼트를 통과시켜요. 아직 꽉 조이지 않기.'},
+  {t:'왼쪽 쇼바 위 고리',a:[-.395,.5,-.19],g:'shocks',u:'볼트 M10 1 + 나일론 너트 1',h:'롤바 탭 안쪽에 고리를 대고 한 사람이 프레임을 들어 구멍을 맞춰요. 볼트는 바깥에서 안쪽으로.'},
+  {t:'오른쪽 쇼바 아래·위',a:[-.5,.2,.18],g:'shocks',u:'볼트 M10 2 + 나일론 너트 2',h:'왼쪽과 같은 방향(바깥 → 안쪽)으로 볼트를 끼워요.'},
+  {t:'네 곳 최종 조임',a:[-.395,.5,.19],g:'shocks',w:'스패너 2개',h:'고리 안에 금속 슬리브가 있으면 끝까지(약 45 N·m 참고), 부싱만 있으면 쇼바가 살짝 돌 정도. 은색 톱니 링 높이를 좌우 같게.'},
+  {t:'M자 가드 고정',a:[-.506,.17,-.155],g:'mguard',u:'M8 볼트 4 + 평와셔 4 + 나일론 너트 4',w:'12~13 mm 2개',h:'바깥쪽 2개를 먼저 손으로, 가운데 2개를 끼운 뒤 대각선으로 조여요(약 25 N·m 참고). 쇼바·체인과 닿지 않는지 확인.'}],
  [{t:'하우징 양 끝 베어링 확인',a:[-.45,.14,.197],g:'axle',h:'차축 하우징 양 끝에 베어링이 들어 있는지 봐요. 없으면 낱개 베어링 자리를 다시 확인.'},
   {t:'뒤 차축 통과',a:[-.45,.14,0],g:'axle',h:'톱니 부분이 양쪽 허브 자리에 오게 가운데를 맞춰요. 축에 그리스를 얇게.'},
   {t:'스프로킷 → 귀 4개 허브',a:[-.45,.14,-.215],g:'axle',u:'M6 볼트 4 + 스프링와셔 4 + 너트 4',w:'10 mm 스패너·소켓',h:"'420-48T' 글자가 바깥을 보게. 4개를 손으로 다 끼운 뒤 X자 순서로 조여요(약 10 N·m 참고)."},
   {t:'디스크 → 귀 4개 허브',a:[-.45,.14,.215],g:'axle',u:'M6 볼트 4 + 스프링와셔 4 + 너트 4',w:'10 mm',h:'디스크 면이 흔들리지 않게 X자 순서.'},
   {t:'허브 2개를 차축에 끼우기',a:[-.45,.14,-.2],g:'axle',h:'스프로킷 허브는 왼쪽, 디스크 허브는 오른쪽. 위치는 6단계에서 체인 정렬하며 다시 맞춰요.'},
-  {t:'뒤 허브(귀 3개) 양 끝',a:[-.45,.14,-.345],g:'axle',h:'톱니 구멍을 맞춰 밀어 넣어요.'},
-  {t:'차축 끝 더블 너트',a:[-.45,.14,-.455],g:'axle',u:'큰 금색 얇은 너트 2 (한쪽마다)',w:'큰 스패너 2개 (24~27 mm 예상)',h:'첫 너트로 허브를 고정 → 두 번째 너트를 맞대고, 첫 너트를 잡은 채 두 번째를 반대로 조여 잠가요. 반대쪽도.'},
-  {t:'뒷바퀴 2개',a:[-.45,.14,-.43],g:'rwR',u:'바퀴마다 M8 볼트 3 + 나일론 너트 3',w:'12~13 mm',h:'휠 가운데를 허브에 맞추고 3개를 번갈아 조금씩(약 25 N·m 참고). 공기 주입구가 바깥으로.'}],
+  {t:'뒤 허브(귀 3개) 양 끝',a:[-.45,.14,-.429],g:'axle',h:'톱니 구멍을 맞춰 귀(플랜지)가 바깥을 보게 밀어 넣어요.'},
+  {t:'차축 끝 더블 너트',a:[-.45,.14,-.46],g:'axle',u:'큰 금색 얇은 너트 2 (한쪽마다)',w:'큰 스패너 2개 (24~27 mm 예상)',h:'첫 너트로 허브를 고정 → 두 번째 너트를 맞대고, 첫 너트를 잡은 채 두 번째를 반대로 조여 잠가요. 반대쪽도.'},
+  {t:'뒷바퀴 2개',a:[-.45,.14,-.43],g:'rwR',u:'바퀴마다 M8 볼트 3 + 나일론 너트 3',w:'12~13 mm',h:'휠 가운데 판 구멍 3개를 허브 귀 구멍 3개에 맞추고, 볼트는 허브 안쪽에서 바깥으로, 너트는 휠 바깥에서. 3개를 번갈아 조금씩(약 25 N·m 참고). 공기 주입구가 바깥으로.'}],
  [{t:'왼쪽 너클 끼우기',a:[.55,.17,-.255],g:'steer',h:'너클 원통을 프레임 앞 귀 위·아래 사이에, 팔이 안쪽 뒤를 보게.'},
-  {t:'킹핀 볼트',a:[.55,.215,-.255],g:'steer',u:'긴 반나사 볼트 M10 + 평와셔 + 나일론 너트',w:'스패너 2개 (14~17 mm)',h:'위에서 아래로. 너클이 손으로 부드럽게 돌고 위아래 덜컹임이 없게.'},
-  {t:'앞 허브 베어링',a:[.55,.14,-.31],g:'steer',u:'앞 허브 + (비어 있으면) 베어링 2 + 스페이서 1',w:'고무망치',h:'베어링 → 스페이서 → 베어링 순서. 바깥 링만 살살 두드려 넣어요.'},
-  {t:'허브 고정 너트',a:[.55,.14,-.342],g:'steer',u:'와셔 + 나일론 너트 (M12 예상)',w:'17~19 mm',h:'꽉 조였다가 1/8바퀴 풀어 손으로 잘 돌고 흔들림이 없게.'},
+  {t:'킹핀 볼트',a:[.55,.205,-.255],g:'steer',u:'긴 반나사 볼트 M10 + 평와셔 + 나일론 너트',w:'스패너 2개 (14~17 mm)',h:'위에서 아래로. 너클이 손으로 부드럽게 돌고 위아래 덜컹임이 없게.'},
+  {t:'앞 허브 베어링',a:[.55,.14,-.359],g:'steer',u:'앞 허브 + (비어 있으면) 베어링 2 + 스페이서 1',w:'고무망치',h:'베어링 → 스페이서 → 베어링 순서. 바깥 링만 살살 두드려 넣어요.'},
+  {t:'허브 고정 너트',a:[.55,.14,-.396],g:'steer',u:'와셔 + 나일론 너트 (M12 예상)',w:'17~19 mm',h:'꽉 조였다가 1/8바퀴 풀어 손으로 잘 돌고 흔들림이 없게.'},
   {t:'왼쪽 앞바퀴',a:[.55,.14,-.37],g:'fwR',u:'M8 볼트 3 + 나일론 너트 3',w:'12~13 mm',h:'3개를 번갈아 조금씩.'},
-  {t:'오른쪽 너클·허브·바퀴',a:[.55,.215,.255],g:'steer',h:'왼쪽과 같은 순서로.'},
+  {t:'오른쪽 너클 + 킹핀 볼트',a:[.55,.205,.255],g:'steer',u:'긴 반나사 볼트 M10 + 평와셔 + 나일론 너트',w:'스패너 2개 (14~17 mm)',h:'왼쪽과 같아요. 너클 원통을 프레임 귀 사이에 넣고 위에서 아래로 볼트.'},
+  {t:'오른쪽 앞 허브·고정 너트',a:[.55,.14,.396],g:'steer',u:'앞 허브 + 와셔 + 나일론 너트 (M12 예상)',w:'17~19 mm',h:'베어링이 비어 있으면 왼쪽처럼 고무망치로 먼저 넣고, 너트는 꽉 조였다가 1/8바퀴 풀어요.'},
+  {t:'오른쪽 앞바퀴',a:[.55,.14,.37],g:'fwL',u:'M8 볼트 3 + 나일론 너트 3',w:'12~13 mm',h:'휠 구멍 3개를 허브 귀에 맞추고 3개를 번갈아 조금씩.'},
   {t:'조향축 아래 끝',a:[.5,.192,0],g:'column',h:'굵은 끝(둥근 판·귀 2개)을 아래 지지 탭 구멍에 끼워요.'},
-  {t:'조향축 지지대 달기',a:[.405,.175,.115],g:'colsup',u:'검은 U자 지지대 + M8 볼트 2 + 와셔 + 나일론 너트',w:'12~13 mm',h:'다리 끝 고리 2개를 바닥 프레임 탭에 볼트로, 꼭대기 집게 탭이 조향축 쪽을 보게.'},
+  {t:'조향축 지지대 달기',a:[.405,.188,.087],g:'colsup',u:'검은 U자 지지대 + M8 볼트 2 + 와셔 + 나일론 너트',w:'12~13 mm',h:'다리 끝 고리 2개를 바닥 프레임 탭에 볼트로, 꼭대기 집게 탭이 조향축 쪽을 보게.'},
   {t:'U볼트로 위 고정',a:[.34,.312,0],g:'column',u:'가는 U볼트 1 + 플랜지 너트 2',w:'10 mm',h:'조향축을 지지대 집게 탭에 얹고 U볼트로 감싸요. 두 너트를 번갈아 조여 축이 손으로 부드럽게 돌 정도로.'},
   {t:'핸들 달기',a:[.1,.492,0],g:'column',u:'와셔 + 나일론 너트',w:'13~14 mm',h:'핸들 살이 T자로 보이게 맞추고 조인 뒤 가운데 캡을 눌러 끼워요.'},
-  {t:'짧은 타이로드',a:[.485,.15,.235],g:'steer',u:'로드엔드 볼트 M8 2 + 나일론 너트 2',w:'12~13 mm 2개',h:'조향축 아래 귀 → 가까운 쪽(오른쪽) 너클 팔.'},
-  {t:'긴 타이로드',a:[.485,.15,-.235],g:'steer',u:'로드엔드 볼트 M8 2 + 나일론 너트 2',h:'조향축 아래 귀 → 왼쪽 너클 팔.'},
-  {t:'앞바퀴 정렬·잠금 너트',a:[.475,.161,.1],g:'steer',w:'줄자, 스패너',h:'핸들을 정면에 두고 앞바퀴 앞쪽 간격과 뒤쪽 간격을 재서 같게(또는 앞이 2~3 mm 좁게). 로드를 돌려 맞춘 뒤 얇은 잠금 너트를 조여요.'}],
+  {t:'짧은 타이로드',a:[.485,.15,.235],g:'steer',u:'로드엔드 볼트 M8 2 + 나일론 너트 2',w:'12~13 mm 2개',h:'조향축 아래 위쪽 귀 → 가까운 쪽(오른쪽) 너클 팔. 로드엔드 눈은 귀·팔 아래에 대고 위에서 볼트.'},
+  {t:'긴 타이로드',a:[.485,.15,-.235],g:'steer',u:'로드엔드 볼트 M8 2 + 나일론 너트 2',h:'조향축 아래 아래쪽 귀 → 왼쪽 너클 팔. 조향축 아래를 지나가요.'},
+  {t:'앞바퀴 정렬·잠금 너트',a:[.478,.143,.109],g:'steer',w:'줄자, 스패너',h:'핸들을 정면에 두고 앞바퀴 앞쪽 간격과 뒤쪽 간격을 재서 같게(또는 앞이 2~3 mm 좁게). 로드를 돌려 맞춘 뒤 얇은 잠금 너트를 조여요.'}],
  [{t:'페달 축',a:[.43,.185,0],g:'pedals',u:'긴 볼트 M8 1 + 와셔 2 + 나일론 너트 1',w:'12~13 mm 2개',h:'왼쪽 브레이크, 오른쪽 가속. 스프링이 있으면 걸고, 페달이 스스로 돌아올 만큼 헐겁게.'},
   {t:'고무 패드',a:[.5,.27,.08],g:'pedals',h:'페달 판에 눌러 끼워요.'},
-  {t:'마스터실린더',a:[.31,.218,-.09],g:'brake',u:'M6 볼트 2 + 나일론 너트 2',w:'10 mm',h:'왼쪽 브레이크 페달 뒤 탭에.'},
-  {t:'밀대 ↔ 페달 팔',a:[.43,.2,-.082],g:'brake',u:'핀 또는 볼트 + 나일론 너트',h:'페달을 놓았을 때 밀대에 1~2 mm 여유가 있게.'},
+  {t:'마스터실린더',a:[.325,.186,-.09],g:'brake',u:'M6 볼트 2 + 나일론 너트 2',w:'10 mm',h:'왼쪽 브레이크 페달 뒤 받침판에. 받침 귀 앞뒤 구멍 2개.'},
+  {t:'밀대 ↔ 페달 팔',a:[.4427,.2004,-.08],g:'brake',u:'핀 또는 볼트 + 나일론 너트',h:'페달을 놓았을 때 밀대에 1~2 mm 여유가 있게.'},
   {t:'오일통 세우기',a:[.29,.265,-.14],g:'brake',u:'케이블 타이 또는 클램프',h:'마스터실린더보다 높게.'},
   {t:'호스 길 잡기',a:[-.1,.19,.2],g:'brake',u:'케이블 타이 2~3',h:'프레임을 따라 오른쪽 뒤로. 체인·머플러에서 멀리, 꺾이지 않게. 연결 너트는 절대 풀지 않기.'},
-  {t:'캘리퍼 달기',a:[-.45,.235,.19],g:'brake',u:'볼트 2 + 스프링와셔 2',w:'10~12 mm',h:'디스크가 패드 사이 가운데를 지나게 맞추고 조여요. 바퀴를 돌려 끌리지 않는지.'},
+  {t:'캘리퍼 달기',a:[-.45,.222,.194],g:'brake',u:'볼트 2 + 스프링와셔 2',w:'10~12 mm',h:'디스크가 패드 사이 가운데를 지나게 맞추고 조여요. 바퀴를 돌려 끌리지 않는지.'},
   {t:'브레이크 시험',a:[-.45,.14,.43],g:'rwL',h:'페달을 몇 번 밟아 단단해지는지, 밟은 채 뒷바퀴가 안 도는지. 물렁하면 공기가 든 것 → 선생님께.'}],
  [{t:'엔진 올리기',e:[-.05,.36,0],u:'엔진 (약 16 kg), 2명',h:'출력축이 왼쪽(체인 쪽)을 보게. 오일·휘발유는 아직 넣지 않아요.'},
   {t:'점화플러그 캡 빼기',e:[.07,.24,0],h:'체인·클러치 작업 중 실수로 시동이 걸리지 않게 먼저 빼요. 엔진을 올리기 전에 빼 둬도 좋아요.'},
-  {t:'엔진 볼트 가조립',e:[.03,.02,-.085],u:'M8 볼트 4 + 큰 평와셔 4(긴 구멍 위) + 나일론 너트 4',w:'12~13 mm',h:'손으로 끼우기만. 엔진이 앞뒤로 밀려야 해요.'},
+  {t:'엔진 볼트 가조립',e:[.0285,.016,-.048],u:'M8 볼트 4 + 큰 평와셔 4(긴 구멍 위) + 나일론 너트 4',w:'12~13 mm',h:'손으로 끼우기만. 엔진이 앞뒤로 밀려야 해요.'},
   {t:'출력축에 키 넣기',e:[-.045,.093,.16],u:'작은 사각 키',h:'축 홈에 눌러 넣어요.'},
   {t:'원심 클러치 끼우기',a:[-.623,.264,-.18],g:'drive',u:'원심 클러치 (톱니 10개)',h:'키 홈을 맞춰 밀어 넣고, 톱니가 바깥(체인 쪽).'},
-  {t:'클러치 고정 볼트',a:[-.623,.264,-.228],g:'drive',u:'축 끝 볼트 (M8 예상) + 큰 와셔',w:'12~13 mm',h:'중강도 나사고정제를 바르고 꽉.'},
+  {t:'클러치 고정 볼트',a:[-.623,.264,-.218],g:'drive',u:'축 끝 볼트 (M8 예상) + 큰 와셔',w:'12~13 mm',h:'중강도 나사고정제를 바르고 꽉.'},
   {t:'톱니 일직선 맞추기',a:[-.54,.21,-.215],g:'drive',w:'곧은 자',h:'클러치 톱니와 48T 스프로킷에 자를 대 일직선인지. 아니면 3단계 허브 위치를 옮겨요.'},
   {t:'체인 걸기·연결 링크',a:[-.54,.235,-.215],g:'drive',u:'420 체인 + 연결 링크(핀 링크·바깥 판·클립)',w:'플라이어',h:'두 톱니에 체인을 걸고 핀 링크 → 바깥 판 → 클립. 클립의 막힌 쪽이 체인이 도는 방향을 보게.'},
-  {t:'장력 맞추고 엔진 볼트 최종 조임',e:[.03,.02,.085],w:'12~13 mm',h:'엔진을 뒤로 밀어 체인 가운데 처짐을 1 cm 안팎으로 → X자 순서로 엔진 볼트 4개 최종 조임(약 25 N·m 참고).'},
+  {t:'장력 맞추고 엔진 볼트 최종 조임',e:[.0285,.016,.048],w:'12~13 mm',h:'엔진을 뒤로 밀어 체인 가운데 처짐을 1 cm 안팎으로 → X자 순서로 엔진 볼트 4개 최종 조임(약 25 N·m 참고).'},
   {t:'체인 커버',a:[-.55,.27,-.19],g:'drive',u:'M6 볼트 2 + 와셔 2',w:'10 mm',h:'뒷바퀴를 들고 손으로 돌려 체인이 커버·프레임에 닿지 않는지.'}],
  [{t:'페달 쪽 끝',a:[.5,.25,.08],g:'cables',h:'케이블 끝 둥근 니플을 오른쪽 가속 페달 구멍에 걸어요.'},
   {t:'케이블 길 잡기',a:[-.1,.19,.24],g:'cables',u:'케이블 타이 3~4',h:'프레임을 따라. 머플러·체인에서 멀리, 급하게 꺾지 않기.'},
   {t:'엔진 쪽 끝',a:[-.697,.368,.117],g:'cables',h:'스로틀 조절 레버(토끼·거북이) 구멍에 걸고 피복 끝을 브래킷에 고정. 레버는 거북이 쪽에 두고, 케이블이 토끼 쪽으로 당기게.'},
-  {t:'유격 조절',a:[0,.19,.205],g:'cables',u:'조절 나사 + 잠금 너트',w:'10 mm 스패너',h:'페달을 끝까지 밟으면 레버가 토끼 끝까지, 놓으면 거북이로 완전히 돌아오게 맞추고 잠금 너트를 조여요.'}],
+  {t:'유격 조절',a:[0,.19,.215],g:'cables',u:'조절 나사 + 잠금 너트',w:'10 mm 스패너',h:'페달을 끝까지 밟으면 레버가 토끼 끝까지, 놓으면 거북이로 완전히 돌아오게 맞추고 잠금 너트를 조여요.'}],
  [{t:'시트 올리기',a:[-.12,.25,0],g:'seat',h:'시트 바닥의 작은 구멍 줄과 프레임 시트 탭을 맞춰요.'},
-  {t:'시트 볼트 4개',a:[0,.236,.15],g:'seat',u:'M8 볼트 4 + 큰 평와셔 4 + 나일론 너트 4',w:'12~13 mm',h:'플라스틱이 하얗게 눌리기 직전까지만.'},
-  {t:'안전벨트',a:[-.24,.212,.18],g:'belt',u:'M8 볼트 2 + 와셔 2 + 나일론 너트 2',h:'고리 판을 프레임 탭에 달고 벨트를 시트의 길쭉한 구멍으로 통과.'},
+  {t:'시트 볼트 4개',a:[-.02,.24,.13],g:'seat',u:'M8 볼트 4 + 큰 평와셔 4 + 나일론 너트 4',w:'12~13 mm',h:'플라스틱이 하얗게 눌리기 직전까지만.'},
+  {t:'안전벨트',a:[-.24,.177,.18],g:'belt',u:'M8 볼트 2 + 와셔 2 + 나일론 너트 2',h:'고리 판을 프레임 탭에 달고 벨트를 시트의 길쭉한 구멍으로 통과.'},
   {t:'검은 판',a:[.7,.25,0],g:'plate',h:'아래쪽 클립 홈을 앞 범퍼 파이프에 눌러 끼워요(추정 위치).'}],
  [{t:'모든 볼트 다시 확인 + 유성펜 마킹',a:[-.1,.25,0],g:'frameMain',h:'1단계부터 하나씩 손으로 확인하고, 조인 볼트에 펜으로 선을 그어요. 나일론 너트는 볼트 끝 나사산 1~2개가 보이게.'},
   {t:'조향 확인',a:[.55,.14,.37],g:'fwL',h:'핸들을 끝까지 좌우로 돌려 타이로드·바퀴가 프레임에 닿지 않는지, 덜컹임이 없는지.'},
-  {t:'브레이크 확인',a:[-.45,.235,.19],g:'brake',h:'페달을 밟은 채 카트를 밀어 뒷바퀴가 멈춰 있는지. 오일통에 액이 보이는지.'},
+  {t:'브레이크 확인',a:[-.45,.222,.194],g:'brake',h:'페달을 밟은 채 카트를 밀어 뒷바퀴가 멈춰 있는지. 오일통에 액이 보이는지.'},
   {t:'체인·클러치 확인',a:[-.54,.235,-.215],g:'drive',h:'처짐 1 cm 안팎, 클립 방향, 커버 간섭 없음. 뒷바퀴를 들고 손으로 돌려 걸림 없이 도는지.'},
   {t:'가속 페달 확인',a:[.5,.27,.08],g:'pedals',h:'밟으면 스로틀 레버가 토끼 끝까지, 놓으면 거북이로 완전히 돌아오는지.'},
   {t:'오일·휘발유 넣고 시동',e:[-.12,.042,.118],h:'엔진 탭 → 조작·시동에서 순서를 연습한 뒤, 실제로는 평평한 바깥에서 선생님과 함께. 첫 오일 교환은 1개월 또는 20시간.'}]
@@ -165,11 +167,11 @@ const CAM=[[[2.3,1.7,2.3],[-.1,.3,0]],[[.2,1.4,1.9],[-.25,.18,0]],[[-1.2,.9,1.5]
 const LB=[
  [['메인 프레임','frameMain',[.2,.2,.18]],['뒤 프레임','frameRear',[-.85,.2,0]],['M자 가드','mguard',[-.39,.44,.08]],['쇼바','shocks',[-.41,.36,.2]],['212cc 엔진','engine',[-.05,.37,0]],['시트','seat',[-.34,.64,0]],['핸들','column',[.1,.66,0]],['바퀴','fwL',[.55,.31,.37]],['유압 브레이크','brake',[.32,.24,-.09]],['클러치·체인','drive',[-.6,.34,-.22]]],
  [['메인 프레임','frameMain',[.2,.2,.18]],['너클 자리(귀)','frameMain',[.55,.21,-.255]],['롤바','frameMain',[-.38,.65,0]],['차축 하우징','frameRear',[-.45,.18,0]],['엔진판(긴 구멍)','frameRear',[-.68,.2,0]],['피벗 볼트','frameRear',[-.335,.13,.21]]],
- [['M자 가드','mguard',[-.39,.44,.08]],['쇼바(좌)','shocks',[-.41,.36,-.2]],['쇼바(우)','shocks',[-.41,.36,.2]],['위 볼트','frameMain',[-.37,.52,.21]],['아래 볼트','frameRear',[-.45,.21,.2]]],
- [['뒤 차축','axle',[-.45,.14,.3]],['큰 스프로킷','axle',[-.45,.24,-.215]],['브레이크 디스크','axle',[-.45,.22,.215]],['스프로킷 볼트 4개','axle',[-.45,.165,-.22]],['금색 너트','axle',[-.45,.16,-.455]],['뒷바퀴','rwL',[-.45,.31,.43]]],
- [['조향축 지지대','colsup',[.37,.26,.06]],['너클(검정)','steer',[.55,.22,-.255]],['킹핀 볼트','steer',[.55,.23,.255]],['짧은 타이로드','steer',[.48,.16,.15]],['긴 타이로드','steer',[.48,.16,-.12]],['U볼트','column',[.34,.35,0]],['조향축 아래(귀 2개)','column',[.49,.2,.03]],['핸들 너트+캡','column',[.1,.6,0]]],
+ [['M자 가드','mguard',[-.39,.44,.08]],['쇼바(좌)','shocks',[-.41,.36,-.2]],['쇼바(우)','shocks',[-.41,.36,.2]],['위 볼트','frameMain',[-.395,.52,.2]],['아래 볼트','frameRear',[-.5,.23,.2]]],
+ [['뒤 차축','axle',[-.45,.14,.3]],['큰 스프로킷','axle',[-.45,.24,-.215]],['브레이크 디스크','axle',[-.45,.22,.215]],['스프로킷 볼트 4개','axle',[-.45,.165,-.22]],['금색 너트','axle',[-.45,.16,-.46]],['뒷바퀴','rwL',[-.45,.31,.43]]],
+ [['조향축 지지대','colsup',[.37,.26,.06]],['너클(검정)','steer',[.55,.22,-.255]],['킹핀 볼트','steer',[.55,.23,.255]],['짧은 타이로드','steer',[.48,.155,.15]],['긴 타이로드','steer',[.48,.145,-.12]],['U볼트','column',[.34,.35,0]],['조향축 아래(귀 2개)','column',[.48,.165,.04]],['핸들 너트+캡','column',[.1,.6,0]]],
  [['가속 페달','pedals',[.5,.31,.08]],['브레이크 페달','pedals',[.5,.31,-.08]],['마스터실린더','brake',[.32,.22,-.09]],['오일통','brake',[.29,.3,-.14]],['호스','brake',[-.1,.2,.2]],['캘리퍼','brake',[-.45,.25,.215]]],
- [['212cc 엔진','engine',[-.05,.37,0]],['공기필터 (금!)','engine',[.13,.36,-.08],1],['클러치','drive',[-.623,.33,-.2]],['체인 커버','drive',[-.55,.28,-.215]],['엔진 볼트 4개','engine',[.03,.02,-.085]]],
+ [['212cc 엔진','engine',[-.05,.37,0]],['공기필터 (금!)','engine',[.13,.36,-.08],1],['클러치','drive',[-.623,.33,-.2]],['체인 커버','drive',[-.55,.28,-.215]],['엔진 볼트 4개','engine',[.0285,.02,-.048]]],
  [['가속 케이블','cables',[-.1,.2,.24]],['스로틀 레버','cables',[-.697,.39,.117]],['빨간 스위치','engine',[-.17,.16,-.125]]],
  [['시트','seat',[-.34,.64,0]],['허리 안전벨트','belt',[-.1,.33,0]],['벨트 고리 판','belt',[-.24,.21,.18]],['검은 판','plate',[.7,.3,0]]],
  [['완성!','frameMain',[-.2,.78,0]]]
@@ -193,7 +195,7 @@ const EP=[
  {k:'oilcap',n:'오일 주입구·게이지 (회색 마개)',f:'엔진 오일을 넣는 곳이에요. 마개에 오일 양을 재는 게이지가 붙어 있어요.',w:['SAE 10W-30, SF 등급 이상, 0.6 L (라벨·설명서).','첫 교환은 1개월 또는 20시간, 이후 6개월 또는 100시간마다.','수평에서, 마개를 돌려 잠그지 않은 채 꽂았다 빼서 확인.','상한선은 주입구 아래쪽 가장자리. 넘치게 넣지 않기.'],a:[-.12,.05,.135],v:[-.4,.2,1]},
  {k:'pto',n:'출력축 (PTO)',f:'크랭크축 끝이 밖으로 나온 부분이에요. 원심 클러치를 끼워 힘을 체인으로 보내요.',w:['설명서: 축 쪽에서 보면 반시계 방향으로 돌아요. 그래서 카트에선 축이 왼쪽을 봐야 앞으로 가요.','키 홈과 끝 나사 구멍이 있어요. 키를 넣고 볼트+와셔로 클러치를 고정.','이 계열은 19 mm 축이 흔해요. 클러치 구멍과 맞는지 확인.','축 둘레(오일 씰)에서 오일이 새지 않는지 봐요.'],a:[-.045,.085,.17],v:[.2,.25,1]},
  {k:'crankcase',n:'크랭크케이스',f:'크랭크축·캠축이 들어 있는 알루미늄 몸통이에요. 바닥에 엔진 오일이 고여 있어요.',w:['아래 드레인 볼트는 오일 교환 때 여는 곳.','오일은 엔진이 따뜻할 때 빼야 잘 빠져요.'],a:[-.1,.15,.11],v:[-.5,.3,.9]},
- {k:'base',n:'엔진 받침 (마운트)',f:'엔진을 엔진판에 볼트로 고정하는 다리예요. 구멍이 4개예요.',w:['4개 모두 볼트 + 큰 와셔로 고정.','엔진판의 긴 구멍 덕분에 앞뒤로 밀어 체인 장력을 맞춰요.'],a:[.03,.014,.095],v:[.5,.5,.9]},
+ {k:'base',n:'엔진 받침 (마운트)',f:'엔진을 엔진판에 볼트로 고정하는 다리예요. 구멍이 4개예요.',w:['4개 모두 볼트 + 큰 와셔로 고정.','엔진판의 긴 구멍 덕분에 앞뒤로 밀어 체인 장력을 맞춰요.'],a:[.0285,.016,.048],v:[.5,.5,.9]},
  {k:'clutch',n:'원심 클러치',f:'회전이 빨라지면 안쪽 회색 슈가 원심력으로 벌어져 드럼을 잡고, 드럼의 작은 톱니가 체인을 돌려요. 공회전에선 떨어져 있어 카트가 서 있어요.',w:['드럼 구멍 사이 스프링이 슈를 안쪽으로 당겨요.','작은 톱니 약 10개, 420 체인용이에요.','축 끝 나사 구멍에 고정 볼트 + 큰 와셔.'],a:[-.045,.085,.2],v:[.35,.3,1]}
 ];
 const STK=[{n:'1 흡입',d:'피스톤이 내려가며 흡기 밸브가 열려요. 기화기에서 섞인 공기+휘발유(혼합기)가 빨려 들어와요.'},{n:'2 압축',d:'두 밸브가 닫히고 피스톤이 올라가며 혼합기를 꽉 눌러요.'},{n:'3 폭발',d:'점화플러그가 불꽃을 튀기면 혼합기가 타며 피스톤을 세게 밀어요. 힘이 나는 건 네 번 중 이때뿐이고, 나머지는 플라이휠의 관성으로 돌아요.'},{n:'4 배기',d:'배기 밸브가 열리고 피스톤이 올라가며 탄 가스를 머플러로 밀어내요.'}];
@@ -462,13 +464,31 @@ function build(){
     if(type==='nyloc'){const b=new THREE.Mesh(gc('nb'+d,()=>new THREE.CylinderGeometry(hr*.78,hr*.78,d*.5,16)),blue);b.position.y=h/2+d*.25;g.add(b)}
     if(type==='flange'){const f=new THREE.Mesh(gc('nf'+d,()=>new THREE.CylinderGeometry(hr*1.25,hr*1.25,d*.35,18)),zinc);f.position.y=-h/2;g.add(f)}
     return g}
+  /* 체결 부품: 볼트 머리(p)에서 dir 방향으로 몸통. 직접 조립 게임이 이 실제 위치를 그대로 씀
+     o.k = 볼트를 끼우는 작업, o.kn = 너트를 끼우는 작업(없으면 o.k), o.m = 'bn'(볼트+너트)·'b'(탭 구멍)·'n'(너트만)·'slide'(망치로 밀어 넣기) */
+  const FST=[],VKO=[],holeM=new THREE.MeshBasicMaterial({color:0x0b0b0c});
+  const nutH=(d,t)=>(t==='jam'?.9:1.6)*d;
+  function nutW(n,d,t,k){const w=new THREE.Mesh(gc('w'+d+k,()=>new THREE.CylinderGeometry(d*k,d*k,d*.35,22)),zinc);w.position.y=-(nutH(d,t)/2+(t==='flange'?d*.35:0)+d*.175);n.add(w)}
+  function fmeta(g,o,n){g.userData.F={k:o.k||null,kn:o.kn||o.k||null,m:o.m||(n&&!g.userData.lone?'bn':'b'),nut:n,nutAt:n?n.position.y:0,len:o.len||0,d:o.d,lone:!!g.userData.lone,p0:g.position.clone(),q0:g.quaternion.clone()};if(o.k)FST.push(g);return g}
   function fast(p,dir,len,d,o){o=o||{};const g=new THREE.Group(),hr=d*1.9,hh=d*1.3;
     const head=new THREE.Mesh(gc('h'+d,()=>new THREE.CylinderGeometry(hr,hr,hh,6)),zinc);head.position.y=-hh/2-d*.35;g.add(head);
     if(o.flange!==false){const f=new THREE.Mesh(gc('f'+d,()=>new THREE.CylinderGeometry(hr*1.28,hr*1.28,d*.35,18)),zinc);f.position.y=-d*.17;g.add(f)}
     if(o.washer){const w=new THREE.Mesh(gc('w'+d+o.washer,()=>new THREE.CylinderGeometry(d*o.washer,d*o.washer,d*.35,22)),zinc);w.position.y=d*.17;g.add(w)}
     const sh=new THREE.Mesh(gc('s'+d,()=>new THREE.CylinderGeometry(d,d,1,10)),zinc);sh.scale.y=len;sh.position.y=len/2;g.add(sh);
-    if(o.nut){const n=nut(d,o.nut);n.position.y=o.nutAt||len-d*1.6;g.add(n)}
-    g.quaternion.setFromUnitVectors(V(0,1,0),V(...dir).normalize());g.position.set(...p);return g}
+    let n=null;if(o.nut){n=nut(d,o.nut);n.position.y=o.nutAt||len-d*1.6;if(o.nw)nutW(n,d,o.nut,o.nw);g.add(n)}
+    g.quaternion.setFromUnitVectors(V(0,1,0),V(...dir).normalize());g.position.set(...p);return fmeta(g,Object.assign({len,d},o),n)}
+  /* 맞물림 계산: s = 와셔(없으면 볼트 머리)가 닿는 면, grip = 조이는 판들의 총 두께. 너트는 반대쪽 면에 정확히 붙음 */
+  function jt(s,dir,grip,d,o){o=o||{};const D=V(...dir).normalize(),tw=o.washer?d*.35:0,p=V(...s).addScaledVector(D,-tw);let len,nutAt;
+    if(o.nut){const nh=nutH(d,o.nut),fl=o.nut==='flange'?d*.35:0,nw=o.nw?d*.35:0;nutAt=tw+grip+nw+fl+nh/2;len=nutAt+nh/2+(o.nut==='nyloc'?d*.5:0)+(o.pro!=null?o.pro:d*.9)}
+    else len=tw+grip+(o.tap||d*2.4);
+    return fast(p.toArray(),dir,len,d,Object.assign({},o,{nutAt}))}
+  /* 볼트 없이 너트만 (차축 끝·스핀들·U볼트·핸들·케이블 조절): s = 너트가 닿는 면, out = 바깥(풀리는) 방향 */
+  function lnut(s,out,d,t,o){o=o||{};const g=new THREE.Group();g.userData.lone=1;const n=nut(d,t);n.position.y=(o.nw?d*.35:0)+(t==='flange'?d*.35:0)+nutH(d,t)/2;if(o.nw)nutW(n,d,t,o.nw);g.add(n);
+    g.quaternion.setFromUnitVectors(V(0,1,0),V(...out).normalize());g.position.set(...s);return fmeta(g,Object.assign({m:'n',d},o),n)}
+  /* 판에 뚫린 구멍(검은 원): 볼트가 지나가면 테두리가 보임 */
+  function hole(g,c,dir,r,t){const h=mesh(gc('ho'+r,()=>new THREE.CylinderGeometry(r,r,1,18)),holeM,c);h.scale.y=t+.0008;h.quaternion.setFromUnitVectors(V(0,1,0),V(...dir).normalize());h.castShadow=h.receiveShadow=false;g.add(h);return h}
+  /* 직접 조립에서 그 작업 때 나타나는 부품 (sl = 끼워 넣는 방향의 반대, 진행도에 맞춰 밀려 들어옴) */
+  function vk(o,k,sl){o.userData.vk=k;o.userData.vp=o.position.clone();if(sl)o.userData.sl=V(...sl);VKO.push(o);return o}
 
   /* ---- 바퀴 13x5.00-6 ---- */
   const treadTex=canvasTex(1024,256,(x,w,h)=>{x.fillStyle='#202022';x.fillRect(0,0,w,h);x.strokeStyle='#060606';x.lineCap='round';
@@ -476,23 +496,24 @@ function build(){
       x.lineWidth=4;x.beginPath();x.moveTo(x0+18,100);x.quadraticCurveTo(x0+30,112,x0+26,122);x.stroke()}
     x.fillStyle='#3d3d40';x.font='bold 22px sans-serif';for(let k=0;k<2;k++){x.fillText('13X5.00-6   TUBELESS   DOT',k*512+40,30);x.save();x.translate(k*512+40,232);x.fillText('13X5.00-6   TUBELESS   DOT',0,0);x.restore()}});
   const tireM=M(0xffffff,0,.92,{map:treadTex,bumpMap:treadTex,bumpScale:.004});
-  const lugT=[0,1,2].map(i=>Math.PI/2+i*Math.PI*2/3);
+  /* 사진 실측 비율: 휠 볼트 원 반지름 = 림 가장자리의 0.50, 가운데 구멍 = 0.30 → 허브 귀 구멍도 같은 원(LUG)에 */
+  const lugT=[0,1,2].map(i=>Math.PI/2+i*Math.PI*2/3),LUG=.043;
   function wheel(s){const w=new THREE.Group(),k=new THREE.Group(),r=.14,W=.12;
     const prof=[[.084,-W/2],[r-.026,-W/2],[r-.009,-W/2+.008],[r-.001,-W/2+.026],[r,0],[r-.001,W/2-.026],[r-.009,W/2-.008],[r-.026,W/2],[.084,W/2]].map(p=>new THREE.Vector2(p[0],p[1]));
     k.add(mesh(new THREE.LatheGeometry(prof,64),tireM));
     const rimG=gc('rim',()=>new THREE.CylinderGeometry(.086,.086,W*.84,40,1,true));k.add(mesh(rimG,M(0xbfc4ca,.75,.35,{side:THREE.DoubleSide})));
     [1,-1].forEach(t=>{const lip=mesh(gc('lip',()=>new THREE.TorusGeometry(.088,.0045,8,40)),sil,[0,t*W*.42,0]);lip.rotation.x=Math.PI/2;k.add(lip)});
-    const face=mesh(gc('rface',()=>ext(circleShape(.086),[circ(0,0,.02)].concat(lugT.map(a=>circ(Math.cos(a)*.036,Math.sin(a)*.036,.005))),.004)),sil);face.rotation.x=-Math.PI/2;face.position.y=W*.2;k.add(face);
+    const face=mesh(gc('rface'+s,()=>ext(circleShape(.086),[circ(0,0,.026)].concat(lugT.map(a=>circ(Math.cos(a)*LUG,s*Math.sin(a)*LUG,.0045))),.004)),sil);face.rotation.x=-Math.PI/2;face.position.y=W*.2;k.add(face);
     const cone=mesh(gc('rcone',()=>new THREE.CylinderGeometry(.06,.084,W*.2,40,1,true)),M(0xb3b8be,.75,.35,{side:THREE.DoubleSide}),[0,W*.3,0]);k.add(cone);
-    const back=mesh(gc('rback',()=>ext(circleShape(.086),[circ(0,0,.02)],.004)),sil);back.rotation.x=-Math.PI/2;back.position.y=-W*.2;k.add(back);
-    lugT.forEach(a=>{const n=nut(.0034,'nyloc');n.position.set(Math.cos(a)*.036,W*.2+.004,-Math.sin(a)*.036);k.add(n)});
+    const back=mesh(gc('rback',()=>ext(circleShape(.086),[circ(0,0,.026)],.004)),sil);back.rotation.x=-Math.PI/2;back.position.y=-W*.2;k.add(back);
     k.add(rod([.062,W*.2,0],[.07,W*.36,0],.003,dark));
     k.rotation.x=s>0?Math.PI/2:-Math.PI/2;w.add(k);return w}
   function circleShape(r){const s=new THREE.Shape();s.absarc(0,0,r,0,Math.PI*2,false);return s}
 
   /* ---- 허브 ---- */
-  function hub(n,r,p,len,dir,spl){const k=new THREE.Group();k.add(cylZ(.021,len,[0,0,0],brass));
-    const fl=mesh(ext(lobeShape(n,r*.5,r),[circ(0,0,.014)].concat(Array.from({length:n},(_,i)=>{const a=Math.PI/2+i*Math.PI*2/n;return circ(Math.cos(a)*r*.8,Math.sin(a)*r*.8,.0045)})),.006),brass);fl.position.z=dir*len/2;k.add(fl);
+  /* 허브: 귀 구멍은 반지름 r*0.8 원 위. fz = 플랜지 위치(없으면 관 끝) */
+  function hub(n,r,p,len,dir,spl,fz,a0,hr){const k=new THREE.Group();k.add(cylZ(.021,len,[0,0,0],brass));a0=a0==null?Math.PI/2:a0;
+    const fl=mesh(ext(lobeShape(n,r*.5,r),[circ(0,0,.014)].concat(Array.from({length:n},(_,i)=>{const a=Math.PI/2+i*Math.PI*2/n;return circ(Math.cos(a)*r*.8,Math.sin(a)*r*.8,hr||.0045)})),.006),brass);fl.position.z=fz!=null?fz:dir*len/2;fl.rotation.z=a0-Math.PI/2;k.add(fl);
     if(spl)for(let i=0;i<12;i++){const a=i/12*Math.PI*2;k.add(bx([.002,.004,len*1.02],[Math.cos(a)*.0145,Math.sin(a)*.0145,0],dark,[0,0,a]))}
     k.position.set(p[0],p[1],p[2]);return k}
 
@@ -522,7 +543,7 @@ function build(){
     const MV={};const mvs=(k,g)=>{MV[k]=g;g.userData.p0=g.position.clone();return g};
     const T=(o,c)=>{o.traverse(m=>{if(m.isMesh)m.userData.ctl=c});return o};
     // 받침
-    const feet=[];[[-.12,.085],[-.12,-.085],[.03,.085],[.03,-.085]].forEach(([x,z])=>{feet.push(bx([.034,.01,.03],[x,.005,z],alu));feet.push(cylY(.0045,.012,[x,.006,z],dk))});
+    const feet=[];[[-.118,.048],[-.118,-.048],[.0285,.048],[.0285,-.048]].forEach(([x,z])=>{feet.push(bx([.034,.016,.03],[x,.008,z],alu));feet.push(cylY(.0052,.0164,[x,.0082,z],dk))});
     P('base',bx([.19,.014,.2],[-.045,.007,-.005],alu),...feet);
     // 크랭크케이스 + PTO 커버
     const cc=[bx([.18,.17,.2],[-.05,.1,-.005],alu),bx([.15,.13,.012],[-.05,.095,.101],aluD),bx([.075,.075,.006],[C[0],C[1],.11],alu)];
@@ -651,9 +672,14 @@ function build(){
   const both=f=>{f(1);f(-1)};
   const D8=.0034,D10=.0043,D6=.0026,AX=-.45;
   const UM=1/1.178,EKX=.376*UM/.34,EKY=.335*UM/.355,EKZ=.313*UM/.376,EK=EKY,EX=[-.66,.194,-.215+EKZ*.144+.039];
-  const FEET=[[-.12,.085],[-.12,-.085],[.03,.085],[.03,-.085]].map(([x,z])=>[EX[0]-EKX*x,EX[2]-EKZ*z]);
+  /* 212cc 받침 구멍 간격 162 × 80 mm (공식 사양) → 엔진 좌표 x -.118/.0285, z ±.048 */
+  const FEET=[[-.118,.048],[-.118,-.048],[.0285,.048],[.0285,-.048]].map(([x,z])=>[EX[0]-EKX*x,EX[2]-EKZ*z]);
   const engW=l=>V(EX[0]-EKX*l[0],EX[1]+EKY*l[1],EX[2]-EKZ*l[2]);
 
+  /* 시트 바닥 곡선(시트 모델과 같은 점) → 시트 브래킷 높이를 시트 바닥에 정확히 맞춤 */
+  const SEATC=[[.035,.248],[-.01,.228],[-.1,.218],[-.19,.222],[-.25,.245],[-.285,.31],[-.315,.44],[-.345,.6]];
+  const seatPts=new THREE.CatmullRomCurve3(SEATC.map(p=>V(p[0],p[1],0))).getPoints(400),seatY=x=>{let b=seatPts[0];seatPts.forEach(q=>{if(q.y<.3&&Math.abs(q.x-x)<Math.abs(b.x-x))b=q});return b.y};
+  const SBX=[-.02,-.2],SBZ=.13,MGZ=[-.155,-.022,.022,.155],MGX=AX-.056;
   /* 1. 메인 프레임 */
   let g=grp('frameMain');
   both(s=>g.add(bent([[-.36,.17,.25*s],[-.1,.17,.25*s],[.1,.17,.18*s],[.36,.17,.12*s],[.55,.17,.12*s]],.019,red)));
@@ -661,34 +687,40 @@ function build(){
   [[.36,.12],[.1,.18],[-.1,.25],[-.36,.25]].forEach(([x,z])=>g.add(rod([x,.17,z],[x,.17,-z],.016,red)));
   g.add(bent([[.55,.17,.1],[.65,.165,.1],[.69,.165,0],[.65,.165,-.1],[.55,.17,-.1]],.018,red));
   both(s=>{g.add(cylY(.024,.01,[.55,.2,.255*s],red));g.add(cylY(.024,.01,[.55,.14,.255*s],red));g.add(bx([.03,.07,.008],[.55,.17,.236*s],red));
+    [.2,.14].forEach(y=>hole(g,[.55,y,.255*s],[0,1,0],D10*1.25,.01));
     g.add(bent([[.36,.17,.11*s],[.27,.172,.03*s],[.21,.172,.03*s],[.1,.17,.17*s]],.012,red));
     g.add(bx([.13,.006,.09],[.46,.168,.165*s],red));
-    g.add(bx([.03,.006,.03],[.405,.175,.115*s],red));
-    g.add(rod([-.36,.45,.235*s],[-.12,.17,.25*s],.014,red));g.add(bx([.04,.04,.012],[-.37,.5,.212*s],red));
-    g.add(bx([.04,.06,.008],[-.335,.145,.178*s],red));[0,-.24].forEach(x=>g.add(bx([.03,.006,.03],[x,.19,.15*s],red)));
-    g.add(bx([.03,.025,.01],[.43,.18,.11*s],red))});
-  g.add(bx([.15,.006,.22],[.455,.163,0],plateM));g.add(bx([.24,.006,.24],[.23,.163,0],plateM));
-  g.add(bx([.05,.006,.05],[.5,.186,0],red));
+    g.add(bx([.03,.006,.03],[.405,.177,.087*s],red));hole(g,[.405,.177,.087*s],[0,1,0],D8*1.25,.006);
+    g.add(rod([-.36,.45,.235*s],[-.12,.17,.25*s],.014,red));g.add(bx([.045,.03,.006],[-.38,.5,.198*s],red));hole(g,[-.395,.5,.198*s],[0,0,1],D10*1.25,.006);
+    g.add(bx([.04,.06,.008],[-.335,.145,.178*s],red));hole(g,[-.335,.13,.178*s],[0,0,1],D10*1.25,.008);
+    SBX.forEach(x=>{const py=seatY(x)-.0145,z=SBZ*s;g.add(bx([.03,.005,.03],[x,py,z],red));hole(g,[x,py,z],[0,1,0],D8*1.25,.005);g.add(slab([-.1,.184,z],[x+(x>-.1?-.012:.012),py-.002,z],.02,.005,red))});
+    g.add(bx([.03,.005,.062],[-.24,.17,.2*s],red));hole(g,[-.24,.17,.18*s],[0,1,0],D8*1.25,.005);
+    g.add(bx([.03,.025,.01],[.43,.18,.11*s],red));hole(g,[.43,.185,.11*s],[0,0,1],D8*1.25,.01)});
+  g.add(bx([.085,.006,.22],[.4225,.163,0],plateM));g.add(bx([.24,.006,.24],[.23,.163,0],plateM));
+  g.add(bx([.05,.006,.05],[.5,.186,0],red));hole(g,[.5,.186,0],[0,1,0],.0095,.006);
+  g.add(bx([.13,.004,.03],[.325,.18,-.09],red));[.268,.382].forEach(x=>hole(g,[x,.18,-.09],[0,1,0],D6*1.3,.004));
   g.add(bent([[-.35,.17,.245],[-.36,.45,.235],[-.38,.6,.17],[-.38,.63,0],[-.38,.6,-.17],[-.36,.45,-.235],[-.35,.17,-.245]],.019,red));
 
   /* 1. 뒤 프레임: 앞 = 차축 하우징, 가운데 = 엔진판, 뒤 = 범퍼 */
   g=grp('frameRear');
   g.add(cylZ(.026,.38,[AX,.14,0],red));g.add(cylZ(.016,.34,[-.335,.13,0],red));
   both(s=>{g.add(cylZ(.031,.012,[AX,.14,.19*s],red));g.add(rod([AX,.14,.15*s],[-.335,.13,.15*s],.016,red));
-    g.add(rod([AX,.15,.18*s],[-.88,.17,.18*s],.017,red));g.add(bx([.04,.03,.012],[AX,.178,.19*s],red))});
-  [-.56,-.79,-.88].forEach(x=>g.add(rod([x,.17,.18],[x,.17,-.18],.015,red)));
+    g.add(rod([AX,.15,.18*s],[-.88,.17,.18*s],.017,red));
+    [-1,1].forEach(o=>{const z=(.18+o*.0135)*s;g.add(bx([.03,.058,.005],[AX-.05,.189,z],red));hole(g,[AX-.05,.2,z],[0,0,1],D10*1.25,.005)})});
+  [-.6,-.79,-.88].forEach(x=>g.add(rod([x,.17,.18],[x,.17,-.18],.015,red)));
   g.add(bx([.275,.008,.3],[-.6625,.19,0],red));
-  FEET.forEach(([x,z])=>g.add(bx([.05,.002,.012],[x,.1945,z],dark)));
+  FEET.forEach(([x,z])=>g.add(bx([.024,.0022,.0078],[x+.006,.1945,z],holeM)));
   g.add(bent([[-.88,.17,.18],[-.95,.2,.17],[-.99,.27,.1],[-.99,.27,-.1],[-.95,.2,-.17],[-.88,.17,-.18]],.019,red));
-  g.add(bx([.05,.07,.006],[AX,.2,.2],red));
-  [-.155,-.012,.012,.155].forEach(z=>g.add(bx([.04,.006,.022],[AX,.168,z],red)));
-  g.add(fast([-.335,.13,-.2],[0,0,1],.4,D10,{washer:2.3,nut:'nyloc',nutAt:.395}));
+  g.add(bx([.05,.07,.006],[AX,.2,.194],red));[1,-1].forEach(o=>hole(g,[AX+.016*o,.222,.194],[0,0,1],D6*1.3,.006));
+  MGZ.forEach(z=>{g.add(bx([.062,.005,.016],[AX-.036,.1635,z],red));hole(g,[MGX,.1635,z],[0,1,0],D8*1.25,.005)});
+  g.add(jt([-.335,.13,-.182],[0,0,1],.364,D10,{washer:2.3,nut:'nyloc',nw:2.3,k:'1-1',kn:'1-2',m:'slide'}));
 
   /* 2. 검은 M자 가드 (U 두 개) */
   g=grp('mguard');
-  {const mH=.27,mp=(z,h)=>[AX+.25*h,.172+h,z];
-   [[-.155,-.012],[.012,.155]].forEach(([z0,z1])=>{const w=z1-z0;g.add(bent([mp(z0,0),mp(z0,.62*mH),mp(z0+.12*w,.93*mH),mp((z0+z1)/2,mH),mp(z1-.12*w,.93*mH),mp(z1,.62*mH),mp(z1,0)],.0095,blk))});
-   [-.155,-.012,.012,.155].forEach(z=>{const f=mesh(new THREE.CylinderGeometry(.0095,.016,.022,16),blk,mp(z,.011));f.rotation.z=-.24;g.add(f);g.add(bx([.034,.004,.022],[AX,.173,z],blk));g.add(fast([AX,.182,z],[0,-1,0],.028,D8,{washer:2.2,nut:'nyloc',nutAt:.025}))})}
+  {const mH=.27,mp=(z,h)=>[AX-.036+.25*h,.17+h,z];
+   [[MGZ[0],MGZ[1]],[MGZ[2],MGZ[3]]].forEach(([z0,z1])=>{const w=z1-z0;g.add(bent([mp(z0,0),mp(z0,.62*mH),mp(z0+.12*w,.93*mH),mp((z0+z1)/2,mH),mp(z1-.12*w,.93*mH),mp(z1,.62*mH),mp(z1,0)],.0095,blk))});
+   MGZ.forEach(z=>{const f=mesh(new THREE.CylinderGeometry(.0095,.016,.022,16),blk,mp(z,.011));f.rotation.z=-.24;g.add(f);g.add(bx([.062,.004,.016],[AX-.036,.168,z],blk));hole(g,[MGX,.168,z],[0,1,0],D8*1.25,.004);
+     g.add(jt([MGX,.17,z],[0,-1,0],.009,D8,{washer:2.2,nut:'nyloc',k:'2-5'}))})}
 
   /* 2. 쇼바 */
   g=grp('shocks');
@@ -700,100 +732,123 @@ function build(){
     [L*.15,L*.85].forEach((y,j)=>{s.add(mesh(new THREE.CylinderGeometry(.036,.036,.012,24),sil,[0,y,0]));if(!j)for(let i=0;i<8;i++){const a=i/8*Math.PI*2;s.add(bx([.006,.012,.006],[Math.cos(a)*.037,y,Math.sin(a)*.037],sil,[0,-a,0]))}});
     [0,L].forEach(y=>{const e=mesh(new THREE.CylinderGeometry(.015,.015,.022,20),wht,[0,y,0]);e.rotation.x=Math.PI/2;s.add(e);const sl=mesh(new THREE.CylinderGeometry(.006,.006,.024,12),steel,[0,y,0]);sl.rotation.x=Math.PI/2;s.add(sl)});
     s.position.copy(A);s.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return s}
-  both(s=>{g.add(shock([AX,.2,.19*s],[-.37,.5,.205*s]));
-    g.add(fast([AX,.2,(.19+.03)*s],[0,0,-s],.05,D10,{nut:'nyloc',nutAt:.046}));
-    g.add(fast([-.37,.5,(.205+.03)*s],[0,0,-s],.05,D10,{nut:'nyloc',nutAt:.046}))});
+  /* 아래: 뒤 프레임 옆 파이프 위 탭 2장(클레비스) 사이 · 위: 롤바 탭 1장 안쪽 */
+  both(s=>{g.add(shock([AX-.05,.2,.18*s],[-.395,.5,.184*s]));
+    g.add(jt([AX-.05,.2,.196*s],[0,0,-s],.032,D10,{nut:'nyloc',k:s<0?'2-1':'2-3'}));
+    g.add(jt([-.395,.5,.201*s],[0,0,-s],.028,D10,{nut:'nyloc',k:s<0?'2-2':'2-3'}))});
 
   /* 3. 뒤 차축 (스프로킷 왼쪽 -z, 디스크 오른쪽 +z) */
   g=grp('axle');
-  g.add(cylZ(.013,.92,[AX,.14,0],steel));
+  g.add(cylZ(.013,.95,[AX,.14,0],steel));
   for(let i=0;i<10;i++)g.add(bx([.0022,.027,.82],[AX,.14,0],M(0x6f747b,.8,.45),[0,0,i*Math.PI/5]));
   both(s=>{g.add(mesh(new THREE.TorusGeometry(.02,.004,8,24),dark,[AX,.14,.197*s]));
-    for(let i=0;i<8;i++)g.add(mesh(gc('axt',()=>new THREE.TorusGeometry(.0132,.0009,4,16)),steel,[AX,.14,(.41+i*.006)*s]));
-    g.add(hub(3,.075,[AX,.14,.345*s],.04,s,1));
-    [.45,.458].forEach(z=>{const jn=nut(.0085,'jam');jn.rotation.x=Math.PI/2;jn.position.set(AX,.14,z*s);g.add(jn)})});
-  g.add(hub(4,.06,[AX,.14,-.2],.03,-1,1));g.add(hub(4,.06,[AX,.14,.2],.03,1,1));
-  const spH=[circ(0,0,.022)];for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;spH.push(circ(Math.cos(a)*.029,Math.sin(a)*.029,.0036));spH.push(arcHole(a+.42,a+1.15,.042,.066))}
-  const rspG=new THREE.Group();rspG.position.set(AX,.14,-.215);g.add(rspG);
+    for(let i=0;i<7;i++)g.add(mesh(gc('axt',()=>new THREE.TorusGeometry(.0132,.0009,4,16)),steel,[AX,.14,(.443+i*.0045)*s]));
+    /* 바퀴 허브(귀 3개): 플랜지 바깥면 = 휠 가운데 판 안쪽면(|z| .452) */
+    g.add(vk(hub(3,LUG/.8,[AX,.14,.429*s],.04,s,1),'3-5',[0,0,.07*s]));
+    [.452,.45965].forEach(z=>g.add(lnut([AX,.14,z*s],[0,0,s],.0085,'jam',{k:'3-6'})))});
+  /* 스프로킷·디스크 허브(귀 4개): 귀 구멍 원 = 스프로킷·디스크 볼트 원(반지름 .029), 플랜지는 하우징 쪽 */
+  g.add(vk(hub(4,.029/.8,[AX,.14,-.2175],.035,-1,1,.00825,Math.PI/4,.0031),'3-2'),vk(hub(4,.029/.8,[AX,.14,.2175],.035,1,1,-.00825,Math.PI/4,.0031),'3-3'));
+  const spH=[circ(0,0,.022)];for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;spH.push(circ(Math.cos(a)*.029,Math.sin(a)*.029,.0031));spH.push(arcHole(a+.42,a+1.15,.042,.066))}
+  const rspG=new THREE.Group();rspG.position.set(AX,.14,-.215);g.add(rspG);vk(rspG,'3-2');
   rspG.add(mesh(ext(gearShape(48,.079,.007),spH,.0055),spr));
   const sprT=decal(128,32,.03,.0075,(x,w,h)=>{x.fillStyle='#e7eaee';x.fillRect(0,0,w,h);x.fillStyle='#9aa0a6';x.font='bold 24px sans-serif';x.fillText('420-48T',8,25)});sprT.position.set(0,.073,-.0035);sprT.rotation.y=Math.PI;rspG.add(sprT);
-  for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;rspG.add(fast([Math.cos(a)*.029,Math.sin(a)*.029,.008],[0,0,-1],.022,D6,{nut:'flange',nutAt:.018}))}
-  const dH=[circ(0,0,.02)];for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;dH.push(circ(Math.cos(a)*.029,Math.sin(a)*.029,.0036))}for(let i=0;i<20;i++){const a=i/20*Math.PI*2;dH.push(circ(Math.cos(a)*.062,Math.sin(a)*.062,.0038))}for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2;dH.push(circ(Math.cos(a)*.047,Math.sin(a)*.047,.0035))}
-  const dkG=new THREE.Group();dkG.position.set(AX,.14,.215);g.add(dkG);
+
+  const dH=[circ(0,0,.02)];for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;dH.push(circ(Math.cos(a)*.029,Math.sin(a)*.029,.0031))}for(let i=0;i<20;i++){const a=i/20*Math.PI*2;dH.push(circ(Math.cos(a)*.062,Math.sin(a)*.062,.0038))}for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2;dH.push(circ(Math.cos(a)*.047,Math.sin(a)*.047,.0035))}
+  const dkG=new THREE.Group();dkG.position.set(AX,.14,.2145);g.add(dkG);vk(dkG,'3-3');
   dkG.add(mesh(ext(circleShape(.075),dH,.0045),M(0xb9bec5,.85,.28)));
-  for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;dkG.add(fast([Math.cos(a)*.029,Math.sin(a)*.029,-.008],[0,0,1],.02,D6,{nut:'flange',nutAt:.016}))}
+  /* 볼트 머리는 스프로킷·디스크 바깥면, 너트는 허브 플랜지 안쪽면 */
+  for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,x=AX+Math.cos(a)*.029,y=.14+Math.sin(a)*.029;
+    g.add(jt([x,y,-.21775],[0,0,1],.0115,D6,{nut:'hex',nw:1.9,k:'3-2'}));g.add(jt([x,y,.21675],[0,0,-1],.0105,D6,{nut:'hex',nw:1.9,k:'3-3'}))}
 
   /* 바퀴 */
   const W={};
-  [['rwL',[AX,.14,.43],1],['rwR',[AX,.14,-.43],-1],['fwL',[.55,.14,.37],1],['fwR',[.55,.14,-.37],-1]].forEach(([key,p,s])=>{const w=wheel(s);w.position.set(...p);grp(key).add(w);W[key]=w});
+  /* 휠 볼트: 머리는 허브 플랜지 안쪽면, 나일론 너트는 휠 판 바깥면 (허브 귀 3개 = 휠 구멍 3개) */
+  [['rwL',[AX,.14,.43],1],['rwR',[AX,.14,-.43],-1],['fwL',[.55,.14,.37],1],['fwR',[.55,.14,-.37],-1]].forEach(([key,p,s])=>{const w=wheel(s);w.position.set(...p);grp(key).add(w);W[key]=w;
+    const wk=key[0]==='r'?'3-7':s>0?'4-7':'4-4';lugT.forEach(a=>w.add(jt([Math.cos(a)*LUG,Math.sin(a)*LUG,.016*s],[0,0,s],.01,D8,{nut:'nyloc',k:wk})))});
 
   /* 4. 조향 */
   g=grp('steer');
-  both(s=>{g.add(cylY(.019,.046,[.55,.17,.255*s],blk,24));g.add(mesh(new THREE.TorusGeometry(.013,.004,8,20),steel,[.55,.194,.255*s]).rotateX(Math.PI/2));
-    g.add(bx([.026,.04,.03],[.55,.15,.278*s],blk));g.add(cylZ(.01,.09,[.55,.14,.3*s],steel));
-    for(let i=0;i<6;i++)g.add(mesh(gc('kt',()=>new THREE.TorusGeometry(.0101,.0007,4,14)),steel,[.55,.14,(.33+i*.003)*s]));
-    g.add(hub(3,.07,[.55,.14,.31*s],.05,s,0));
-    g.add(slab([.55,.15,.24*s],[.485,.15,.235*s],.018,.008,blk));
-    g.add(fast([.55,.215,.255*s],[0,-1,0],.09,D10,{washer:2.3,nut:'nyloc',nutAt:.088}));
-    const hn=nut(.0042,'nyloc');hn.rotation.x=s*Math.PI/2;hn.position.set(.55,.14,.342*s);g.add(hn);
-    g.add(fast([.485,.162,.235*s],[0,-1,0],.03,D8,{nut:'nyloc',nutAt:.028}))});
-  g.add(rod([.47,.163,.05],[.485,.15,.235],.0065,chrome));g.add(rod([.47,.159,.04],[.485,.15,-.235],.0065,chrome));
-  [[.47,.163,.05],[.485,.15,.235],[.485,.15,-.235]].forEach(p=>{g.add(mesh(new THREE.SphereGeometry(.011,12,10),steel,p))});
-  [[.475,.161,.1],[.477,.156,-.08]].forEach(p=>{const jn=nut(.0045,'jam');jn.position.set(...p);jn.quaternion.setFromUnitVectors(V(0,1,0),V(0,0,1));g.add(jn)});
-  g.add(fast([.47,.172,.045],[0,-1,0],.03,D8,{nut:'nyloc',nutAt:.028}));
+  /* 너클: 프레임 귀 위(.195~.205)·아래(.135~.145) 사이 원통, 킹핀은 위 귀 윗면에서 아래 귀 아랫면까지 */
+  both(s=>{const kn=new THREE.Group();g.add(kn);if(s>0)vk(kn,'4-5');
+    kn.add(cylY(.019,.046,[.55,.17,.255*s],blk,24));kn.add(mesh(new THREE.TorusGeometry(.013,.004,8,20),steel,[.55,.194,.255*s]).rotateX(Math.PI/2));
+    kn.add(bx([.026,.04,.03],[.55,.15,.278*s],blk));kn.add(cylZ(.01,.135,[.55,.14,.3375*s],steel));
+    for(let i=0;i<6;i++)kn.add(mesh(gc('kt',()=>new THREE.TorusGeometry(.0101,.0007,4,14)),steel,[.55,.14,(.393+i*.002)*s]));
+    kn.add(slab([.55,.15,.24*s],[.474,.15,.234*s],.018,.008,blk));hole(kn,[.485,.15,.235*s],[0,1,0],D8*1.25,.008);
+    kn.add(jt([.55,.205,.255*s],[0,-1,0],.07,D10,{washer:2.3,nut:'nyloc',k:s<0?'4-1':'4-5'}));
+    /* 앞 허브: 플랜지 바깥면 = 휠 판 안쪽면(|z| .392), 고정 너트는 허브 끝에 */
+    const fh=new THREE.Group();g.add(fh);vk(fh,s<0?'4-2':'4-6',s<0?[0,0,.06*s]:null);
+    fh.add(hub(3,LUG/.8,[.55,.14,.359*s],.06,s,0));
+    fh.add(lnut([.55,.14,.392*s],[0,0,s],.0042,'nyloc',{nw:2.3,k:s<0?'4-3':'4-6'}));
+    g.add(jt([.485,.154,.235*s],[0,-1,0],.018,D8,{nut:'nyloc',k:s>0?'4-12':'4-13'}))});
+  /* 타이로드: 조향축 아래 귀(짧은 것 → 오른쪽 너클, 긴 것 → 왼쪽 너클). 로드엔드 눈은 귀·팔 아래 */
+  [[[.475,.144,.055],[.485,.141,.235],'4-12'],[[.48,.132,.022],[.485,.141,-.235],'4-13']].forEach(([a,b,k])=>{const t=new THREE.Group();g.add(t);vk(t,k);
+    const A=V(...a),B=V(...b),d=B.clone().sub(A).normalize();t.add(rod(A.clone().addScaledVector(d,.009).toArray(),B.clone().addScaledVector(d,-.009).toArray(),.0065,chrome));[a,b].forEach(p=>t.add(cylY(.009,.01,p,steel,16)));
+    const jn=nut(.0045,'jam');jn.position.copy(A.clone().lerp(B,.3));jn.quaternion.setFromUnitVectors(V(0,1,0),d);t.add(jn)});
   // 조향축: 굵은 끝(둥근 판·칼라·귀 2개) 아래, 가는 나사 끝 위
+  const dn=V(-.4,.3,0).normalize(),SB=V(.5,.192,0),sp=(t)=>SB.clone().addScaledVector(dn,t).toArray(),UP=V(.6,.8,0),US=V(...sp(.2));
   g=grp('colsup');
-  {const ft=[[.405,.175,-.115],[.405,.175,.115]],ap=[.348,.296,0];
-   g.add(bent([ft[0],[.385,.235,-.075],[.36,.282,-.028],ap,[.36,.282,.028],[.385,.235,.075],ft[1]],.0085,blk));
-   ft.forEach(f=>{const e=mesh(new THREE.TorusGeometry(.011,.004,8,20),blk,[f[0],f[1]+.004,f[2]]);e.rotation.x=Math.PI/2;g.add(e);g.add(fast([f[0],f[1]+.01,f[2]],[0,-1,0],.03,D8,{washer:2.2,nut:'nyloc',nutAt:.027}))});
-   [-.012,.012].forEach(z=>g.add(bx([.024,.026,.004],[ap[0],ap[1]+.01,z],blk)))}
+  /* 다리 끝 고리 → 프레임 탭(위에서 볼트), 꼭대기 받침판 → U볼트 두 다리가 지나는 구멍 2개 */
+  {const ft=[[.405,.18,-.087],[.405,.18,.087]],ap=US.clone().addScaledVector(UP,-.0145).toArray(),sc=US.clone().addScaledVector(UP,-.0125);
+   g.add(bent([ft[0],[.385,.235,-.06],[.355,.282,-.025],ap,[.355,.282,.025],[.385,.235,.06],ft[1]],.0085,blk));
+   const sad=new THREE.Mesh(new THREE.BoxGeometry(.026,.004,.05),blk);sad.position.copy(sc);sad.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(dn,UP,V(0,0,1)));sad.castShadow=true;g.add(sad);
+   [.017,-.017].forEach(b=>hole(g,sc.clone().add(V(0,0,b)).toArray(),UP.toArray(),.0034,.004));
+   ft.forEach(f=>{const e=mesh(new THREE.TorusGeometry(.011,.004,8,20),blk,[f[0],f[1]+.004,f[2]]);e.rotation.x=Math.PI/2;g.add(e);g.add(jt([f[0],f[1]+.008,f[2]],[0,-1,0],.014,D8,{washer:2.2,nut:'nyloc',pro:.002,k:'4-9'}))})}
   g=grp('column');
-  const dn=V(-.4,.3,0).normalize(),SB=V(.5,.192,0),sp=(t)=>SB.clone().addScaledVector(dn,t).toArray();
   g.add(rod(sp(0),sp(.5),.0085,chrome));
   g.add(rod(sp(-.003),sp(.003),.03,chrome,28));
   for(let i=0;i<5;i++)g.add(rod(sp(.008+i*.012),sp(.017+i*.012),.0155,chrome,20));
-  g.add(slab(sp(.03),[.47,.165,.045],.02,.006,chrome));g.add(slab(sp(.026),[.47,.161,.035],.016,.006,chrome));
-  {const S=V(...sp(.2)),pp=V(.6,.8,0),zz=V(0,0,1),P=(a,b)=>S.clone().addScaledVector(pp,a).addScaledVector(zz,b).toArray();
-    g.add(bent([P(-.05,.017),P(-.004,.017),P(.011,.011),P(.016,0),P(.011,-.011),P(-.004,-.017),P(-.05,-.017)],.0026,blk));
-    [.017,-.017].forEach(b=>{const n=nut(.0028,'flange');n.position.set(...P(-.045,b));n.quaternion.setFromUnitVectors(V(0,1,0),pp.clone().negate());g.add(n)})}
+  /* 아래 끝: 프레임 탭·바닥판 구멍을 지나는 핀, 그 아래 귀 2장(짧은 타이로드용 위, 긴 타이로드용 아래) */
+  g.add(rod([.5,.192,0],[.5,.128,0],.0075,chrome));
+  g.add(slab([.5,.152,0],[.472,.152,.062],.02,.006,chrome));g.add(slab([.5,.14,0],[.478,.14,.03],.02,.006,chrome));
+  hole(g,[.475,.152,.055],[0,1,0],D8*1.25,.006);hole(g,[.48,.14,.022],[0,1,0],D8*1.25,.006);
+  g.add(jt([.475,.155,.055],[0,-1,0],.016,D8,{nut:'nyloc',k:'4-12'}));g.add(jt([.48,.143,.022],[0,-1,0],.016,D8,{nut:'nyloc',k:'4-13'}));
+  {const P=(a,b)=>US.clone().addScaledVector(UP,a).add(V(0,0,b)).toArray(),ub=new THREE.Group();g.add(ub);vk(ub,'4-10');
+    ub.add(bent([P(-.03,.017),P(-.004,.017),P(.011,.011),P(.016,0),P(.011,-.011),P(-.004,-.017),P(-.03,-.017)],.0026,blk));
+    [.017,-.017].forEach(b=>g.add(lnut(P(-.0145,b),UP.clone().negate().toArray(),.0028,'flange',{k:'4-10'})))}
   const upP=V(0,1,0).addScaledVector(dn,-dn.y).normalize(),xb=new THREE.Vector3().crossVectors(upP,dn);
   const sw=new THREE.Group();
   sw.add(mesh(new THREE.TorusGeometry(.118,.017,14,64),blk));
   for(let i=0;i<20;i++){const a=i/20*Math.PI*2;if(Math.abs(Math.sin(a))<.25)continue;sw.add(mesh(gc('bump',()=>new THREE.SphereGeometry(.006,8,6)),blk,[Math.cos(a)*.118,Math.sin(a)*.118,.015]))}
   const spk=mesh(ext(circleShape(.108),[circ(0,0,.0095),arcHole(.22,Math.PI-.22,.03,.104),arcHole(Math.PI+.3,1.5*Math.PI-.26,.03,.104),arcHole(1.5*Math.PI+.26,2*Math.PI-.3,.03,.104),circ(.02,.0,.003),circ(-.02,0,.003)],.004),M(0xc7ccd2,.75,.4));sw.add(spk);
   [0,1,2].forEach(i=>sw.add(bx([.024,.03,.012],[i===0?-.106:i===1?.106:0,i===2?-.106:0,.0],blk)));
-  const wn=nut(.0042,'nyloc');wn.rotation.x=Math.PI/2;wn.position.z=.006;sw.add(wn);
-  const capM=mesh(new THREE.CylinderGeometry(.034,.034,.012,32),blk,[0,0,.016]);capM.rotation.x=Math.PI/2;sw.add(capM);
-  for(let i=0;i<18;i++){const a=i/18*Math.PI*2;sw.add(bx([.004,.004,.003],[Math.cos(a)*.029,Math.sin(a)*.029,.023],blk,[0,0,a+.78]))}
-  sw.position.copy(V(...sp(.5)));const swQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xb,upP,dn));sw.quaternion.copy(swQ);g.add(sw);
+  sw.add(lnut([0,0,.002],[0,0,1],.0042,'nyloc',{nw:2.3,k:'4-11'}));
+  const cap=new THREE.Group();sw.add(cap);vk(cap,'4-11+');
+  const capM=mesh(new THREE.CylinderGeometry(.034,.034,.012,32),blk,[0,0,.016]);capM.rotation.x=Math.PI/2;cap.add(capM);
+  for(let i=0;i<18;i++){const a=i/18*Math.PI*2;cap.add(bx([.004,.004,.003],[Math.cos(a)*.029,Math.sin(a)*.029,.023],blk,[0,0,a+.78]))}
+  sw.position.copy(V(...sp(.5)));const swQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xb,upP,dn));sw.quaternion.copy(swQ);g.add(sw);vk(sw,'4-11');
 
   /* 5. 페달·유압 브레이크 */
   g=grp('pedals');const PED={};
   both(s=>{const pg=new THREE.Group();pg.position.set(.43,.185,.08*s);g.add(pg);PED[s>0?'gas':'brake']=pg;
-    pg.add(cylZ(.009,.03,[0,0,0],steel));pg.add(slab([0,0,0],[.07,.085,0],.014,.008,blk));
+    pg.add(cylZ(.009,.03,[0,0,0],steel));pg.add(slab([0,0,0],[.07,.085,0],.014,.008,blk));if(s<0)hole(pg,[.0127,.0154,0],[0,0,1],D6*1.3,.014);
     const pad=mesh(new THREE.BoxGeometry(.01,.066,.05),rubP,[.076,.09,0]);pad.rotation.z=-.45;pg.add(pad);
     for(let i=0;i<5;i++){const r=mesh(new THREE.BoxGeometry(.002,.003,.046),dark,[.082+i*.0015,.067+i*.011,0]);r.rotation.z=-.45;pg.add(r)}});
-  g.add(fast([.43,.185,-.115],[0,0,1],.23,D8,{washer:2.2,nut:'nyloc',nutAt:.226}));
+  g.add(jt([.43,.185,-.115],[0,0,1],.23,D8,{washer:2.2,nut:'nyloc',nw:2.2,k:'5-0'}));
   g=grp('brake');
   g.add(rod([.28,.2,-.09],[.37,.2,-.09],.012,blk));g.add(bx([.022,.028,.04],[.29,.2,-.09],blk));g.add(cylZ(.008,.02,[.36,.2,-.09],blk));
-  g.add(rod([.37,.2,-.09],[.43,.2,-.082],.003,brass));g.add(slab([.425,.2,-.083],[.44,.2,-.081],.01,.004,brass));
-  g.add(cylY(.018,.035,[.29,.265,-.14],amber));g.add(cylY(.021,.013,[.29,.289,-.14],blk));for(let i=0;i<10;i++){const a=i/10*Math.PI*2;g.add(bx([.004,.012,.004],[.29+Math.cos(a)*.021,.289,-.14+Math.sin(a)*.021],blk))}
-  const hz=helix(.0055,.05,12,.0011,blk);hz.position.set(.297,.21,-.12);hz.rotation.x=.3;g.add(hz);
-  g.add(bent([[.29,.247,-.14],[.297,.225,-.125],[.3,.212,-.11],[.295,.205,-.095]],.0036,blk));
-  g.add(bent([[.28,.2,-.09],[.15,.19,-.02],[-.1,.19,.2],[-.33,.19,.2],[AX+.06,.2,.2],[AX+.012,.235,.215]],.0045,blk));
-  const calM=M(0x1d1d1f,.1,.72);
-  g.add(bx([.036,.04,.012],[AX,.212,.207],calM));g.add(bx([.036,.04,.012],[AX,.212,.223],calM));g.add(cylZ(.012,.01,[AX,.215,.229],calM));g.add(cylY(.0025,.012,[AX-.012,.237,.223],steel,6));
-  g.add(fast([AX+.016,.235,.19],[0,0,1],.04,D6));g.add(fast([AX-.016,.235,.19],[0,0,1],.04,D6));
-  g.add(fast([.29,.218,-.09],[0,-1,0],.03,D6,{nut:'nyloc',nutAt:.028}));g.add(fast([.34,.218,-.09],[0,-1,0],.03,D6,{nut:'nyloc',nutAt:.028}));
+  /* 마스터실린더 받침 귀(구멍 2) → 프레임 받침판, 밀대 끝 클레비스 2장이 페달 팔을 끼움 */
+  g.add(bx([.13,.004,.03],[.325,.184,-.09],blk));[.268,.382].forEach(x=>{hole(g,[x,.184,-.09],[0,1,0],D6*1.3,.004);g.add(jt([x,.186,-.09],[0,-1,0],.008,D6,{nut:'nyloc',k:'5-2'}))});
+  {const pr=new THREE.Group();g.add(pr);vk(pr,'5-3');pr.add(rod([.37,.2,-.09],[.4307,.2004,-.08],.003,brass));pr.add(bx([.004,.012,.022],[.4327,.2004,-.08],brass));
+   [-.0705,-.0895].forEach(z=>pr.add(bx([.016,.012,.003],[.4427,.2004,z],brass)));g.add(jt([.4427,.2004,-.091],[0,0,1],.022,D6,{nut:'nyloc',k:'5-3'}))}
+  {const rv=new THREE.Group();g.add(rv);vk(rv,'5-4');
+   rv.add(cylY(.018,.035,[.29,.265,-.14],amber));rv.add(cylY(.021,.013,[.29,.289,-.14],blk));for(let i=0;i<10;i++){const a=i/10*Math.PI*2;rv.add(bx([.004,.012,.004],[.29+Math.cos(a)*.021,.289,-.14+Math.sin(a)*.021],blk))}
+   const hz=helix(.0055,.05,12,.0011,blk);hz.position.set(.297,.21,-.12);hz.rotation.x=.3;rv.add(hz);
+   rv.add(bent([[.29,.247,-.14],[.297,.225,-.125],[.3,.212,-.11],[.295,.205,-.095]],.0036,blk))}
+  g.add(vk(bent([[.28,.2,-.09],[.15,.19,-.02],[-.1,.19,.2],[-.33,.19,.2],[AX+.06,.2,.2],[AX+.012,.235,.215]],.0045,blk),'5-5'));
+  /* 캘리퍼: 디스크(.21225~.21675)를 사이에 둔 두 쪽, 볼트는 브래킷 안쪽면에서 캘리퍼 탭 구멍으로 */
+  const calM=M(0x1d1d1f,.1,.72);{const cg=new THREE.Group();g.add(cg);vk(cg,'5-6',[0,.05,0]);
+   cg.add(bx([.036,.04,.012],[AX,.212,.206],calM));cg.add(bx([.036,.04,.012],[AX,.212,.223],calM));cg.add(cylZ(.012,.01,[AX,.215,.229],calM));cg.add(cylY(.0025,.012,[AX-.012,.237,.223],steel,6));
+   [1,-1].forEach(o=>g.add(jt([AX+.016*o,.222,.191],[0,0,1],.009,D6,{washer:1.9,tap:.008,m:'b',k:'5-6'})))}
 
   /* 6. 엔진: 출력축 왼쪽(-z), 실린더·머플러는 뒤쪽 */
   const engA=makeEngine(false);engA.E.position.set(...EX);engA.E.rotation.y=Math.PI;engA.E.scale.set(EKX,EKY,EKZ);
   g=grp('engine');g.add(engA.E);
-  FEET.forEach(([x,z])=>g.add(fast([x,.212,z],[0,-1,0],.04,D8,{washer:2.8,nut:'nyloc',nutAt:.036})));
+  /* 엔진 받침 윗면(받침 두께) + 엔진판(.008) 을 관통, 너트는 엔진판 아래 */
+  FEET.forEach(([x,z])=>g.add(jt([x,EX[1]+.016*EK,z],[0,-1,0],.016*EK+.008,D8,{washer:2.8,nut:'nyloc',nw:2.8,k:'6-2'})));
   const C1=[EX[0]-EKX*engA.C[0],EX[1]+EKY*engA.C[1]],C2=[AX,.14],ZC=-.215;
   g=grp('drive');
   const cl=makeClutch();cl.position.set(C1[0],C1[1],EX[2]-EKZ*.144);cl.rotation.y=Math.PI;g.add(cl);
-  g.add(fast([C1[0],C1[1],EX[2]-EKZ*.144-.052],[0,0,1],.02,D8,{washer:3}));
+  g.add(jt([C1[0],C1[1],EX[2]-EKZ*.144-.042],[0,0,1],0,D8,{washer:4,tap:.024,m:'b',k:'6-5'}));
   const ring=(c,r,n)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r]});
   function hull(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
     for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
@@ -804,13 +859,14 @@ function build(){
     const L=cum[hp.length],N=Math.round(L/.0108),pitch=L/N;
     const rg=new THREE.CylinderGeometry(.0034,.0034,.0085,10);rg.rotateX(Math.PI/2);const rl=new THREE.InstancedMesh(rg,chainM,N);
     const pl=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M(0x2c2e31,.7,.4),N*2);
-    Object.assign(CH,{hp,cum,L,N,pitch,rl,pl});rl.castShadow=pl.castShadow=true;g.add(rl,pl);
+    Object.assign(CH,{hp,cum,L,N,pitch,rl,pl});rl.castShadow=pl.castShadow=true;g.add(rl,pl);vk(rl,'6-7');vk(pl,'6-7');
     const gh=hull(ring(C1,.062,48).concat(ring(C2,.11,160)));const dx=C2[0]-C1[0],dy=C2[1]-C1[1],nl=Math.hypot(dx,dy),nn=[-dy/nl,dx/nl];if(nn[1]<0){nn[0]*=-1;nn[1]*=-1}
     const upf=gh.map(p=>((p[0]-C1[0])*nn[0]+(p[1]-C1[1])*nn[1])>-.006);let st=upf.findIndex((v,i)=>v&&!upf[(i-1+upf.length)%upf.length]);if(st<0)st=0;const seq=[];for(let k=0;k<gh.length;k++){const i=(st+k)%gh.length;if(!upf[i])break;seq.push(gh[i])}
     const pos=[],idx=[];seq.forEach((p,i)=>{pos.push(p[0],p[1],ZC-.022,p[0],p[1],ZC+.022);if(i){const a=(i-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}});
-    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setIndex(idx);bg.computeVertexNormals();g.add(mesh(bg,guardM));
-    const gs=new THREE.Shape();seq.forEach((p,i)=>i?gs.lineTo(p[0],p[1]):gs.moveTo(p[0],p[1]));gs.closePath();g.add(mesh(new THREE.ShapeGeometry(gs),guardM,[0,0,ZC-.022]));
-    [seq[0],seq[seq.length-1]].forEach(p=>{g.add(bx([.02,.004,.02],[p[0],p[1]-.002,ZC+.03],blk));g.add(fast([p[0],p[1]+.004,ZC+.03],[0,-1,0],.015,D6,{washer:2.2}))});}
+    const cvg=new THREE.Group();g.add(cvg);vk(cvg,'6-9',[0,.05,0]);CH.seq=seq;
+    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setIndex(idx);bg.computeVertexNormals();cvg.add(mesh(bg,guardM));
+    const gs=new THREE.Shape();seq.forEach((p,i)=>i?gs.lineTo(p[0],p[1]):gs.moveTo(p[0],p[1]));gs.closePath();cvg.add(mesh(new THREE.ShapeGeometry(gs),guardM,[0,0,ZC-.022]));
+    [seq[0],seq[seq.length-1]].forEach(p=>{cvg.add(bx([.02,.004,.02],[p[0],p[1]-.002,ZC+.03],blk));hole(cvg,[p[0],p[1]-.002,ZC+.03],[0,1,0],D6*1.3,.004);g.add(jt([p[0],p[1],ZC+.03],[0,-1,0],.004,D6,{washer:2.2,tap:.008,m:'b',k:'6-9'}))});}
   const cmx=new THREE.Matrix4(),cq=new THREE.Quaternion(),csc=new THREE.Vector3(),cps=new THREE.Vector3(),cz=V(0,0,1);
   function chainAt(s){const {hp,cum,L,N,pitch,rl,pl}=CH;let j=0;const pts=[];const o=((s%L)+L)%L;
     for(let i=0;i<N;i++){let d=(i*pitch+o)%L;while(cum[j+1]<d)j++;if(cum[j]>d)j=0;while(cum[j+1]<d)j++;const a=hp[j],b=hp[(j+1)%hp.length],t=(d-cum[j])/((cum[j+1]-cum[j])||1);pts.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}
@@ -823,7 +879,7 @@ function build(){
   g=grp('cables');
   const TL=[EX[0]-EKX*.045,EX[1]+EKY*.212,EX[2]+EKZ*.213];
   g.add(bent([[.5,.25,.08],[.4,.2,.13],[.15,.19,.17],[-.1,.19,.24],[-.33,.2,.22],[-.5,.3,.18],[TL[0]+.03,TL[1]+.02,TL[2]+.03],[TL[0]+.01,TL[1],TL[2]]],.004,blk));
-  g.add(cylZ(.006,.03,[0,.19,.205],steel));g.add(cylZ(.0045,.012,[0,.19,.224],zinc,6));
+  g.add(cylZ(.006,.03,[0,.19,.205],steel));g.add(bx([.022,.026,.003],[0,.19,.2125],red));g.add(lnut([0,.19,.214],[0,0,1],.0032,'jam',{k:'7-3'}));
   g.add(cylY(.0035,.006,[TL[0]+.01,TL[1],TL[2]],steel,10));
 
   /* 8. 시트 */
@@ -834,12 +890,13 @@ function build(){
     const sgeo=new THREE.ExtrudeGeometry(sh,{depth:.33,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:3,curveSegments:4});sgeo.translate(0,0,-.165);g.add(mesh(sgeo,blk));
     both(s=>{const ws=new THREE.Shape();cp.forEach((p,i)=>{const t=i/(cp.length-1),h=.018+.06*Math.sin(Math.min(1,t*1.6)*Math.PI*.5)-.035*Math.max(0,t-.7)/.3,q=p.clone().addScaledVector(nrm[i],-h);i?ws.lineTo(q.x,q.y):ws.moveTo(q.x,q.y)});cp.slice().reverse().forEach(p=>ws.lineTo(p.x,p.y));ws.closePath();
       const wg=new THREE.ExtrudeGeometry(ws,{depth:.014,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2,curveSegments:4});wg.translate(0,0,s>0?.165:-.179);g.add(mesh(wg,blk))});
-    [[0,.15],[0,-.15],[-.24,.15],[-.24,-.15]].forEach(([x,z])=>g.add(fast([x,.236,z],[0,-1,0],.07,D8,{washer:3.2,nut:'nyloc',nutAt:.064})));
+    /* 시트 바닥(두께 .012 + 둥근 모서리 .006×2 = .024) + 프레임 시트 브래킷(.005) 관통, 큰 와셔는 시트 안쪽 */
+    SBX.forEach(x=>[1,-1].forEach(o=>{const z=SBZ*o,y=seatY(x);hole(g,[x,y,z],[0,1,0],D8*1.25,.025);g.add(jt([x,y+.012,z],[0,-1,0],.029,D8,{washer:3.2,nut:'nyloc',k:'8-1'}))}));
     both(s=>{g.add(bx([.006,.03,.018],[-.27,.27,.12*s],dark,[0,0,.4]));g.add(cylY(.006,.003,[-.12,.222,.06*s],dark,6))});}
   g=grp('belt');
-  {const bu=[-.05,.3,0];both(s=>{g.add(slab([-.24,.215,.18*s],[-.265,.27,.12*s],.035,.003,strap));g.add(slab([-.265,.27,.12*s],[-.2,.25,.1*s],.035,.003,strap));g.add(slab([-.2,.25,.1*s],bu,.035,.003,strap));g.add(bx([.025,.003,.03],[-.24,.207,.18*s],blk))});
+  {const bu=[-.05,.3,0];both(s=>{g.add(slab([-.24,.1755,.18*s],[-.265,.27,.12*s],.035,.003,strap));g.add(slab([-.265,.27,.12*s],[-.2,.25,.1*s],.035,.003,strap));g.add(slab([-.2,.25,.1*s],bu,.035,.003,strap));g.add(bx([.025,.003,.03],[-.24,.174,.18*s],blk));hole(g,[-.24,.174,.18*s],[0,1,0],D8*1.25,.003)});
     g.add(bx([.035,.012,.05],bu,sil));g.add(bx([.02,.013,.03],[bu[0]+.01,bu[1]+.001,0],M(0xd42a1f,.1,.5)));
-    both(s=>g.add(fast([-.24,.212,.18*s],[0,-1,0],.04,D8,{washer:2.4,nut:'nyloc',nutAt:.036})))}
+    both(s=>g.add(jt([-.24,.1755,.18*s],[0,-1,0],.008,D8,{washer:2.4,nut:'nyloc',k:'8-2'})))}
   g=grp('plate');
   {const pg=new THREE.ExtrudeGeometry(rr(.15,.12,.025),{depth:.004,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2});const pm=mesh(pg,blk);pm.rotation.set(0,Math.PI/2,.25,'ZYX');pm.position.set(.7,.245,0);g.add(pm);
     const dim=cylZ(.008,.004,[0,0,0],blk);dim.position.set(.703,.255,0);dim.rotation.set(Math.PI/2,0,.25);g.add(dim);both(s=>g.add(bx([.02,.015,.025],[.69,.18,.05*s],blk)))}
@@ -963,7 +1020,7 @@ function build(){
   function relabel(){if(mode==='asm')asmLabels();else if(mode==='eng'){if(cut)engLabels();else ctlLabels()}else setLabels([])}
 
   /* ---- 조립 단계 적용 ---- */
-  function apply(){if(mode!=='asm')return;let k=0;mk.visible=false;mkS=null;
+  function apply(){if(mode!=='asm')return;let k=0;mk.visible=false;mkS=null;if(!GM.on)fsync();
     for(const key in G){const gg=G[key],s=SO[key],u=gg.userData;
       if(step===0){gg.visible=true;u.tgt=1;u.delay=0}
       else if(s<step){gg.visible=true;u.tgt=explode?1:0;u.delay=0}
@@ -1164,7 +1221,7 @@ function build(){
     ctlUIt-=dt;if(ctlUIt<=0){ctlUIt=.12;ctrlUI(CS,LOG,[CS.oil>=.5&&CS.oil<=.66&&!CS.ocap&&!CS.drain,CS.fuel>0&&!CS.fcap,CS.afSeen&&!CS.af,CS.valve&&!CS.cup,CS.choke||CS.started,CS.sw||CS.stopOK,CS.thr<.35,CS.run||CS.started,CS.started&&!CS.choke&&(CS.temp>=40||CS.stopOK),CS.stopOK,CS.stopOK&&!CS.valve&&!CS.run])}}
   log('처음 상태(공장 출고)예요: 오일·휘발유 없음, 밸브·스위치 OFF. 정상 시동 순서를 따라 해 보세요.');
 
-  function setModeR(m){ctl.autoRotate=false;if(m!=='asm'&&GM.on){gClean();GM.on=false;$('#gDone').hidden=true;garageOnOff(false);SFX.amb(false)}if(m!=='eng')exitCtrl();if(m==='drive'){enterDrive();return}exitDrive();if(m==='eng'){enterCtrl();if(cut)setCut(true);return}if(game){GM.on=true;GM.fresh=false;gStart(GM.ti)}else apply()}
+  function setModeR(m){ctl.autoRotate=false;if(m!=='asm'&&GM.on){gClean();GM.on=false;fsync();vOff=0;cam.clearViewOffset();$('#gDone').hidden=true;garageOnOff(false);SFX.amb(false)}if(m!=='eng')exitCtrl();if(m==='drive'){enterDrive();return}exitDrive();if(m==='eng'){enterCtrl();if(cut)setCut(true);return}if(game){GM.on=true;GM.fresh=false;gStart(GM.ti)}else apply()}
   function reset(){if(mode==='asm'&&GM.on){gFocus();return}if(mode==='asm'){if(mkS)subGo(sub);else camTo(...CAM[step])}else if(mode==='eng'){if(cut)camTo(...CUTV());else camTo(...CTLV)}}
 
   /* ---- 손가락 조작: 탭 선택 · 두 번 탭 확대 ---- */
@@ -1181,11 +1238,12 @@ function build(){
   const GM={on:false,ti:0,I:null,ph:'',steps:[],pi:0,holes:[],ord:[],oi:0,hold:null,prog:0,miss:0,xp:0,nb:0,skipped:false,snd:0,sndK:0,wait:0,thumbs:null,fresh:true,px:0,py:0};
   const ghostM=new THREE.MeshBasicMaterial({color:0x32d17d,transparent:true,opacity:.35,depthWrite:false,depthTest:false});
   const boltG=new THREE.Group();Sa.add(boltG);
-  const bGeo=new THREE.CylinderGeometry(.0068,.0068,.0048,6),wGeo=new THREE.CylinderGeometry(.0098,.0098,.0012,20),mkGeo=new THREE.BoxGeometry(.0013,.0052,.011),hGeo=new THREE.TorusGeometry(.0085,.0017,8,28);
-  const bSteel=M(0xbfc4ca,.85,.3),bGold=M(0xc9a23a,.8,.35),bOk=new THREE.MeshBasicMaterial({color:0x2fd27a,depthTest:false,transparent:true}),bMark=new THREE.MeshBasicMaterial({color:0xffd23a}),
-    hRing=new THREE.MeshBasicMaterial({color:0x3dff95,transparent:true,depthTest:false}),hNext=new THREE.MeshBasicMaterial({color:0xffa31a,transparent:true,depthTest:false});
-  const EFT=[[-.12,-.085],[.03,-.085],[.03,.085],[-.12,.085]],BPOS={'6-2':1,'6-8':1},NORM={'3-2':[0,0,-1],'3-3':[0,0,1],'3-6':[0,0,-1],'3-7':[0,0,-1],'4-3':[0,0,-1],'4-4':[0,0,-1]};
-  const PI={'3-0':[],'3-1':['axle'],'3-7':['rwR','rwL'],'4-5':['fwL'],'6-0':['engine'],'6-1':[]},HO={'2-2':1,'2-3':1},TO={'2-4':'t14'};
+  const hGeo=new THREE.TorusGeometry(.0085,.0017,8,28);
+  const hRing=new THREE.MeshBasicMaterial({color:0x3dff95,transparent:true,depthTest:false}),hNext=new THREE.MeshBasicMaterial({color:0xffa31a,transparent:true,depthTest:false});
+  /* 최종 조임 작업 → 손으로만 끼워 둔 작업들, 조이는 순서(X자·바깥부터) */
+  const FREF={'2-4':['2-1','2-2','2-3'],'6-8':['6-2']},ORD={'2-5':[0,3,1,2],'3-2':[0,2,1,3],'3-3':[0,2,1,3],'6-2':[0,3,1,2],'6-8':[0,3,1,2],'8-1':[0,3,1,2]};
+  const okey=k=>{const a=k.replace('+','').split('-');return +a[0]*100+ +a[1]},LO=.0025,MF=.45,easeO=t=>1-Math.pow(1-t,3);
+  const PI={'3-0':[],'3-1':['axle'],'3-7':['rwR','rwL'],'4-7':['fwL'],'6-0':['engine'],'6-1':[]},HO={'2-2':1,'2-3':1},TO={'2-4':'t14'};
   const NAME={};LB.forEach(r=>r.forEach(([t,k])=>{if(!NAME[k])NAME[k]=t.replace(/\(.*?\)/g,'').trim()}));Object.assign(NAME,{rwL:'뒷바퀴(오른쪽)',rwR:'뒷바퀴(왼쪽)',fwL:'앞바퀴(오른쪽)',fwR:'앞바퀴(왼쪽)',axle:'뒤 차축 세트',drive:'원심 클러치·체인',steer:'너클·타이로드',column:'조향축·핸들',colsup:'조향축 지지대',engine:'212cc 엔진',frameRear:'뒤 프레임',mguard:'검은 M자 가드',shocks:'쇼바 2개',pedals:'페달 2개',brake:'유압 브레이크',cables:'가속 케이블',seat:'버킷 시트',belt:'허리 안전벨트',plate:'검은 판'});
   function partsOf(si,ti){const k=si+'-'+ti;if(PI[k])return PI[k];const S=SUB[si][ti],g=S.e?'engine':S.g;if(!g||SO[g]!==si||/빼기|확인/.test(S.t))return[];
     for(let j=0;j<ti;j++)if(partsOf(si,j).includes(g))return[];for(const kk in PI)if(kk.startsWith(si+'-')&&PI[kk].includes(g))return[];return[g]}
@@ -1198,9 +1256,40 @@ function build(){
     const kind=/긴 반나사/.test(u)?'long':/큰 금색/.test(u)?'gold':/U볼트/.test(u)?'ubolt':/축 끝 볼트/.test(u)?'axb':/조절 나사/.test(u)?'adj':/M6/.test(u)?'m6':/M8/.test(u)?'m8':/M1[02]/.test(u)&&/볼트/.test(u)?'m10':!/볼트/.test(u)&&/너트/.test(u)?'nyl':({t10:'m6',t12:'m8',t14:'m10',t17:'m10',t24:'gold'})[tool]||'m8';
     const small=!n&&tool==='hand'&&!parts.length&&u&&!/엔진|시트/.test(u)?u.replace(/\s*\(.*?\)/g,''):'';const tq=(h.match(/약\s*(\d+)\s*N·m/)||[])[1];
     return{S,k,n,tool,handOnly,toolOnly,parts,kind,small,tq:tq?+tq:({t10:10,t12:25,t14:45,t17:60,t24:80})[tool]||20}}
-  const LAY={1:[[0,0]],2:[[-1,0],[1,0]],3:[[0,1],[-.87,-.5],[.87,-.5]],4:[[-1,1],[1,1],[1,-1],[-1,-1]],6:[[-1,1],[0,1],[1,1],[-1,-1],[0,-1],[1,-1]]};
-  function setGhost(keys,on){keys.forEach(k=>G[k].traverse(o=>{if(!o.isMesh)return;if(on){if(!o.userData.gm){o.userData.gm=o.material;o.material=ghostM}}else if(o.userData.gm){o.material=o.userData.gm;delete o.userData.gm}}))}
-  function gClean(){Object.keys(G).forEach(k=>setGhost([k],false));while(boltG.children.length)boltG.remove(boltG.children[0]);GM.holes=[];GM.hold=null;GM.prog=0;mk.visible=false;gRingUI(false)}
+  /* 고스트: 부품이 붙을 자리를 초록 윤곽으로 (원본은 손에 든 채 진행도만큼 밀려 들어옴) */
+  const ghosts=[];
+  function mkGhost(k){const gg=G[k],gp=new THREE.Group();kartRoot.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(kartRoot.matrixWorld).invert();
+    gg.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;for(let a=o;a&&a!==gg.parent;a=a.parent)if(!a.visible)return;const m=new THREE.Mesh(o.geometry,ghostM);m.matrixAutoUpdate=false;m.matrix.multiplyMatrices(inv,o.matrixWorld);m.renderOrder=997;gp.add(m)});
+    gp.visible=!GS.expert;kartRoot.add(gp);ghosts.push(gp);return gp}
+  function noGhost(){ghosts.forEach(g=>kartRoot.remove(g));ghosts.length=0}
+  function gClean(){noGhost();while(boltG.children.length)boltG.remove(boltG.children[0]);GM.holes=[];GM.hold=null;mk.visible=false;gRingUI(false)}
+  /* 볼트·너트 상태: 아직 안 한 작업 = 숨김, 손으로만 끼운 것 = 2.5 mm 덜 조임, 끝난 것 = 제자리 */
+  function fBase(g){const F=g.userData.F;g.position.copy(F.p0);g.quaternion.copy(F.q0);g.visible=true;if(F.nut){F.nut.position.y=F.nutAt;F.nut.rotation.set(0,0,0);F.nut.visible=true}}
+  function fAx(F){return V(0,1,0).applyQuaternion(F.q0)}
+  function fLoose(F,g,a){if(F.nut){F.nut.position.y=F.nutAt+LO*a}else g.position.copy(F.p0).addScaledVector(fAx(F),-LO*a)}
+  function fsync(){const on=GM.on&&mode==='asm'&&GM.I,cur=step*100+GM.ti;
+    FST.forEach(g=>{fBase(g);if(!on)return;const F=g.userData.F,kb=okey(F.k),kn=okey(F.kn);if(kb>=cur&&!FREF[GM.I.k]){g.visible=false;return}if(F.nut&&kn>=cur&&!FREF[GM.I.k])F.nut.visible=false;
+      const fin=Object.keys(FREF).find(t=>FREF[t].includes(F.kn));if(fin&&okey(fin)>cur&&kn<cur)fLoose(F,g,1)});
+    VKO.forEach(o=>{o.position.copy(o.userData.vp);if(!on){o.visible=true;return}const k=o.userData.vk;o.visible=k.endsWith('+')?okey(k)<cur:okey(k)<=cur})}
+  /* 작업에 쓰는 실제 볼트·너트: m = bn(볼트+너트) b(탭 구멍) n(너트만) slide(망치) t(이미 끼운 것 최종 조임) */
+  function gEntries(k){const E=[],ks=FREF[k];FST.forEach(g=>{const F=g.userData.F;if(ks){if(ks.includes(F.kn))E.push({f:g,F,m:'t'});return}
+      if(F.k===k&&F.kn===k)E.push({f:g,F,m:F.m});else if(F.k===k&&F.m==='slide')E.push({f:g,F,m:'slide'});else if(F.kn===k)E.push({f:g,F,m:'n'})});return E}
+  /* 진행도에 맞춘 볼트 모습: p = 손으로 끼우기, q = 공구로 조이기 */
+  const _q=new THREE.Quaternion(),_y=V(0,1,0);
+  function fpose(B){const g=B.f,F=B.F,ax=fAx(F),n=F.nut,out=(F.len||.03)+.014,spin=a=>{_q.setFromAxisAngle(_y,a);g.quaternion.copy(F.q0).multiply(_q)};
+    g.position.copy(F.p0);g.quaternion.copy(F.q0);g.visible=true;if(n){n.visible=true;n.position.y=F.nutAt;n.rotation.set(0,0,0)}
+    const on=B.p>0||B.hold;
+    if(B.m==='slide'){g.position.addScaledVector(ax,-out*(1-easeO(B.p)));g.visible=on;if(n)n.visible=false;return}
+    if(B.m==='bn'){const u=Math.min(1,B.p/.55),v=Math.max(0,(B.p-.55)/.45),a=u*Math.PI*1.5;g.position.addScaledVector(ax,-out*(1-easeO(u)));spin(a+B.q*Math.PI*4);g.visible=on;
+      n.visible=v>0;n.position.y=F.nutAt+LO*(1-B.q)+.03*(1-easeO(v));n.rotation.y=-(a+B.q*Math.PI*4)+v*Math.PI*6;return}
+    if(B.m==='b'){g.position.addScaledVector(ax,-(out*.8*(1-easeO(B.p))+LO*(1-B.q)));spin(B.p*Math.PI*8+B.q*Math.PI*4);g.visible=on;return}
+    if(B.m==='n'){n.position.y=F.nutAt+LO*(1-B.q)+.03*(1-easeO(B.p));n.rotation.y=B.p*Math.PI*6+B.q*Math.PI*5;n.visible=on;return}
+    if(B.m==='t'){if(F.lone||!n){fLoose(F,g,1-B.q);if(n)n.rotation.y=B.q*Math.PI*5;else spin(B.q*Math.PI*4)}else{spin(B.q*Math.PI*4);n.position.y=F.nutAt+LO*(1-B.q);n.rotation.y=-B.q*Math.PI*4}}}
+  /* 누를 자리: 볼트 머리 쪽 또는 너트 쪽 중 카메라를 향한 쪽 */
+  function hEnds(B){const g=B.f,F=B.F,par=g.parent,ax=fAx(F),H=par.localToWorld(F.p0.clone()),N=par.localToWorld(F.p0.clone().addScaledVector(ax,F.nut?F.nutAt:Math.min(F.len||.01,.012))),A=N.clone().sub(H);if(A.lengthSq()<1e-12)A.copy(ax);A.normalize();return{H,N,A}}
+  function hSide(B,E){E=E||hEnds(B);if(B.m==='n'||(B.m==='t'&&B.F.lone))return 1;if(B.m==='b'||B.m==='slide'||!B.F.nut)return -1;
+    const c=cam.position,dh=c.clone().sub(E.H).normalize().dot(E.A.clone().negate()),dn=c.clone().sub(E.N).normalize().dot(E.A);return dh>=dn?-1:1}
+  function hWP(B){const E=hEnds(B),sd=hSide(B,E);B.A.copy(E.A).multiplyScalar(sd);B.wp.copy(sd>0?E.N:E.H);return B.wp}
   /* 차고 분위기: 콘크리트 바닥, 벽, 공구함, 작업대, 타이어, 경고선, 받침대 */
   const garage=new THREE.Group();garage.visible=false;Sa.add(garage);let gFloorM=null,gOld=null,hemiA=Sa.children.find(o=>o.isHemisphereLight),spotA=null;
   {const con=canvasTex(512,512,(x,w,h)=>{x.fillStyle='#74777b';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){x.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*.06})`;x.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*3,2+Math.random()*3)}
@@ -1245,8 +1334,26 @@ function build(){
     const up=V(0,1,0);let best=base,bh=-1;for(const el of[0,.35,-.15,.7])for(const yaw of[0,.5,-.5,1,-1,1.6,-1.6,2.4,-2.4,Math.PI]){const d=base.clone().applyAxisAngle(up,yaw);d.y+=el;d.normalize();if(d.y<.08)continue;
       vRay.set(q.clone().addScaledVector(d,.025),d);vRay.far=dist;const h=vRay.intersectObjects(ms,false)[0];const free=h?h.distance:dist;if(free>=dist-.03)return d;if(free>bh){bh=free;best=d}}return best}
   function visMeshes(){const ms=[];kartRoot.traverse(o=>{if(o.isMesh&&o.visible&&o.material!==ghostM){let v=true;for(let a=o.parent;a;a=a.parent)if(!a.visible){v=false;break}if(v)ms.push(o)}});return ms}
-  function snapHoles(){const ms=visMeshes();GM.holes.forEach(B=>{vRay.set(B.c.clone().addScaledVector(B.d,.25),B.d.clone().negate());vRay.far=.33;const h=vRay.intersectObjects(ms,false).find(q=>q.distance>.18);if(h)B.c.copy(h.point).addScaledVector(B.d,.0015)})}
   function gFocus(far){const q=gTarget();if(!q){camTo(...CAM[step]);return}const D=far||.62,d=clearDir(q,D);camTo(q.clone().addScaledVector(d,D).toArray(),q.toArray())}
+  /* 볼트 하나에 카메라: 볼트가 보이는 면 쪽(위를 향한 쪽 우선)에서 가리는 것 없는 방향 */
+  /* 볼트 하나에 카메라: 머리 쪽·너트 쪽 중 주변이 덜 가려진 쪽, 그 안에서 시야가 트인 방향 */
+  function gFocusHole(B,D){if(!B)return gFocus(.6);const E=hEnds(B),cb=V(...CAM[step][0]).sub(V(...CAM[step][1])).normalize(),ms=visMeshes(),up=V(0,1,0);D=D||(innerWidth<600?.32:.27);
+    const sides=B.m==='n'||(B.m==='t'&&B.F.lone)?[1]:B.m==='b'||B.m==='slide'||!B.F.nut?[-1]:[1,-1];let best=null;
+    const free=(P,d)=>{vRay.set(P.clone().addScaledVector(d,.012),d);vRay.far=D;const h=vRay.intersectObjects(ms,false)[0];return h?h.distance:D};
+    for(const sd of sides){const P=sd>0?E.N:E.H,nrm=E.A.clone().multiplyScalar(sd),u1=new THREE.Vector3().crossVectors(nrm,Math.abs(nrm.y)>.9?V(1,0,0):up).normalize(),u2=new THREE.Vector3().crossVectors(nrm,u1);
+      const a0=Math.atan2(cb.dot(u2),cb.dot(u1)),cand=[nrm.clone().multiplyScalar(.9).add(cb.clone().multiplyScalar(.3)).add(V(0,.28,0)).normalize()];
+      for(const t of[.45,.8,1.1,1.32])for(let i=0;i<10;i++){const az=a0+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/5;cand.push(nrm.clone().multiplyScalar(Math.cos(t)).addScaledVector(u1,Math.cos(az)*Math.sin(t)).addScaledVector(u2,Math.sin(az)*Math.sin(t)).normalize())}
+      for(const d of cand){if(P.y+d.y*D<.04||d.y<-.3)continue;
+        const f0=free(P,d);if(f0<D*.6)continue;let sc=f0/D;const t1=new THREE.Vector3().crossVectors(d,up).normalize(),t2=new THREE.Vector3().crossVectors(t1,d);
+        [t1,t1.clone().negate(),t2,t2.clone().negate()].forEach(o=>{sc+=free(P.clone().addScaledVector(o,.03),d)/D*.5});sc+=d.dot(nrm)*.3+d.dot(cb)*.25+Math.max(0,d.y)*.3+(sd<0&&E.A.y<-.5?.4:0);
+        if(!best||sc>best.sc)best={P,d,sc}}}
+    if(!best){const P=sides[0]>0?E.N:E.H;best={P,d:E.A.clone().multiplyScalar(sides[0]).add(V(0,.5,0)).normalize()}}
+    camTo(best.P.clone().addScaledVector(best.d,D).toArray(),best.P.toArray())}
+  /* 3D 화면에서 실제로 보이는 띠: 위 작업판 아래 ~ 아래 보관함 위 */
+  function band(){const c=R.domElement.getBoundingClientRect(),j=$('#gHud .gjob'),d=$('#gHud .gdock');let top=0,bot=c.height;if(GM.on&&j&&d&&!$('#gHud').hidden){top=Math.max(0,j.getBoundingClientRect().bottom-c.top);bot=Math.min(c.height,d.getBoundingClientRect().top-c.top);if(bot-top<90){top=0;bot=c.height}}return{w:c.width,h:c.height,top,bot}}
+  function onScr(B){const b=band(),s=scr(B.wp);if(s[2]>=1||s[0]<b.w*.06||s[0]>b.w*.94||s[1]<b.top+12||s[1]>b.bot-12)return false;
+    const d=cam.position.clone().sub(B.wp),L=d.length();vRay.set(B.wp.clone().addScaledVector(d.normalize(),.01),d);vRay.far=L-.02;return !vRay.intersectObjects(visMeshes(),false).length}
+  function nextHole(){const t=ctl.target;let b=null,bd=1e9;GM.holes.forEach(h=>{if(h.st!==0)return;const d=h.wp.distanceTo(t);if(d<bd){bd=d;b=h}});return b}
   function gRingUI(on,p){const e=$('#gRing');e.hidden=!on;if(on){e.style.left=GM.px+'px';e.style.top=GM.py+'px';e.style.setProperty('--p',(p||0).toFixed(3))}}
   function pop(t){const e=el('span',t,'gpop');e.style.left=GM.px+'px';e.style.top=GM.py+'px';$('#gPopL').appendChild(e);setTimeout(()=>e.remove(),1100)}
   function toast(t,cls){const e=$('#gToast');e.textContent=t;e.className=cls||'';e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,cls==='bad'?3200:2400)}
@@ -1265,15 +1372,19 @@ function build(){
     const pk=[...new Set(SUB[step].flatMap((_,j)=>partsOf(step,j)))].map(k=>NAME[k]||k);if(pk.length)c.appendChild(el('p','새로 다는 부품: '+pk.join(', '),'note'));
     const row=el('div','','row'),b=el('button',`작업 시작 (${N}개)`,'pri');b.onclick=()=>{$('#gDone').hidden=true;SFX.unlock();SFX.tick()};row.appendChild(b);c.appendChild(row)})}
   function gTask(ti){gClean();GM.ti=ti;const I=GM.I=tInfo(step,ti);sub=ti;card();
-    const st=[];if(I.parts.length)st.push('pick','mount');if(I.n){if(!I.toolOnly)st.push('bolt','thread');if(!I.handOnly)st.push('tool','torque')}else if(I.tool!=='hand')st.push('tool','use');else if(I.small)st.push('pick','place');else if(!I.parts.length)st.push('check');
-    GM.steps=st;GM.pi=0;GM.ph=st[0];GM.ord=I.n===4?[0,2,1,3]:[...Array(I.n).keys()];GM.oi=0;GM.ghostK=[];
-    const base=gTarget(),bk=I.k;if(base&&I.n){const d=BPOS[bk]?V(0,1,0):NORM[bk]?V(...NORM[bk]):V(...CAM[step][0]).sub(V(...CAM[step][1])).normalize();let r=V(0,1,0).cross(d);if(r.length()<1e-3)r=V(1,0,0);r.normalize();const up=d.clone().cross(r).normalize(),L=LAY[I.n]||LAY[6],sp=NORM[bk]?.029:I.n>2?.016:.019;
-      const mt=I.kind==='gold'?bGold:bSteel;for(let b=0;b<I.n;b++){const g=new THREE.Group(),hd=new THREE.Mesh(bGeo,mt),ws=new THREE.Mesh(wGeo,mt),mkm=new THREE.Mesh(mkGeo,bMark),hr=new THREE.Mesh(hGeo,hRing);hd.position.y=.0036;ws.position.y=.0006;mkm.position.y=.0062;mkm.visible=false;hr.rotation.x=Math.PI/2;hr.position.y=.001;g.add(hd,ws,mkm,hr);
-        g.quaternion.setFromUnitVectors(V(0,1,0),d);const p=L[b]||[0,0];const c=BPOS[bk]&&EFT[b]?engW([EFT[b][0],.0125,EFT[b][1]]):base.clone().addScaledVector(r,p[0]*sp).addScaledVector(up,p[1]*sp);
-        g.userData={c,d,out:.014,tgtOut:I.toolOnly?.005:.014,st:I.toolOnly?1:-1,hd,ws,mkm,hr,spin:0,flash:0};g.userData.g=g;g.traverse(o=>o.renderOrder=998);boltG.add(g);GM.holes.push(g.userData)}}
-    if(I.toolOnly)snapHoles();if(I.parts.length)camTo(...CAM[step]);else gFocus(.6);enterPh();gUI()}
-  function enterPh(){const p=GM.ph,I=GM.I;if(p==='mount'){I.parts.forEach(k=>{const gg=G[k],u=gg.userData;gg.visible=!GS.expert;u.f=u.tgt=0;gg.position.set(0,0,0)});setGhost(I.parts,true);GM.ghostK=I.parts.slice();SFX.whoosh()}
-    if(p==='thread'){snapHoles();GM.holes.forEach(h=>{if(h.st<0)h.st=0});gFocus(.55)}
+    const E=I.tool==='hammer'||!I.n?gEntries(I.k).filter(e=>e.m==='slide'):gEntries(I.k);if(E.length&&I.tool!=='hammer')I.n=E.length;else if(I.tool!=='hammer'&&I.n&&!E.length)I.n=0;
+    GM.up=0;GM.mp=0;const tOnly=E.length&&E.every(e=>e.m==='t');
+    const st=[];if(I.parts.length)st.push('pick','mount');if(I.n){if(!tOnly)st.push('bolt','thread');if(!I.handOnly)st.push('tool','torque')}else if(I.tool!=='hand')st.push('tool','use');else if(I.small)st.push('pick','place');else if(!I.parts.length)st.push('check');
+    GM.steps=st;GM.pi=0;GM.ph=st[0];GM.ord=ORD[I.k]&&ORD[I.k].length===E.length?ORD[I.k]:[...Array(E.length).keys()];GM.oi=0;GM.ghostK=[];fsync();
+    GM.holes=E.map(e=>{const rg=new THREE.Group(),hr=new THREE.Mesh(hGeo,hRing);hr.rotation.x=Math.PI/2;rg.add(hr);rg.traverse(o=>o.renderOrder=998);boltG.add(rg);
+      return{f:e.f,F:e.F,m:e.m,st:e.m==='t'?1:e.m==='slide'?0:-1,p:e.m==='t'?1:0,q:0,hold:false,rg,hr,wp:V(0,0,0),A:V(0,1,0),flash:0}});
+    GM.holes.forEach(B=>{fpose(B);hWP(B)});
+    if(I.parts.length)camTo(...CAM[step]);else if(GM.holes.length&&GM.ph!=='use')gFocusHole(GM.holes[GM.ord[0]]);else gFocus(.6);enterPh();gUI()}
+  function enterPh(){const p=GM.ph,I=GM.I;
+    if(p==='mount'){I.parts.forEach(k=>{const gg=G[k],u=gg.userData;gg.visible=true;u.f=u.tgt=0;gg.position.set(0,0,0)});fsync();I.parts.forEach(k=>{mkGhost(k);G[k].visible=false});GM.ghostK=I.parts.slice();SFX.whoosh()}
+    if(p==='bolt'&&!I.parts.length){}else if(p==='bolt')gFocusHole(GM.holes[GM.ord[0]]);
+    if(p==='thread'){GM.holes.forEach(h=>{if(h.st<0)h.st=0});const v=GM.holes.find(h=>h.st===0&&onScr(h));if(!v)gFocusHole(nextHole())}
+    if(p==='torque'){const B=GM.holes[GM.ord[GM.oi]];if(B&&!onScr(B))gFocusHole(B)}
     if((p==='tool')&&GM.tool===I.tool){GM.pi++;GM.ph=GM.steps[GM.pi];return enterPh()}
     dock(p==='pick'?'parts':p==='bolt'||p==='thread'?'bolts':p==='tool'||p==='torque'||p==='use'?'tools':null);standsVis()}
   function advance(){GM.pi++;if(GM.pi>=GM.steps.length){GM.ph='done';addXP(5);setTimeout(SFX.ok,160);GM.wait=.8;gUI();return}GM.ph=GM.steps[GM.pi];enterPh();gUI()}
@@ -1284,10 +1395,10 @@ function build(){
       const ul=el('ul');[['조인 볼트',GM.nb+'개'],['잘못 고른 횟수',GM.miss+'번'],['얻은 경험치',GM.skipped?'건너뛰어서 없음':'+'+GM.xp],['정비사 레벨','Lv '+GS.lv],['업적',`${GS.ach.length} / ${Object.keys(ACH).length}`]].forEach(([k,v])=>{const li=el('li');li.appendChild(el('span',k));li.appendChild(el('b',v));ul.appendChild(li)});c.appendChild(ul);
       if(step===ST.length-2)c.appendChild(el('p','마지막은 시동 전 점검이에요. 실제로도 모든 볼트를 한 번 더 확인해요.','note'));
       const row=el('div','','row'),b1=el('button',last?'주행해 보기':'다음 단계로','pri'),b2=el('button',last?'처음부터':'다시 하기');b1.onclick=()=>{$('#gDone').hidden=true;if(last)setMode('drive');else go(step+1)};b2.onclick=()=>{$('#gDone').hidden=true;go(last?0:step)};row.append(b1,b2);c.appendChild(row)});gUI()}
-  function gSkip(){if(!GM.on)return;if(step===0){$('#gDone').hidden=true;go(1);return}if(!GM.steps.length||GM.ph==='done'){gNext();return}GM.skipped=true;GM.miss++;setGhost(GM.I.parts,false);GM.I.parts.forEach(k=>{G[k].visible=true;G[k].userData.tgt=0});GM.ghostK=[];
-    GM.holes.forEach(h=>{if(!GM.I.handOnly){h.st=2;h.tgtOut=0;h.mkm.visible=true}else{h.st=1;h.tgtOut=.005}});GM.ph='done';GM.wait=.3;standsVis();gUI()}
+  function gSkip(){if(!GM.on)return;if(step===0){$('#gDone').hidden=true;go(1);return}if(!GM.steps.length||GM.ph==='done'){gNext();return}GM.skipped=true;GM.miss++;noGhost();GM.I.parts.forEach(k=>{const u=G[k].userData;G[k].visible=true;u.f=u.tgt=0});GM.ghostK=[];GM.mp=GM.up=1;
+    GM.holes.forEach(h=>{h.p=1;h.hold=false;if(!GM.I.handOnly){h.st=2;h.q=1}else h.st=1});GM.ph='done';GM.wait=.3;standsVis();gUI()}
   function gBack(){if(!GM.on)return;$('#gDone').hidden=true;if(GM.ti>0){GM.fresh=false;gStart(GM.ti-1)}else if(step>1)go(step-1)}
-  function gOff(){GM.on=false;gClean();GM.ghostK=[];$('#gDone').hidden=true;garageOnOff(false);SFX.amb(false);apply()}
+  function gOff(){GM.on=false;gClean();GM.ghostK=[];fsync();$('#gDone').hidden=true;garageOnOff(false);SFX.amb(false);apply()}
   /* 부품·볼트·공구 고르기 */
   function choose(kind,v){if(!GM.on||GM.wait>0)return;SFX.unlock();const p=GM.ph,I=GM.I;if(!I)return;
     if(kind==='part'){if(p!=='pick'){toast(p==='mount'?'이미 골랐어요. 초록으로 빛나는 자리를 길게 눌러요.':'지금은 부품을 고르는 차례가 아니에요.');return}
@@ -1302,20 +1413,21 @@ function build(){
   const _s=new THREE.Vector3();
   function scr(p){const r=R.domElement.getBoundingClientRect();_s.copy(p).project(cam);return[(_s.x+1)/2*r.width,(1-_s.y)/2*r.height,_s.z]}
   function hitAt(x,y){const p=GM.ph;const near=(q,rad)=>{if(!q)return false;const s=scr(q);return s[2]<1&&Math.hypot(s[0]-x,s[1]-y)<rad};const R0=matchMedia('(pointer:coarse)').matches?42:30;
-    if(p==='mount'){const r=R.domElement.getBoundingClientRect();ndc.set(x/r.width*2-1,-y/r.height*2+1);ray.setFromCamera(ndc,cam);if(GM.I.parts.some(k=>ray.intersectObject(G[k],true).length)||near(gTarget(),80))return{t:'mount'};return null}
-    if(p==='thread'){let bi=-1,bd=R0;GM.holes.forEach((h,i)=>{if(h.st!==0)return;const s=scr(h.g.position),d=Math.hypot(s[0]-x,s[1]-y);if(s[2]<1&&d<bd){bd=d;bi=i}});return bi>=0?{t:'thread',i:bi}:null}
-    if(p==='torque'){let bi=-1,bd=R0;GM.holes.forEach((h,i)=>{if(h.st!==1)return;const s=scr(h.g.position),d=Math.hypot(s[0]-x,s[1]-y);if(s[2]<1&&d<bd){bd=d;bi=i}});if(bi<0)return null;
-      if(bi!==GM.ord[GM.oi]){GM.miss++;SFX.err();toast(GM.I.n===4?'X자 순서로 조여요: 주황색으로 깜빡이는 볼트 먼저. 한쪽만 꽉 조이면 부품이 비뚤게 붙어요.':'주황색으로 깜빡이는 볼트부터 조여요.','bad');gUI();return{t:'no'}}return{t:'torque',i:bi}}
-    if(p==='use'||p==='check'||p==='place')return near(gTarget(),70)?{t:p}:null;return null}
-  function startHold(h){if(!h||h.t==='no'||GM.wait>0)return false;GM.hold=h;GM.prog=0;GM.snd=0;gRingUI(true,0);if(h.t==='mount')SFX.whoosh();return true}
-  function endHold(){if(!GM.hold)return;GM.hold=null;if(GM.prog<1){GM.prog=0}gRingUI(false)}
-  function defaultHold(){const p=GM.ph;if(p==='mount')return{t:'mount'};if(p==='thread'){const i=GM.holes.findIndex(h=>h.st===0);return i>=0?{t:'thread',i}:null}if(p==='torque')return{t:'torque',i:GM.ord[GM.oi]};if(p==='use'||p==='check'||p==='place')return{t:p};return null}
+    if(p==='mount'){const r=R.domElement.getBoundingClientRect();ndc.set(x/r.width*2-1,-y/r.height*2+1);ray.setFromCamera(ndc,cam);if(ghosts.some(g=>ray.intersectObject(g,true).length)||GM.I.parts.some(k=>G[k].visible&&ray.intersectObject(G[k],true).length)||near(gTarget(),80))return{t:'mount'};return null}
+    if(p==='thread'){let bi=-1,bd=R0;GM.holes.forEach((h,i)=>{if(h.st!==0)return;const s=scr(h.wp),d=Math.hypot(s[0]-x,s[1]-y);if(s[2]<1&&d<bd){bd=d;bi=i}});return bi>=0?{t:'thread',i:bi}:null}
+    if(p==='torque'){let bi=-1,bd=R0;GM.holes.forEach((h,i)=>{if(h.st!==1)return;const s=scr(h.wp),d=Math.hypot(s[0]-x,s[1]-y);if(s[2]<1&&d<bd){bd=d;bi=i}});if(bi<0)return null;
+      if(bi!==GM.ord[GM.oi]){GM.miss++;SFX.err();toast(ORD[GM.I.k]?'정해진 순서로 조여요: 주황색으로 깜빡이는 볼트 먼저. 한쪽만 꽉 조이면 부품이 비뚤게 붙어요.':'주황색으로 깜빡이는 볼트부터 조여요.','bad');gUI();return{t:'no'}}return{t:'torque',i:bi}}
+    if(p==='use'||p==='check'||p==='place')return near(gTarget(),70)||GM.holes.some(h=>near(h.wp,70))?{t:p}:null;return null}
+  function startHold(h){if(!h||h.t==='no'||GM.wait>0)return false;GM.hold=h;GM.snd=0;if(h.i!=null)GM.holes[h.i].hold=true;gRingUI(true,hProg(h));if(h.t==='mount')SFX.whoosh();return true}
+  function endHold(){if(!GM.hold)return;const h=GM.hold;if(h.i!=null&&GM.holes[h.i])GM.holes[h.i].hold=false;GM.hold=null;gRingUI(false)}
+  function hProg(h){return h.t==='mount'?GM.mp:h.t==='thread'?GM.holes[h.i].p:h.t==='torque'?GM.holes[h.i].q:GM.up}
+  function defaultHold(){const p=GM.ph;if(p==='mount')return{t:'mount'};if(p==='thread'){const b=GM.holes.find(h=>h.st===0&&onScr(h))||nextHole();return b?{t:'thread',i:GM.holes.indexOf(b)}:null}if(p==='torque')return{t:'torque',i:GM.ord[GM.oi]};if(p==='use'||p==='check'||p==='place')return{t:p};return null}
   function needHint(){const p=GM.ph,I=GM.I;return p==='pick'?'먼저 아래 [부품] 칸에서 부품을 골라요.':p==='bolt'?'먼저 아래 [볼트 상자]에서 볼트를 골라요.':p==='tool'?'먼저 아래 [공구] 칸에서 공구를 골라요.':p==='mount'?'초록으로 빛나는 부품을 길게 눌러요.':p==='thread'?'초록 원(볼트 자리)을 길게 눌러요.':p==='torque'?'주황색으로 깜빡이는 볼트를 길게 눌러요.':p?'빨간 표시를 길게 눌러요.':''}
-  const DUR={mount:1,thread:.65,torque:1.15,use:1,check:.7,place:.8};
-  function holdDone(h){const I=GM.I;GM.hold=null;GM.prog=0;gRingUI(false);
-    if(h.t==='mount'){setGhost(I.parts,false);GM.ghostK=[];I.parts.forEach(k=>{const u=G[k].userData;G[k].visible=true;u.f=.3;u.tgt=0});SFX.clunk();addXP(15);advance();standsVis();return}
-    if(h.t==='thread'){const B=GM.holes[h.i];B.st=1;B.tgtOut=.005;SFX.tick();addXP(2);if(GM.holes.every(x=>x.st>=1))advance();else gUI();return}
-    if(h.t==='torque'){const B=GM.holes[h.i];B.st=2;B.tgtOut=0;B.flash=.35;SFX.click();GS.bolts++;GM.nb++;addXP(6);ach('b1');if(GS.bolts>=50)ach('b50');GM.oi++;if(GM.oi>=GM.ord.length)advance();else gUI();return}
+  const DUR={mount:1.1,thread:1,torque:1.1,use:1.2,check:.7,place:.8};
+  function holdDone(h){const I=GM.I;if(h.i!=null&&GM.holes[h.i])GM.holes[h.i].hold=false;GM.hold=null;gRingUI(false);
+    if(h.t==='mount'){noGhost();GM.ghostK=[];I.parts.forEach(k=>{const u=G[k].userData;G[k].visible=true;u.f=u.tgt=0});SFX.clunk();addXP(15);advance();standsVis();return}
+    if(h.t==='thread'){const B=GM.holes[h.i];B.st=1;B.p=1;B.flash=.3;SFX.tick();addXP(2);if(GM.holes.every(x=>x.st>=1))advance();else{const nb=nextHole();if(nb&&!GM.holes.some(x=>x.st===0&&onScr(x)))gFocusHole(nb);gUI()}return}
+    if(h.t==='torque'){const B=GM.holes[h.i];B.st=2;B.q=1;B.flash=.35;SFX.click();GS.bolts++;GM.nb++;addXP(6);ach('b1');if(GS.bolts>=50)ach('b50');GM.oi++;if(GM.oi>=GM.ord.length)advance();else{const nb=GM.holes[GM.ord[GM.oi]];if(nb&&!onScr(nb))gFocusHole(nb);gUI()}return}
     if(h.t==='use'){({hammer:()=>{SFX.hammer();setTimeout(SFX.hammer,150)},pliers:SFX.snip,ruler:SFX.tick,tie:SFX.zip})[I.tool]();addXP(5);advance();return}
     if(h.t==='place'){SFX.clunkS();addXP(4);advance();return}
     if(h.t==='check'){SFX.tick();modal(c=>{c.appendChild(el('small','확인'));c.appendChild(el('h3',I.S.t));c.appendChild(el('p',I.S.h||'','note'));if(I.S.w)c.appendChild(el('p','공구 · '+I.S.w,'note'));
@@ -1323,11 +1435,11 @@ function build(){
   let pdn=null;
   R.domElement.addEventListener('pointerdown',e=>{if(!GM.on||mode!=='asm'||e.button>0)return;const r=R.domElement.getBoundingClientRect();GM.px=e.clientX-r.left;GM.py=e.clientY-r.top;pdn={x:e.clientX,y:e.clientY};
     const h=hitAt(GM.px,GM.py);if(h&&startHold(h))ctl.enabled=false});
-  R.domElement.addEventListener('pointermove',e=>{if(!GM.hold)return;const r=R.domElement.getBoundingClientRect();GM.px=e.clientX-r.left;GM.py=e.clientY-r.top;gRingUI(true,GM.prog)});
+  R.domElement.addEventListener('pointermove',e=>{if(!GM.hold)return;const r=R.domElement.getBoundingClientRect();GM.px=e.clientX-r.left;GM.py=e.clientY-r.top;gRingUI(true,hProg(GM.hold))});
   addEventListener('pointerup',e=>{const was=!!GM.hold;if(!ctl.enabled)ctl.enabled=true;endHold();
     if(GM.on&&mode==='asm'&&pdn&&!was&&Math.hypot(e.clientX-pdn.x,e.clientY-pdn.y)<6&&e.target===R.domElement&&GM.ph&&GM.ph!=='done'&&$('#gDone').hidden){const t=needHint();if(t)toast(t)}pdn=null},true);
   addEventListener('pointercancel',()=>{if(!ctl.enabled)ctl.enabled=true;endHold()},true);
-  function keyHold(on){if(!GM.on)return;if(!on){endHold();return}if(GM.hold)return;const h=defaultHold();if(!h){const t=needHint();if(t)toast(t);return}const s=h.i!=null?scr(GM.holes[h.i].g.position):scr(gTarget()||V(0,0,0));GM.px=s[0];GM.py=s[1];startHold(h)}
+  function keyHold(on){if(!GM.on)return;if(!on){endHold();return}if(GM.hold)return;const h=defaultHold();if(!h){const t=needHint();if(t)toast(t);return}const s=h.i!=null?scr(GM.holes[h.i].wp):scr(gTarget()||V(0,0,0));GM.px=s[0];GM.py=s[1];startHold(h)}
   /* 화면 */
   function dock(tab){if(!tab)return;document.querySelectorAll('.gtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.d===tab));['parts','bolts','tools'].forEach(t=>$('#gT_'+t).hidden=t!==tab)}
   function fillParts(){const I=GM.I,box=$('#gT_parts');box.innerHTML='';const items=[];const seen=new Set();
@@ -1340,28 +1452,35 @@ function build(){
   function gUI(){const I=GM.I,N=SUB[step].length,p=GM.ph;$('#gLv').textContent='Lv '+GS.lv;$('#gXp').style.width=Math.min(100,GS.xp/need(GS.lv)*100)+'%';
     if(!I){$('#gStep').textContent='프로젝트 카';$('#gTask').textContent='폐차장에서 온 프레임';$('#gDo').textContent='작업 의뢰서를 읽고 시작해요';$('#gBar').style.width='0%';return}
     $('#gStep').textContent=`${step}단계 · 작업 ${Math.min(GM.ti+1,N)}/${N}`;$('#gTask').textContent=I.S.t;
-    const nm=I.small||I.parts.map(k=>NAME[k]||k).join('·'),left=GM.holes.filter(h=>h.st===0).length,X=I.n===4?' · X자 순서':'',E=GS.expert;
-    $('#gDo').textContent=p==='pick'?(E?'[부품] 칸에서 이 작업에 필요한 부품을 골라요':`① 아래 [부품] 칸에서 '${nm}' 골라요`):p==='mount'?'② 초록으로 빛나는 부품을 길게 눌러 장착해요':p==='bolt'?(E?'[볼트 상자]에서 맞는 볼트를 골라요':`① [볼트 상자]에서 '${BKN[I.kind]}' ${I.n}개 꺼내요`):p==='thread'?`② 초록 원 ${left}곳을 하나씩 길게 눌러 손으로 2~3바퀴 끼워요`:
-      p==='tool'?(E?'[공구]에서 맞는 공구를 골라요':`③ [공구]에서 '${TNM[I.tool]}' 골라요`):p==='torque'?`④ 주황 볼트를 길게 눌러 조여요 ${GM.oi+1}/${I.n}${X}`:p==='use'?`${jo(TNM[I.tool],'','로')} 빨간 표시를 길게 눌러 작업해요`:p==='place'?`'${nm}'을(를) 빨간 표시에 길게 눌러 끼워요`:p==='check'?'빨간 표시를 길게 눌러 확인해요':'잘했어요! 다음 작업으로 넘어가요';
+    const nm=I.small||I.parts.map(k=>NAME[k]||k).join('·'),left=GM.holes.filter(h=>h.st===0).length,X=ORD[I.k]?(I.k==='2-5'?' · 바깥 먼저':' · X자 순서'):'',E=GS.expert,allN=GM.holes.length&&GM.holes.every(h=>h.m==='n'),allB=GM.holes.length&&GM.holes.every(h=>h.m==='b');
+    $('#gDo').textContent=p==='pick'?(E?'[부품] 칸에서 이 작업에 필요한 부품을 골라요':`① 아래 [부품] 칸에서 '${nm}' 골라요`):p==='mount'?'② 초록으로 빛나는 부품을 길게 눌러 장착해요':p==='bolt'?(E?'[볼트 상자]에서 맞는 볼트를 골라요':`① [볼트 상자]에서 '${BKN[I.kind]}' ${I.n}개 꺼내요`):p==='thread'?(allN?`② 초록 원 ${left}곳에서 길게 눌러 너트를 손으로 돌려 끼워요`:allB?`② 초록 원 ${left}곳에서 길게 눌러 볼트를 손으로 2~3바퀴 돌려 넣어요`:`② 초록 원 ${left}곳에서 길게 눌러 볼트를 구멍에 넣고 너트를 손으로 끼워요`):
+      p==='tool'?(E?'[공구]에서 맞는 공구를 골라요':`③ [공구]에서 '${TNM[I.tool]}' 골라요`):p==='torque'?`④ 주황 ${allN?'너트':'볼트'}를 길게 눌러 조여요 ${GM.oi+1}/${I.n}${X}`:p==='use'?`${jo(TNM[I.tool],'','로')} 빨간 표시를 길게 눌러 작업해요`:p==='place'?`'${nm}'을(를) 빨간 표시에 길게 눌러 끼워요`:p==='check'?'빨간 표시를 길게 눌러 확인해요':'잘했어요! 다음 작업으로 넘어가요';
     $('#gTip').textContent=[I.S.u&&('쓰는 것 · '+I.S.u),I.S.w&&('공구 · '+I.S.w),I.S.h].filter(Boolean).join('\n');
     $('#gBar').style.width=(GM.ti+(GM.steps.length?Math.min(GM.pi,GM.steps.length)/GM.steps.length:1))/N*100+'%';
     const ol=$('#gOrders');ol.innerHTML='';SUB[step].forEach((s,j)=>ol.appendChild(el('li',s.t,j<GM.ti||(j===GM.ti&&p==='done')?'ok':j===GM.ti?'on':'')));
     fillParts();document.querySelectorAll('#gT_bolts button').forEach(b=>{b.classList.toggle('need',!E&&p==='bolt'&&b.dataset.v===I.kind);b.setAttribute('aria-pressed',(p==='thread'||p==='tool'||p==='torque')&&b.dataset.v===I.kind&&I.n>0)});
     document.querySelectorAll('#gT_tools button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===GM.tool);b.classList.toggle('need',!E&&p==='tool'&&b.dataset.v===I.tool)});
     const nb=document.querySelector('.gtray:not([hidden]) .need');if(nb){const bl=nb.parentElement;if(nb.offsetLeft<bl.scrollLeft||nb.offsetLeft+nb.offsetWidth>bl.scrollLeft+bl.clientWidth)bl.scrollTo({left:nb.offsetLeft-bl.clientWidth/2+nb.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
-    const q=gTarget(),hp=()=>{const b=GM.holes[GM.ord[GM.oi]];return p==='torque'&&b?b.g.position.clone():q?q.clone():V(0,0,0)};
-    setLabels(q&&!E&&p&&p!=='done'?[{t:({pick:'여기에 달아요',mount:'길게 눌러 장착',bolt:`볼트 자리 ${I.n}곳`,thread:`볼트 자리 ${left}곳`,tool:'공구를 골라요',torque:`${GM.oi+1}번 볼트`,use:'길게 눌러 작업',place:'길게 눌러 끼우기',check:'길게 눌러 확인'})[p],w:1,pos:()=>hp().add(V(0,.055,0)),vis:()=>true}]:[])}
-  function gStep(dt){if(!GM.on)return;const t=performance.now()/1000;ghostM.opacity=.22+.16*Math.sin(t*5);hRing.opacity=.55+.4*Math.sin(t*7);hNext.opacity=.6+.4*Math.sin(t*9);
+    const q=gTarget()||(GM.holes[0]&&GM.holes[0].wp),hp=()=>{const b=p==='torque'?GM.holes[GM.ord[GM.oi]]:p==='thread'||p==='bolt'?(GM.holes.find(h=>h.st<=0&&onScr(h))||nextHole()||GM.holes[0]):null;return b?b.wp.clone():q?q.clone():V(0,0,0)};
+    setLabels(q&&!E&&p&&p!=='done'?[{t:({pick:'여기에 달아요',mount:'길게 눌러 장착',bolt:`볼트 자리 ${I.n}곳`,thread:`볼트 자리 ${left}곳`,tool:'공구를 골라요',torque:`${GM.oi+1}번 ${allN?'너트':'볼트'}`,use:'길게 눌러 작업',place:'길게 눌러 끼우기',check:'길게 눌러 확인'})[p],w:1,pos:()=>hp().add(V(0,.055,0)),vis:()=>true}]:[])}
+  let vOff=0;
+  function viewBand(dt){let want=0;if(GM.on&&mode==='asm'){const b=band();if(b.h>0&&(b.top>0||b.bot<b.h))want=b.h/2-(b.top+b.bot)/2}
+    vOff+=(want-vOff)*Math.min(1,dt*6);const c=R.domElement;if(Math.abs(vOff)<.5&&!want){if(cam.view&&cam.view.enabled){cam.clearViewOffset()}return}cam.setViewOffset(c.clientWidth,c.clientHeight,0,vOff,c.clientWidth,c.clientHeight)}
+  function gStep(dt){viewBand(dt);if(!GM.on)return;const t=performance.now()/1000;ghostM.opacity=.22+.16*Math.sin(t*5);hRing.opacity=.55+.4*Math.sin(t*7);hNext.opacity=.6+.4*Math.sin(t*9);
     if(GM.wait>0){GM.wait-=dt;if(GM.wait<=0&&GM.ph==='done')gNext()}
-    const h=GM.hold;if(h){GM.prog=Math.min(1,GM.prog+dt*spd()/DUR[h.t]);GM.snd-=dt;
-      if(GM.snd<=0){GM.sndK++;if(h.t==='torque'){SFX.ratchet(GM.sndK);GM.snd=.072/spd()}else if(h.t==='thread'){SFX.thread(GM.sndK);GM.snd=.12/spd()}else if(h.t==='use'&&GM.I.tool==='hammer'){SFX.hammer();GM.snd=.3}else if(h.t==='use'&&GM.I.tool==='tie'){SFX.thread(GM.sndK);GM.snd=.09}else GM.snd=99}
-      if(h.i!=null){const B=GM.holes[h.i];B.spin+=dt*(h.t==='torque'?16:9)*spd();B.out=h.t==='thread'?.014-.009*GM.prog:.005*(1-GM.prog)}
-      if(h.t==='mount')GM.I.parts.forEach(k=>{G[k].userData.f=G[k].userData.tgt=.12*(1-GM.prog)});gRingUI(true,GM.prog);if(GM.prog>=1)holdDone(h)}
-    GM.holes.forEach((B,i)=>{if(!(h&&h.i===i))B.out+=(B.tgtOut-B.out)*(1-Math.exp(-dt*10));B.g.position.copy(B.c).addScaledVector(B.d,B.out);B.hd.rotation.y=B.spin;B.mkm.rotation.y=B.spin;
-      const show=B.st>=1;B.hd.visible=B.ws.visible=show;B.g.visible=B.st>=0&&(show||!GS.expert);
-      const nxt=GM.ph==='torque'&&GM.ord[GM.oi]===i;B.hr.visible=!GS.expert&&(B.st===0||nxt);B.hr.material=nxt?hNext:hRing;B.hr.scale.setScalar(nxt?1.5:1);
-      if(B.flash>0){B.flash-=dt;B.hd.material=B.ws.material=B.flash>0?bOk:(GM.I&&GM.I.kind==='gold'?bGold:bSteel);if(B.flash<=0)B.mkm.visible=true}});
-    const p=GM.ph,q=(p==='use'||p==='check'||p==='place'||(p==='pick'&&GM.I&&GM.I.small))&&gTarget();mk.visible=!!q&&!GS.expert;if(mk.visible){mk.position.copy(q);mk.scale.setScalar(1+.18*Math.sin(t*6))}}
+    const h=GM.hold,p=GM.ph,I=GM.I;
+    /* 누르는 동안 진행도만큼 실제로 움직임 (손을 떼면 그 자리에서 멈춤) */
+    if(h){const r=dt*spd()/DUR[h.t];if(h.t==='mount')GM.mp=Math.min(1,GM.mp+r);else if(h.t==='thread'){const B=GM.holes[h.i];B.p=Math.min(1,B.p+r)}else if(h.t==='torque'){const B=GM.holes[h.i];B.q=Math.min(1,B.q+r)}else GM.up=Math.min(1,GM.up+r);
+      GM.snd-=dt;if(GM.snd<=0){GM.sndK++;if(h.t==='torque'){SFX.ratchet(GM.sndK);GM.snd=.072/spd()}else if(h.t==='thread'){SFX.thread(GM.sndK);GM.snd=.12/spd()}else if(h.t==='use'&&I.tool==='hammer'){SFX.hammer();GM.snd=.3}else if(h.t==='use'&&I.tool==='tie'){SFX.thread(GM.sndK);GM.snd=.09}else GM.snd=99}
+      const pr=hProg(h);gRingUI(true,pr);if(pr>=1)holdDone(h)}
+    if(p==='mount'&&I){const on=GM.mp>0||(GM.hold&&GM.hold.t==='mount');I.parts.forEach(k=>{const u=G[k].userData;G[k].visible=on;u.f=u.tgt=MF*(1-easeO(GM.mp))})}
+    /* 망치·확인 작업에서 끼워 넣는 부품(허브·캘리퍼 등)도 진행도만큼 밀려 들어옴 */
+    if(I){const act=p==='use'||p==='check'||p==='place',k=I.k;VKO.forEach(o=>{const u=o.userData;if(u.vk!==k||!u.sl)return;o.position.copy(u.vp);if(act)o.position.addScaledVector(u.sl,1-easeO(GM.up))})}
+    GM.holes.forEach((B,i)=>{if(B.m==='slide')B.p=GM.up;fpose(B);hWP(B);
+      const nxt=p==='torque'&&GM.ord[GM.oi]===i,show=!GS.expert&&((p==='bolt'&&B.st<0)||(p==='thread'&&B.st===0)||nxt);B.rg.visible=show;
+      if(show){B.rg.position.copy(B.wp).addScaledVector(B.A,.0015);B.rg.quaternion.setFromUnitVectors(_y,B.A);B.hr.material=nxt?hNext:hRing;B.hr.scale.setScalar(nxt?1.5:p==='bolt'?.8:1)}
+      if(B.flash>0)B.flash-=dt});
+    const q=(p==='use'||p==='check'||p==='place'||(p==='pick'&&I&&I.small))&&gTarget();mk.visible=!!q&&!GS.expert;if(mk.visible){mk.position.copy(q);mk.scale.setScalar(1+.18*Math.sin(t*6))}}
 
   let lastIn=-1e9;['pointerdown','wheel','touchstart'].forEach(t=>R.domElement.addEventListener(t,()=>lastIn=performance.now(),{passive:true}));addEventListener('keydown',()=>lastIn=performance.now());
   /* ---- 루프 ---- */
@@ -1387,7 +1506,7 @@ function build(){
       if(mk.visible&&mkS){mk.position.copy(subPos(mkS));mk.scale.setScalar(1+.18*Math.sin(performance.now()/160))}gStep(dt)}
     else if(mode==='eng'){ctrlStep(dt);if(cut)engAnim(dt)}
     if(mv){mv.t=Math.min(1,mv.t+dt/1.2);const e=ease(mv.t);cam.position.lerpVectors(mv.p0,mv.p1,e);ctl.target.lerpVectors(mv.t0,mv.t1,e);if(mv.t>=1)mv=null}
-    ctl.autoRotate=autoRot&&!reduce&&mode!=='drive'&&!GM.hold&&!mv&&performance.now()-lastIn>4500;ctl.update();R.render(mode==='eng'?Se:Sa,cam);
+    ctl.autoRotate=autoRot&&!reduce&&mode!=='drive'&&!(GM.on&&GM.ph&&GM.ph!=='done')&&!GM.hold&&!mv&&performance.now()-lastIn>4500;ctl.update();R.render(mode==='eng'?Se:Sa,cam);
     const w=view.clientWidth,h=view.clientHeight;
     lbEls.forEach(l=>{if(l.f){const t=l.f();if(t!==l.t){l.t=t;l.e.textContent=t}}if(!l.vis()){l.e.style.opacity=0;return}tmp.copy(l.pos()).project(cam);if(tmp.z>1){l.e.style.opacity=0;return}
       const x=Math.max(60,Math.min(w-60,(tmp.x+1)/2*w)),y=Math.max(30,(1-tmp.y)/2*h);l.e.style.opacity=1;l.e.style.left=x+'px';l.e.style.top=y+'px'});
