@@ -944,8 +944,8 @@ function build(){
     const dim=cylZ(.008,.004,[0,0,0],blk);dim.position.set(.675,.255,0);dim.rotation.set(Math.PI/2,0,.25);g.add(dim);both(s=>g.add(bx([.02,.015,.025],[.665,.18,.05*s],blk)))}
 
   /* 주행용 학교 운동장 — 김포호수고 위성사진 비율(1u≈1.178 m) */
-  const FLD={big:[-25,-14.85,25,14.85],small:[-62.5,-12.6,-27.8,5.9],gate:[-29,-6,-24,0],ox:11,ri:8.5,ro:12.5,
-    bld:[[-28,16.2,21.4,29.1,11.5],[-56.9,10.5,-28,26.5,8.5],[-28,29.1,21.4,46,7]],sol:[30.7,-13.1,43.6,-2.8]};
+  const FLD={big:[-25,-14.85,25,14.85],small:[-64.3,-12.6,-27.8,5.9],gate:[-29,-6,-24,0],ox:11,ri:8.5,ro:12.5,
+    bld:[[-28,16.2,21.4,29.1,16],[-56.9,10.5,-28,26.5,16],[-28,29.1,21.4,46,16]],sol:[30.7,-13.1,43.6,-2.8]};
   const AREA=[FLD.big,FLD.small,FLD.gate],FM=.7;
   const field=new THREE.Group();field.visible=false;Sa.add(field);
   const cones=new THREE.Group();cones.visible=false;Sa.add(cones);
@@ -984,7 +984,7 @@ function build(){
      gg.add(rod([s*D,H,-Wd],[s*D,H,Wd],.05,wm,8));gg.add(rod([0,H*.7,-Wd],[0,H*.7,Wd],.035,wm,6));gg.position.set(gx+s*.06,0,0);field.add(gg);
      const gn=new THREE.Mesh(new THREE.PlaneGeometry(2*Wd,H*.7),new THREE.MeshStandardMaterial({map:netT,transparent:true,side:THREE.DoubleSide,depthWrite:false,color:0xdddddd}));gn.rotation.y=Math.PI/2;gn.position.set(gx+s*.08,H*.35,0);field.add(gn)});
    // 학교 건물(옥상 태양광)
-   const winT=canvasTex(128,128,(x)=>{x.fillStyle='#dcdcd6';x.fillRect(0,0,128,128);x.fillStyle='#5d6b78';x.fillRect(10,30,48,40);x.fillRect(70,30,48,40);x.fillStyle='#c6c6bf';x.fillRect(0,96,128,6)});winT.wrapS=winT.wrapT=THREE.RepeatWrapping;
+   const winT=canvasTex(128,128,(x)=>{x.fillStyle='#a3604a';x.fillRect(0,0,128,128);x.fillStyle='rgba(0,0,0,.06)';for(let y=0;y<128;y+=6)x.fillRect(0,y,128,1);x.fillStyle='#4f6f8c';x.fillRect(12,34,44,34);x.fillRect(72,34,44,34);x.fillStyle='#d9cfc2';x.fillRect(0,100,128,5)});winT.wrapS=winT.wrapT=THREE.RepeatWrapping;
    const solT=canvasTex(128,128,(x)=>{x.fillStyle='#9aa0a4';x.fillRect(0,0,128,128);x.fillStyle='#24304a';for(let i=0;i<4;i++)for(let j=0;j<4;j++)x.fillRect(4+i*31,4+j*31,27,27);x.strokeStyle='rgba(120,150,200,.35)';x.lineWidth=1;for(let i=0;i<128;i+=8){x.beginPath();x.moveTo(i,0);x.lineTo(i,128);x.stroke()}});solT.wrapS=solT.wrapT=THREE.RepeatWrapping;
    FLD.bld.forEach(([a,b,c,d,hh])=>{const wx=c-a,wz=d-b,mk2=(rx,ry)=>{const t=winT.clone();t.needsUpdate=true;t.repeat.set(rx/3.2,ry/3.4);return new THREE.MeshStandardMaterial({map:t,roughness:.8})};
      const rt=solT.clone();rt.needsUpdate=true;rt.repeat.set(wx/3,wz/3);const roof=new THREE.MeshStandardMaterial({map:rt,roughness:.5,metalness:.2,color:0x9a9a9a});
@@ -994,14 +994,16 @@ function build(){
     const t=solT.clone();t.needsUpdate=true;t.repeat.set((c-a)/3,(d-b)/3);const pn=new THREE.Mesh(new THREE.BoxGeometry(c-a,.08,d-b),new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.2}));pn.position.set((a+c)/2,2.7,(b+d)/2);pn.rotation.x=.12;field.add(pn)}
    // 주변 모습 (구글 지도 위성사진에서 위치·크기 측정, 높이는 로드뷰로 어림: 아파트 약 20층)
    {const SUR={apt:[[65.2,-50,39.6,13.9,3.384],[-16.5,-55.9,43.6,13.9,3.471],[-80.6,-48.3,23.8,11.9,3.471],[-146.7,-51.2,31.7,11.9,3.471],[61.9,-115.3,35.7,13.9,3.471],[-15.1,-114.2,35.7,13.9,3.471],[-116.9,-110,31.7,11.9,3.471],[140.9,17.4,39.6,13.9,2.599],[119.3,75.8,39.6,13.9,2.599],[159.3,-55.8,31.7,13.9,2.599],[47.2,124.2,43.6,13.9,2.424],[-77.9,164.3,35.7,13.9,2.599],[-126.1,163,31.7,11.9,2.599],[-176.7,153,31.7,11.9,2.599],[-207.4,134.9,31.7,11.9,2.599]],
-      hs:[[5,71.5,39.6,29.7,3.14,15.3],[-44.9,47.6,43.6,33.7,3.14,15.3]],
+      hs:[[5,71.5,39.6,29.7,3.14,16],[-44.9,47.6,43.6,33.7,3.14,16]],
       low:[[-120.1,50.2,71.4,15.9,3.157,13.6,'초등'],[-82.7,61.6,25.8,23.8,3.157,10.2,'체육관'],[-170.4,39.1,47.6,27.8,1.552,8.5,'흰지붕']],
       efld:[-125.8,13.5,61.4,37.7,3.157],
       road:[[[101.9,-10.5],[84.5,26.5],[60.9,54.2],[27.9,78],[-7,91.4],[-44.3,96.2],[-101,97.2],[-165.6,96.6],[-238.3,96.5]],[[98.4,-3.1],[107.9,-65.8],[123.3,-156.5]]]};
-    const aptT=canvasTex(128,256,(x)=>{x.fillStyle='#ece6d8';x.fillRect(0,0,128,256);x.fillStyle='#5f6d7c';for(let j=0;j<8;j++){x.fillRect(10,8+j*32,40,16);x.fillRect(66,8+j*32,40,16)}x.fillStyle='#d9ad5f';x.fillRect(112,0,16,256)});aptT.wrapS=aptT.wrapT=THREE.RepeatWrapping;
-    const FLR=2.8/1.178,apM=(w,h)=>{const t=aptT.clone();t.needsUpdate=true;t.repeat.set(w/9,h/(FLR*8));return new THREE.MeshStandardMaterial({map:t,roughness:.85})},rf=M(0x8c8f93,0,.9);
+    // 로드뷰(2025.10): 5단지=황토색+흰 벽, 아이파크=흰 벽+자주 갈색 세로띠, e편한세상=흰 벽+연주황 띠
+    const mkA=(wall,band,bw)=>{const t=canvasTex(128,256,(x)=>{x.fillStyle=wall;x.fillRect(0,0,128,256);x.fillStyle=band;x.fillRect(128-bw,0,bw,256);x.fillStyle='#55606c';for(let j=0;j<8;j++){x.fillRect(10,8+j*32,36,16);x.fillRect(58,8+j*32,36,16)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
+    const AT=[mkA('#efe9dc','#c99a45',28),mkA('#f1f1ee','#8f6f72',26),mkA('#f3f2ef','#d8957a',22)],AF=[20,25,20];
+    const FLR=2.8/1.178,apM=(k,w,h)=>{const t=AT[k].clone();t.needsUpdate=true;t.repeat.set(w/9,h/(FLR*8));return new THREE.MeshStandardMaterial({map:t,roughness:.85})},rf=M(0x8c8f93,0,.9);
     const box=([x,z,l,d,r],h,mats)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(l,h,d),mats);b.position.set(x,h/2,z);b.rotation.y=r;field.add(b)};
-    SUR.apt.forEach(a=>{const h=20*FLR;box(a,h,[apM(a[3],h),apM(a[3],h),rf,rf,apM(a[2],h),apM(a[2],h)])});
+    SUR.apt.forEach((a,i)=>{const k=i<7?0:i<11?2:1,h=AF[k]*FLR;box(a,h,[apM(k,a[3],h),apM(k,a[3],h),rf,rf,apM(k,a[2],h),apM(k,a[2],h)])});
     const ws=(w,h)=>{const t=winT.clone();t.needsUpdate=true;t.repeat.set(w/3.2,h/3.4);return new THREE.MeshStandardMaterial({map:t,roughness:.8})},sr=(()=>{const t=solT.clone();t.needsUpdate=true;t.repeat.set(10,10);return new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.2,color:0x9a9a9a})})();
     SUR.hs.forEach(a=>box(a,a[5],[ws(a[3],a[5]),ws(a[3],a[5]),sr,sr,ws(a[2],a[5]),ws(a[2],a[5])]));
     SUR.low.forEach(a=>{const top=a[6]==='초등'?M(0x7d8a6a,0,.9):M(0xf0f0ec,0,.7);box(a,a[5],[ws(a[3],a[5]),ws(a[3],a[5]),top,top,ws(a[2],a[5]),ws(a[2],a[5])])});
