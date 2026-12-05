@@ -237,7 +237,7 @@ const FLOW=[['off','시동 꺼짐: 연료 밸브 ON → (차가우면) 초크 �
  ['lock','뒷바퀴 잠김: 브레이크 힘이 마찰 한계를 넘어 바퀴가 멈춘 채 미끄러져요. 조향 중이면 뒤가 돌아가요(오버스티어)'],
  ['ebrake','엔진 브레이크: 가속 페달을 놓아도 회전수가 2,000 rpm 위면 클러치가 붙어 있어 엔진이 속도를 줄여요'],
  ['coast','관성 주행: 회전수가 떨어져 클러치가 떨어지고 카트는 굴러가다 서요 (후진 기어 없음)'],
- ['hot','과열 주의: 엔진 온도가 높아요. 오일이 적으면 더 빨리 뜨거워져요'],
+ ['hot','과열 주의: 헤드나 오일 온도가 높아요. 오일이 적으면 더 빨리 뜨거워져요'],
  ['crash','충돌: 장애물에 부딪혔어요. 실제라면 프레임·타이로드·운전자 확인. [초기화]로 처음 위치로']];
 $('#flow').innerHTML='';FLOW.forEach(([k,t])=>{const li=el('li',t,['lock','crash','hot','under'].includes(k)?'warn':'');li.dataset.k=k;$('#flow').appendChild(li)});
 const INP={l:0,r:0,g:0,b:0,wheel:0,gy:0,gyOn:false};
@@ -259,13 +259,35 @@ let dmsgT=0;function dmsg(t,sec){const m=$('#dmsg');m.textContent=t;m.hidden=fal
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'g',KeyW:'g',ArrowDown:'b',KeyS:'b',Space:'b'};
 addEventListener('keydown',e=>{if(mode!=='drive'||e.target.closest('input,textarea'))return;const k=KM[e.code];if(k){INP[k]=1;e.preventDefault()}if(e.code==='KeyR'&&api)api.drv('reset');if(e.code==='KeyE'&&api)api.drv('start')});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)INP[k]=0});
-const GL=[['v','속도'],['rpm','엔진 회전수'],['cl','클러치'],['wa','핸들 / 앞바퀴'],['R','회전 반경'],['ay','옆 가속도'],['beta','미끄러짐 각'],['T','엔진 온도'],['oil','엔진 오일'],['fuel','휘발유'],['P','엔진 출력'],['dist','주행 거리'],['hit','충돌']];
+/* 엔진 실제값 (FC170-1 설명서 기술표 + 170F 계열 사양표 + 혼다 GX200 정비 기준) — 추정값은 est 표시 */
+const FL={idle:1500,nl:3800,band:300,c0:2000,c1:2700,bsfc:.395,oc:6,rhoF:.74,rhoO:.87,
+  tank:3.6,fill:3.3,fill0:3.0,fMin:.5,oMax:.6,oLow:.45,oTop:.7,amb:20,tH:90,tO:360,tHoff:300,tOoff:900,hot:230,oHot:125};
+const hm=h=>!isFinite(h)||h>99?'—':h>=1?Math.floor(h)+'시간 '+Math.round(h%1*60)+'분':Math.max(0,Math.round(h*60))+'분';
+function fluidUI(s){const box=$('#dfl'),card=$('#fluid');if(!box||!card)return;
+  const D=[{k:'fuel',n:'휘발유',v:s.fuel,top:FL.tank,lo:FL.fMin,hi:FL.fill,r:s.fr,ru:'L/h',rf:x=>x.toFixed(2),vf:x=>x.toFixed(2),c:'#e3b21c',
+      L:[['mn','최저 '+FL.fMin+' L','우리 기준: 전속력(4 kW)으로 약 14분 탈 양'],['up','주유 상한 ≈'+FL.fill+' L','거름망 어깨 아래까지. 넘치게 넣지 않기 (선 위치는 추정)'],['mx','탱크 '+FL.tank+' L','설명서 기술표 용량 (가득 채우는 선 아님)']]},
+     {k:'oil',n:'엔진 오일',v:s.oil,top:FL.oTop,lo:FL.oLow,hi:FL.oMax,r:s.orr,ru:'mL/h',rf:x=>x.toFixed(0),vf:x=>x.toFixed(3),c:'#9a6418',
+      L:[['mn','하한 ≈'+FL.oLow+' L','게이지 아래 표시. 이 근처면 바로 보충 (L 값은 추정)'],['up','상한 '+FL.oMax+' L','주입구 아래 가장자리 = 라벨 용량 0.6 L. 넘기면 흰 연기·누유'],['mx','눈금 끝 '+FL.oTop+' L','넘친 상태를 보이려고 그린 칸']]}];
+  if(!box.children.length){D.forEach(d=>{const c=el('div','','c '+d.k),t=el('i','','tu');['lv','ok','ln up','ln mn'].forEach(x=>t.appendChild(el('s','',x)));c.appendChild(t);c.appendChild(el('b',d.k==='oil'?'오일':'연료'));c.appendChild(el('em'));box.appendChild(c)});
+    D.forEach(d=>{const r=el('div','','fx '+d.k),hd=el('div','','fh');hd.appendChild(el('b',d.n));hd.appendChild(el('span','','fv'));hd.appendChild(el('small','','fr'));r.appendChild(hd);
+      const b=el('div','','fb');['lv','ok','ln up','ln mn'].forEach(x=>b.appendChild(el('s','',x)));r.appendChild(b);
+      const k=el('ul','','fk');[['ok','초록 띠','적정 범위 (최저~상한 사이에 두기)']].concat(d.L).forEach(([c,a,t])=>{const li=el('li','','k'+c);li.appendChild(el('b',a));li.appendChild(document.createTextNode(' '+t));k.appendChild(li)});r.appendChild(k);card.appendChild(r)})}
+  D.forEach((d,i)=>{const pc=x=>Math.max(0,Math.min(100,x/d.top*100))+'%',low=d.v<d.lo,over=d.v>d.hi+.005,
+      left=d.r>0?(d.v-d.lo)/(d.k==='oil'?d.r/1e3:d.r)/s.ff:Infinity,
+      txt=s.on?'소모 '+d.rf(d.r)+' '+d.ru+(s.ff>1?' ×60':'')+' · 최저선까지 '+(d.v<=d.lo?'이미 아래':'약 '+hm(left)):'시동 꺼짐 · 소모 0';
+    [box.children[i],card.children[i]].forEach((w,j)=>{const t=w.querySelector(j?'.fb':'.tu'),p=j?'width':'height',q=j?'left':'bottom';
+      const ok=t.querySelector('.ok'),lv=t.querySelector('.lv');ok.style[q]=pc(d.lo);ok.style[p]=`calc(${pc(d.hi)} - ${pc(d.lo)})`;lv.style[p]=pc(d.v);lv.style.background=d.c;
+      t.querySelector('.up').style[q]=pc(d.hi);t.querySelector('.mn').style[q]=pc(d.lo);w.classList.toggle('bad',low);w.classList.toggle('over',over)});
+    box.children[i].querySelector('em').textContent=d.vf(d.v);
+    const r=card.children[i];r.querySelector('.fv').textContent=d.vf(d.v)+' L'+(low?' · 최저선 아래!':over?' · 너무 많음':'');r.querySelector('.fr').textContent=txt});
+  const h=$('#dhud');box.style.top=(h.offsetTop+h.offsetHeight+6)+'px';box.hidden=h.hidden}
+const GL=[['v','속도'],['rpm','엔진 회전수'],['cl','클러치'],['wa','핸들 / 앞바퀴'],['R','회전 반경'],['ay','옆 가속도'],['beta','미끄러짐 각'],['Th','헤드 온도'],['To','오일 온도'],['dT','헤드 온도 변화'],['P','엔진 출력'],['dist','주행 거리'],['hit','충돌']];
 function driveUI(s){const g=$('#gauges');if(!g.children.length)GL.forEach(([k,t])=>{const d=el('div');d.dataset.k=k;d.appendChild(el('b','–'));d.appendChild(el('span',t));g.appendChild(d)});
-  const V={v:(s.v*3.6).toFixed(0)+' km/h',rpm:Math.round(s.rpm)+' rpm',cl:Math.round(s.e*100)+'%'+(s.slip?' 미끄럼':''),wa:Math.round(s.wd*57)+'° / '+Math.round(s.st*57)+'°',R:Math.abs(s.st)<.01?'직진':(1.18/Math.tan(Math.abs(s.st))).toFixed(1)+' m',ay:s.ay.toFixed(2)+' g',beta:Math.round(s.beta*57)+'°',T:Math.round(s.T)+'°C',oil:s.oil.toFixed(3)+' L',fuel:s.fuel.toFixed(2)+' L',P:s.P.toFixed(2)+' kW',dist:s.dist<1000?Math.round(s.dist)+' m':(s.dist/1000).toFixed(2)+' km',hit:s.hits+'회'};
-  const BAD={T:s.T>150,oil:s.oil<.35,fuel:s.fuel<.2,beta:Math.abs(s.beta)>.15,ay:s.ay>.8,hit:s.hits>0};
+  const V={v:(s.v*3.6).toFixed(0)+' km/h',rpm:Math.round(s.rpm)+' rpm',cl:Math.round(s.e*100)+'%'+(s.slip?' 미끄럼':''),wa:Math.round(s.wd*57)+'° / '+Math.round(s.st*57)+'°',R:Math.abs(s.st)<.01?'직진':(1.18/Math.tan(Math.abs(s.st))).toFixed(1)+' m',ay:s.ay.toFixed(2)+' g',beta:Math.round(s.beta*57)+'°',Th:Math.round(s.Th)+'°C',To:Math.round(s.To)+'°C',dT:(s.dTh>=0?'+':'')+s.dTh.toFixed(1)+' °C/분',P:s.P.toFixed(2)+' kW',dist:s.dist<1000?Math.round(s.dist)+' m':(s.dist/1000).toFixed(2)+' km',hit:s.hits+'회'};
+  const BAD={Th:s.Th>FL.hot,To:s.To>FL.oHot,beta:Math.abs(s.beta)>.15,ay:s.ay>.8,hit:s.hits>0};
   [...g.children].forEach(d=>{d.querySelector('b').textContent=V[d.dataset.k];d.classList.toggle('bad',!!BAD[d.dataset.k])});
-  const h=$('#dhud');h.innerHTML='';h.appendChild(el('b',(s.v*3.6).toFixed(0)));h.appendChild(document.createTextNode(' km/h'));h.appendChild(el('small',s.on?Math.round(s.rpm)+' rpm · '+Math.round(s.T)+'°C':'시동 꺼짐'));
-  const on={off:!s.on,eoffgas:!s.on&&s.th>.05,eoffbrk:!s.on&&s.br>.05,idle:s.on&&s.e<.05&&s.th<.05&&s.v<.3,gas:s.on&&s.th>.05,slip:s.slip,steer:Math.abs(s.st)>.05,under:s.under,brake:s.br>.05,lock:s.lock,ebrake:s.on&&s.th<.05&&s.e>.3&&s.v>1,coast:s.th<.05&&s.e<.3&&s.v>.3,hot:s.T>150,crash:s.crashT>0};
+  const h=$('#dhud');h.innerHTML='';h.appendChild(el('b',(s.v*3.6).toFixed(0)));h.appendChild(document.createTextNode(' km/h'));h.appendChild(el('small',s.on?Math.round(s.rpm)+' rpm · 헤드 '+Math.round(s.Th)+'°C':'시동 꺼짐'));fluidUI(s);
+  const on={off:!s.on,eoffgas:!s.on&&s.th>.05,eoffbrk:!s.on&&s.br>.05,idle:s.on&&s.e<.05&&s.th<.05&&s.v<.3,gas:s.on&&s.th>.05,slip:s.slip,steer:Math.abs(s.st)>.05,under:s.under,brake:s.br>.05,lock:s.lock,ebrake:s.on&&s.th<.05&&s.e>.3&&s.v>1,coast:s.th<.05&&s.e<.3&&s.v>.3,hot:s.Th>FL.hot||s.To>FL.oHot,crash:s.crashT>0};
   document.querySelectorAll('#flow li').forEach(li=>li.classList.toggle('on',!!on[li.dataset.k]));
   $('#bStart').textContent=s.on?'시동 끄기':'시동 걸기';$('#bStart').setAttribute('aria-pressed',s.on);$('#bCam').textContent=s.chase?'카메라: 뒤에서':'카메라: 자유';$('#bCam').setAttribute('aria-pressed',s.chase);$('#bFF').setAttribute('aria-pressed',s.ff>1)}
 $('#bStart').onclick=()=>api&&api.drv('start');$('#bCam').onclick=()=>api&&api.drv('cam');$('#dReset').onclick=()=>api&&api.drv('reset');$('#bFF').onclick=()=>api&&api.drv('ff');
@@ -297,7 +319,7 @@ const thrT=v=>v<.35?'거북이(느림)':v>.7?'토끼(빠름)':'중간';
 $('#thr').oninput=e=>{const v=e.target.value/100;$('#thrv').textContent=thrT(v);if(api)api.ctl('thr',v,false)};
 const CST=['오일 마개를 빼고 10W-30을 0.5~0.6 L 넣은 뒤 끼우기','연료 캡을 열고 휘발유를 넣은 뒤 닫기','공기필터 커버를 열어 필터를 보고 닫기','연료 밸브 ON','초크 닫기 (차가운 엔진)','엔진 스위치 ON','스로틀 거북이(느림) 쪽','리코일 당겨 시동','예열(40°C↑)되면 초크 서서히 열기','정지: 스로틀 느림 → 엔진 스위치 OFF','연료 밸브 OFF · 머플러 식을 때까지 만지지 않기'];
 $('#csteps').innerHTML='';CST.forEach(t=>$('#csteps').appendChild(el('li',t)));
-{const g=$('#cg');['오일','휘발유','기화기','엔진 온도','회전수','상태'].forEach(t=>{const d=el('div');d.appendChild(el('b','–'));d.appendChild(el('span',t));const m=el('div','','mt');m.appendChild(el('i'));d.appendChild(m);g.appendChild(d)})}
+{const g=$('#cg');['오일','휘발유','기화기','헤드 온도','회전수','상태'].forEach(t=>{const d=el('div');d.appendChild(el('b','–'));d.appendChild(el('span',t));const m=el('div','','mt');m.appendChild(el('i'));d.appendChild(m);g.appendChild(d)})}
 function ctrlUI(S,L,st){const g=$('#cg').children,set=(i,b,f,bad)=>{g[i].querySelector('b').textContent=b;g[i].querySelector('i').style.width=Math.max(0,Math.min(1,f))*100+'%';g[i].classList.toggle('bad',!!bad)};
   set(0,S.oil.toFixed(2)+' L',S.oil/.7,S.oil<.45||S.oil>.65);set(1,S.fuel.toFixed(1)+' L',S.fuel/3.6,S.fuel<=0);set(2,S.bowl>.3?'휘발유 있음':'비어 있음',S.bowl,S.bowl<.3);
   set(3,Math.round(S.temp)+'°C',(S.temp-20)/100,S.temp>50);set(4,Math.round(S.rpm)+' rpm',S.rpm/3600);set(5,S.run?'운전 중':(S.temp>50?'정지 · 뜨거움':'정지'),S.run?1:0,S.temp>50&&!S.run);
@@ -369,7 +391,7 @@ function setMode(m){if(m!=='eng'&&cut)toggleCut(false);
   mode=m;view.dataset.mode=m;[['mAsm','asm'],['mEng','eng'],['mDrv','drive']].forEach(([i,k])=>$('#'+i).setAttribute('aria-pressed',m===k));
   $('#asmPanel').hidden=m!=='asm';$('#engPanel').hidden=m!=='eng';$('#drvPanel').hidden=m!=='drive';
   ['ex','play'].forEach(id=>$('#'+id).hidden=m!=='asm'||game);$('#bGame').hidden=m!=='asm';$('#gHud').hidden=!(m==='asm'&&game);['gExpert','gMute'].forEach(id=>$('#'+id).hidden=!(m==='asm'&&game));$('#dim').hidden=m!=='eng';['bStart','bCam','dReset','bGyro','bFF'].forEach(id=>$('#'+id).hidden=m!=='drive');$('#mini').hidden=m!=='drive';if(m!=='drive'&&INP.gyOn)$('#bGyro').click();['lbl','reset'].forEach(id=>$('#'+id).hidden=m==='drive');
-  $('#pause').hidden=!(m==='eng'&&cut);$('#hud').hidden=!(m==='eng'&&cut);$('#dctl').hidden=m!=='drive';$('#dhud').hidden=m!=='drive';$('#hint').textContent=m==='asm'&&game?HINT.game:HINT[m];
+  $('#pause').hidden=!(m==='eng'&&cut);$('#hud').hidden=!(m==='eng'&&cut);$('#dctl').hidden=m!=='drive';$('#dhud').hidden=m!=='drive';$('#dfl').hidden=m!=='drive';$('#hint').textContent=m==='asm'&&game?HINT.game:HINT[m];
   if(m!=='asm')stopPlay();for(const k in INP)INP[k]=0;if(api)api.mode(m);
   if(m==='eng'){const c=document.querySelector('.stabs[data-g=eng] button[aria-current=true]');if(c&&c.dataset.p==='e-how'&&!cut)toggleCut(true)}}
 $('#mAsm').onclick=()=>setMode('asm');$('#mEng').onclick=()=>setMode('eng');$('#mDrv').onclick=()=>setMode('drive');
@@ -1059,8 +1081,8 @@ function build(){
     inner.visible=on;if(on){hiPart('');clB.visible=true;camTo(...CUTV());engLabels()}else{clB.visible=false;hiPart(sel);camTo(...CTLV);relabel()}}
 
   /* ---- 모의 주행 ---- */
-  const DR={x:0,z:0,psi:0,phi:0,v:0,we:0,rpm:0,on:false,th:0,br:0,st:0,wd:0,spin:0,e:0,chase:true,t:0,ui:0,T:20,oil:.6,fuel:3,P:0,dist:0,hits:0,ay:0,beta:0,lock:false,under:false,slip:false,crashT:0,ff:1,trail:[]};
-  const KM_={m:130,g:9.81,r:.165,G:4.8,eta:.9,Ie:.025,mu:.85,L:1.18,crr:.02,cda:.6,rearN:.62};
+  const DR={x:0,z:0,psi:0,phi:0,v:0,we:0,rpm:0,on:false,th:0,br:0,st:0,wd:0,spin:0,e:0,chase:true,t:0,ui:0,Th:20,To:20,dTh:0,oil:.6,fuel:3,fr:0,orr:0,P:0,dist:0,hits:0,ay:0,beta:0,lock:false,under:false,slip:false,crashT:0,ff:1,trail:[]};
+  const KM_={m:130,g:9.81,r:.165,G:4.8,eta:.9,Ie:.025,mu:.6,L:1.18,crr:.05,cda:.6,rearN:.62};
   const qz=new THREE.Quaternion(),zA=V(0,0,1);
   const Tq=rpm=>rpm<2500?8.6+2.9*Math.max(0,rpm)/2500:11.5-.9*(rpm-2500)/1100;
   function poseKart(){kartRoot.position.set(DR.x,0,DR.z);kartRoot.rotation.set(0,DR.psi,0);
@@ -1086,7 +1108,7 @@ function build(){
     c.strokeStyle='rgba(120,120,120,.7)';c.lineWidth=1;c.beginPath();DR.trail.forEach((p,i)=>i?c.lineTo(X(p[0]),Z(p[1])):c.moveTo(X(p[0]),Z(p[1])));c.stroke();
     c.save();c.translate(X(DR.x),Z(DR.z));c.rotate(-DR.psi);c.fillStyle='#d42a1f';c.strokeStyle='#fff';c.lineWidth=1.2;c.beginPath();c.moveTo(7,0);c.lineTo(-5,4.5);c.lineTo(-5,-4.5);c.closePath();c.fill();c.stroke();c.restore();c.restore()}
   function resetDrive(full){Object.assign(DR,{x:-4,z:10.5,psi:0,phi:0,v:0,we:0,rpm:0,on:false,th:0,br:0,st:0,wd:0,spin:0,fspin:0,cspin:0,e:0,P:0,ay:0,beta:0,lock:false,under:false,slip:false,crashT:0,trail:[]});
-    if(full)Object.assign(DR,{T:20,oil:.6,fuel:3,dist:0,hits:0});
+    if(full)Object.assign(DR,{Th:20,To:20,dTh:0,oil:.6,fuel:FL.fill0,dist:0,hits:0});
     CN.forEach(c=>{const u=c.userData;c.position.set(u.x0,0,u.z0);c.rotation.set(0,0,0);u.vx=u.vz=0;u.tip=0});poseKart()}
   function enterDrive(){mk.visible=false;mkS=null;for(const key in G){const gg=G[key],u=gg.userData;gg.visible=true;u.f=0;u.tgt=0;u.delay=0;gg.position.set(0,0,0)}
     mv=null;resetDrive(false);cones.visible=field.visible=true;Sa.userData.floor.visible=false;cam.near=.08;cam.far=170;cam.updateProjectionMatrix();setLabels([]);ctl.autoRotate=false;ctl.enabled=!DR.chase;theme();
@@ -1102,9 +1124,9 @@ function build(){
     const n=Math.max(8,Math.ceil(dt/.00625)),h=dt/n;let Fx=0,P=0,lock=false,slipT=0;
     const Nr=K.m*K.g*K.rearN,grip=K.mu*Nr;
     for(let i=0;i<n;i++){
-      const rpm=DR.we*60/(2*Math.PI),tgt=1500+DR.th*2100,gov=DR.on?cl01((tgt-rpm)/180+.05):0;
+      const rpm=DR.we*60/(2*Math.PI),tgt=FL.idle+DR.th*(FL.nl-FL.idle),gov=DR.on?cl01((tgt-rpm)/FL.band+.05):0;
       const Te=DR.on&&DR.fuel>0?Tq(rpm)*gov:0,Tf=.35+.00028*rpm+(DR.on?0:2.5);
-      const C=34*Math.pow(cl01((rpm-1950)/650),2),wc=DR.v/K.r*K.G,Tc=Math.max(-C,Math.min(C,3*(DR.we-wc)));
+      const C=34*Math.pow(cl01((rpm-FL.c0)/(FL.c1-FL.c0)),2),wc=DR.v/K.r*K.G,Tc=Math.max(-C,Math.min(C,3*(DR.we-wc)));
       DR.we=Math.max(0,DR.we+(Te-Tf-Tc)/K.Ie*h);
       const Fd=Tc*K.G*K.eta/K.r,Fb=DR.br*950;lock=Fb>grip&&DR.v>.3;const Fbr=lock?.7*grip:Fb;
       const Fr=DR.v>.01?K.crr*K.m*K.g+.5*1.2*K.cda*DR.v*DR.v:0;
@@ -1112,7 +1134,7 @@ function build(){
       let a=(Fd-(DR.v>.01?Fr+Fbr+slide:0))/K.m;if(DR.v<=.01&&Fd<Fr+Fbr)a=Math.max(0,a);
       DR.v=Math.max(0,DR.v+a*h);P+=Te*DR.we/1000/n;Fx=Fd;slipT=Math.abs(DR.we-wc)>40&&C>1?1:slipT;
       if(DR.on&&rpm<600&&DR.t>.5){DR.on=false;dmsg('엔진이 눌려서 꺼졌어요(회전수가 너무 낮아짐)',2.5)}}
-    DR.rpm=DR.we*60/(2*Math.PI);DR.P=P;DR.e=cl01(Math.pow(cl01((DR.rpm-1950)/650),2));DR.slip=!!slipT&&DR.v<6&&DR.th>.1;DR.lock=lock;
+    DR.rpm=DR.we*60/(2*Math.PI);DR.P=P;DR.e=cl01(Math.pow(cl01((DR.rpm-FL.c0)/(FL.c1-FL.c0)),2));DR.slip=!!slipT&&DR.v<6&&DR.th>.1;DR.lock=lock;
     // 조향·옆 미끄러짐
     const v=DR.v,ayMax=K.mu*K.g*(lock?.55:1),yawCmd=v*Math.tan(DR.st)/K.L;let yaw=yawCmd;DR.under=false;
     if(v>.5&&Math.abs(v*yawCmd)>ayMax){yaw=Math.sign(yawCmd)*ayMax/v;DR.under=!lock}
@@ -1131,11 +1153,17 @@ function build(){
       if(u.tip>0){c.position.x+=u.vx*dt;c.position.z+=u.vz*dt;u.vx*=Math.exp(-dt*3);u.vz*=Math.exp(-dt*3);u.tip=Math.min(1.5,u.tip+dt*4);c.rotation.set(0,Math.atan2(-u.vz,u.vx),0);c.rotateZ(-u.tip);c.position.y=Math.sin(u.tip)*.04}});
     DR.crashT=Math.max(0,DR.crashT-dt);
     // 온도·오일·연료
-    const ff=DR.ff;if(DR.on){DR.fuel=Math.max(0,DR.fuel-(.395*Math.max(DR.P,.35)/.74/3600)*dt*ff);DR.oil=Math.max(0,DR.oil-(.004*Math.max(DR.P,.3)/.87/3600)*dt*ff)}
-    const Teq=DR.on?75+18*DR.P+(DR.oil<.3?(.3-DR.oil)*500:0):20;DR.T+=(Teq-DR.T)*dt/(DR.on?45:150)-(DR.on?0:v*.002*dt*(DR.T-20));
+    const ff=DR.ff,fr=DR.on?FL.bsfc*Math.max(DR.P,.35)/FL.rhoF:0,orr=DR.on?FL.oc*Math.max(DR.P,.3)/FL.rhoO:0;
+    DR.fr+=(fr-DR.fr)*Math.min(1,dt*2);DR.orr+=(orr-DR.orr)*Math.min(1,dt*2);
+    if(DR.on){DR.fuel=Math.max(0,DR.fuel-fr/3600*dt*ff);DR.oil=Math.max(0,DR.oil-orr/1e3/3600*dt*ff)}
+    // 온도: 헤드(점화플러그 근처)는 빨리, 오일은 천천히 따라감 (1차 지연)
+    const lo=Math.max(0,FL.oLow-DR.oil),Th0=DR.Th;
+    if(DR.on){DR.Th+=(FL.amb+75+27*DR.P+lo*600-.8*v-DR.Th)*dt/FL.tH;DR.To+=(FL.amb+35+14*DR.P+lo*300-DR.To)*dt/FL.tO}
+    else{DR.Th+=(FL.amb-DR.Th)*dt/(FL.tHoff/(1+v*.15));DR.To+=(FL.amb-DR.To)*dt/FL.tOoff}
+    DR.dTh+=((DR.Th-Th0)/dt*60-DR.dTh)*Math.min(1,dt*1.5);
     if(DR.on&&DR.fuel<=0){DR.on=false;dmsg('휘발유가 떨어져서 꺼졌어요. [초기화]하면 다시 채워요',3)}
-    if(DR.on&&DR.oil<.25){DR.on=false;dmsg('오일이 너무 적어 꺼졌어요(오일 경고 장치가 있다면). 없으면 과열로 엔진이 망가져요',4)}
-    if(DR.on&&DR.T>190){DR.on=false;dmsg('과열로 엔진이 멈췄어요!',3)}
+    if(DR.on&&DR.oil<FL.oLow){DR.on=false;dmsg('오일이 게이지 하한선 아래로 내려가 꺼졌어요(오일 경고 장치가 있다면). 없으면 계속 돌다 엔진이 망가져요',4)}
+    if(DR.Th>FL.hot&&!DR.hotW){DR.hotW=1;dmsg('헤드 온도가 너무 높아요! 오일을 확인하고 식혀요',3)}if(DR.Th<FL.hot-20)DR.hotW=0;
     // 바퀴·클러치 회전 표시
     DR.spin+=(lock?0:v/K.r)*dt;DR.fspin=(DR.fspin||0)+v/K.r*dt;DR.cspin=(DR.cspin||0)+DR.we*(DR.e>.05?1:.15)*dt*.2;DR.t+=dt;
     poseKart();G.engine.position.y=DR.on?Math.sin(DR.t*DR.rpm*.05)*.0012:0;
@@ -1144,8 +1172,8 @@ function build(){
     if(DR.chase){const back=V(DR.x-Math.cos(DR.psi)*2.1,1.0,DR.z+Math.sin(DR.psi)*2.1);cam.position.lerp(back,1-Math.exp(-dt*3));ctl.target.lerp(kp,1-Math.exp(-dt*6))}
     else{const dv=V(DR.x-px,0,DR.z-pz);cam.position.add(dv);ctl.target.add(dv)}
     DR.ui+=dt;if(DR.ui>.1){DR.ui=0;const l=DR.trail[DR.trail.length-1];if(!l||Math.hypot(l[0]-DR.x,l[1]-DR.z)>.25){DR.trail.push([DR.x,DR.z]);if(DR.trail.length>260)DR.trail.shift()}driveUI(DR);drawMini()}}
-  function drv(cmd){if(cmd==='start'){if(DR.on){DR.on=false;dmsg('엔진 스위치 OFF',1.2)}else{if(DR.fuel<=0)return dmsg('휘발유가 없어요. [초기화]로 채워요',2);if(DR.oil<.25)return dmsg('오일이 부족해 시동이 안 걸려요',2);DR.on=true;DR.t=0;DR.we=1300*2*Math.PI/60;if(INP.g)dmsg('가속 페달을 밟은 채 시동! 클러치가 붙어 튀어나가요',2.5)}}
-    if(cmd==='cam'){DR.chase=!DR.chase;ctl.enabled=!DR.chase}if(cmd==='reset'){resetDrive(true);cam.position.set(-6.2,1.1,11.1);ctl.target.set(-3.7,.3,10.5);dmsg('처음 위치로 · 콘 세움 · 오일 0.6 L · 휘발유 3 L',1.8)}
+  function drv(cmd){if(cmd==='start'){if(DR.on){DR.on=false;dmsg('엔진 스위치 OFF',1.2)}else{if(DR.fuel<=0)return dmsg('휘발유가 없어요. [초기화]로 채워요',2);if(DR.oil<FL.oLow)return dmsg('오일이 하한선보다 적어 시동이 안 걸려요',2);DR.on=true;DR.t=0;DR.we=1300*2*Math.PI/60;if(INP.g)dmsg('가속 페달을 밟은 채 시동! 클러치가 붙어 튀어나가요',2.5)}}
+    if(cmd==='cam'){DR.chase=!DR.chase;ctl.enabled=!DR.chase}if(cmd==='reset'){resetDrive(true);cam.position.set(-6.2,1.1,11.1);ctl.target.set(-3.7,.3,10.5);dmsg('처음 위치로 · 콘 세움 · 오일 0.6 L(상한) · 휘발유 3.0 L',1.8)}
     if(cmd==='ff'){DR.ff=DR.ff>1?1:60;dmsg(DR.ff>1?'연료·오일 소모를 60배 빠르게 보여줘요':'소모 속도 실제로',1.6)}driveUI(DR);drawMini()}
 
 
@@ -1220,8 +1248,8 @@ function build(){
       if(CS.bowl<=0)stopEng(CS.fuel<=0?'휘발유가 떨어져서 꺼졌어요.':'연료 밸브를 잠가서 기화기에 남은 휘발유를 다 쓰고 꺼졌어요.');
       let tgt=1500+CS.thr*2100;
       if(CS.choke){if(CS.temp<40)tgt=Math.min(tgt,1800);else{CS.chokeT+=dt;tgt=1150+Math.random()*350;if(CS.chokeT>4&&!CS.chokeWarn){CS.chokeWarn=1;log('엔진이 따뜻해졌는데 초크가 닫혀 있어 털털거려요. 초크를 서서히 열어요.','warn')}if(CS.chokeT>10)stopEng('초크를 안 열어서 혼합기가 너무 진해 꺼졌어요.')}}else{CS.chokeT=0;CS.chokeWarn=0}
-      CS.rpm+=(tgt-CS.rpm)*sm(2.5);CS.temp+=(95+CS.thr*25-CS.temp)*dt*.04;
-    }else{CS.rpm=Math.max(0,CS.rpm-dt*2500);CS.temp+=(20-CS.temp)*dt*.012}
+      CS.rpm+=(tgt-CS.rpm)*sm(2.5);CS.temp+=(95+CS.thr*25-CS.temp)*dt/90;
+    }else{CS.rpm=Math.max(0,CS.rpm-dt*2500);CS.temp+=(20-CS.temp)*dt/300}
     for(const k in AN){const tg=k==='plug'?(CS.plug?0:1):(CS[k]?1:0);AN[k]+=(tg-AN[k])*sm(7)}
     MV.fcap.position.y=MV.fcap.userData.p0.y+.05*AN.fcap;MV.fcap.rotation.y=-2*AN.fcap;
     MV.ocap.position.z=MV.ocap.userData.p0.z+.08*AN.ocap;MV.ocap.rotation.z=3*AN.ocap;
