@@ -262,6 +262,7 @@ addEventListener('keyup',e=>{const k=KM[e.code];if(k)INP[k]=0});
 /* 엔진 실제값 (FC170-1 설명서 기술표 + 170F 계열 사양표 + 혼다 GX200 정비 기준) — 추정값은 est 표시 */
 const FL={idle:1500,nl:3800,band:300,c0:2000,c1:2700,bsfc:.395,oc:6,rhoF:.74,rhoO:.87,
   tank:3.6,fill:3.3,fill0:3.0,fMin:.5,oMax:.6,oLow:.45,oTop:.7,amb:20,tH:90,tO:360,tHoff:300,tOoff:900,hot:230,oHot:125};
+const ms=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return (h?h+'시간 ':'')+(h||m?m+'분 ':'')+c+'초'};
 const hm=h=>!isFinite(h)||h>99?'—':h>=1?Math.floor(h)+'시간 '+Math.round(h%1*60)+'분':Math.max(0,Math.round(h*60))+'분';
 function fluidUI(s){const box=$('#dfl'),card=$('#fluid');if(!box||!card)return;
   const D=[{k:'fuel',n:'휘발유',v:s.fuel,top:FL.tank,lo:FL.fMin,hi:FL.fill,r:s.fr,ru:'L/h',rf:x=>x.toFixed(2),vf:x=>x.toFixed(2),c:'#e3b21c',
@@ -273,20 +274,20 @@ function fluidUI(s){const box=$('#dfl'),card=$('#fluid');if(!box||!card)return;
       const b=el('div','','fb');['lv','ok','ln up','ln mn'].forEach(x=>b.appendChild(el('s','',x)));r.appendChild(b);
       const k=el('ul','','fk');[['ok','초록 띠','적정 범위 (최저~상한 사이에 두기)']].concat(d.L).forEach(([c,a,t])=>{const li=el('li','','k'+c);li.appendChild(el('b',a));li.appendChild(document.createTextNode(' '+t));k.appendChild(li)});r.appendChild(k);card.appendChild(r)})}
   D.forEach((d,i)=>{const pc=x=>Math.max(0,Math.min(100,x/d.top*100))+'%',low=d.v<d.lo,over=d.v>d.hi+.005,
-      left=d.r>0?(d.v-d.lo)/(d.k==='oil'?d.r/1e3:d.r)/s.ff:Infinity,
-      txt=s.on?'소모 '+d.rf(d.r)+' '+d.ru+(s.ff>1?' ×60':'')+' · 최저선까지 '+(d.v<=d.lo?'이미 아래':'약 '+hm(left)):'시동 꺼짐 · 소모 0';
+      left=d.r>0?(d.v-d.lo)/(d.k==='oil'?d.r/1e3:d.r):Infinity,
+      txt=s.on?'소모 '+d.rf(d.r)+' '+d.ru+' · 최저선까지 '+(d.v<=d.lo?'이미 아래':'약 '+hm(left)+(s.ff>1?' (60배로는 '+hm(left/60)+')':'')):'시동 꺼짐 · 소모 0';
     [box.children[i],card.children[i]].forEach((w,j)=>{const t=w.querySelector(j?'.fb':'.tu'),p=j?'width':'height',q=j?'left':'bottom';
       const ok=t.querySelector('.ok'),lv=t.querySelector('.lv');ok.style[q]=pc(d.lo);ok.style[p]=`calc(${pc(d.hi)} - ${pc(d.lo)})`;lv.style[p]=pc(d.v);lv.style.background=d.c;
       t.querySelector('.up').style[q]=pc(d.hi);t.querySelector('.mn').style[q]=pc(d.lo);w.classList.toggle('bad',low);w.classList.toggle('over',over)});
     box.children[i].querySelector('em').textContent=d.vf(d.v);
     const r=card.children[i];r.querySelector('.fv').textContent=d.vf(d.v)+' L'+(low?' · 최저선 아래!':over?' · 너무 많음':'');r.querySelector('.fr').textContent=txt});
   const h=$('#dhud');box.style.top=(h.offsetTop+h.offsetHeight+6)+'px';box.hidden=h.hidden}
-const GL=[['v','속도'],['rpm','엔진 회전수'],['cl','클러치'],['wa','핸들 / 앞바퀴'],['R','회전 반경'],['ay','옆 가속도'],['beta','미끄러짐 각'],['Th','헤드 온도'],['To','오일 온도'],['dT','헤드 온도 변화'],['P','엔진 출력'],['dist','주행 거리'],['hit','충돌']];
+const GL=[['v','속도'],['rpm','엔진 회전수'],['cl','클러치'],['wa','핸들 / 앞바퀴'],['R','회전 반경'],['ay','옆 가속도'],['beta','미끄러짐 각'],['Th','헤드 온도'],['To','오일 온도'],['dT','헤드 온도 변화'],['run','주행 시간'],['P','엔진 출력'],['dist','주행 거리'],['hit','충돌']];
 function driveUI(s){const g=$('#gauges');if(!g.children.length)GL.forEach(([k,t])=>{const d=el('div');d.dataset.k=k;d.appendChild(el('b','–'));d.appendChild(el('span',t));g.appendChild(d)});
-  const V={v:(s.v*3.6).toFixed(0)+' km/h',rpm:Math.round(s.rpm)+' rpm',cl:Math.round(s.e*100)+'%'+(s.slip?' 미끄럼':''),wa:Math.round(s.wd*57)+'° / '+Math.round(s.st*57)+'°',R:Math.abs(s.st)<.01?'직진':(1.18/Math.tan(Math.abs(s.st))).toFixed(1)+' m',ay:s.ay.toFixed(2)+' g',beta:Math.round(s.beta*57)+'°',Th:Math.round(s.Th)+'°C',To:Math.round(s.To)+'°C',dT:(s.dTh>=0?'+':'')+s.dTh.toFixed(1)+' °C/분',P:s.P.toFixed(2)+' kW',dist:s.dist<1000?Math.round(s.dist)+' m':(s.dist/1000).toFixed(2)+' km',hit:s.hits+'회'};
+  const V={v:(s.v*3.6).toFixed(0)+' km/h',rpm:Math.round(s.rpm)+' rpm',cl:Math.round(s.e*100)+'%'+(s.slip?' 미끄럼':''),wa:Math.round(s.wd*57)+'° / '+Math.round(s.st*57)+'°',R:Math.abs(s.st)<.01?'직진':(1.18/Math.tan(Math.abs(s.st))).toFixed(1)+' m',ay:s.ay.toFixed(2)+' g',beta:Math.round(s.beta*57)+'°',Th:Math.round(s.Th)+'°C',To:Math.round(s.To)+'°C',dT:(s.dTh>=0?'+':'')+s.dTh.toFixed(1)+' °C/분',run:ms(s.run)+(s.ff>1?' ×60':''),P:s.P.toFixed(2)+' kW',dist:s.dist<1000?Math.round(s.dist)+' m':(s.dist/1000).toFixed(2)+' km',hit:s.hits+'회'};
   const BAD={Th:s.Th>FL.hot,To:s.To>FL.oHot,beta:Math.abs(s.beta)>.15,ay:s.ay>.8,hit:s.hits>0};
   [...g.children].forEach(d=>{d.querySelector('b').textContent=V[d.dataset.k];d.classList.toggle('bad',!!BAD[d.dataset.k])});
-  const h=$('#dhud');h.innerHTML='';h.appendChild(el('b',(s.v*3.6).toFixed(0)));h.appendChild(document.createTextNode(' km/h'));h.appendChild(el('small',s.on?Math.round(s.rpm)+' rpm · 헤드 '+Math.round(s.Th)+'°C':'시동 꺼짐'));fluidUI(s);
+  const h=$('#dhud');h.innerHTML='';h.appendChild(el('b',(s.v*3.6).toFixed(0)));h.appendChild(document.createTextNode(' km/h'));h.appendChild(el('small',(s.on?Math.round(s.rpm)+' rpm':'시동 꺼짐')+' · 헤드 '+Math.round(s.Th)+'° · 오일 '+Math.round(s.To)+'°'));h.appendChild(el('small','주행 '+ms(s.run)+(s.ff>1?' (×60)':'')));fluidUI(s);
   const on={off:!s.on,eoffgas:!s.on&&s.th>.05,eoffbrk:!s.on&&s.br>.05,idle:s.on&&s.e<.05&&s.th<.05&&s.v<.3,gas:s.on&&s.th>.05,slip:s.slip,steer:Math.abs(s.st)>.05,under:s.under,brake:s.br>.05,lock:s.lock,ebrake:s.on&&s.th<.05&&s.e>.3&&s.v>1,coast:s.th<.05&&s.e<.3&&s.v>.3,hot:s.Th>FL.hot||s.To>FL.oHot,crash:s.crashT>0};
   document.querySelectorAll('#flow li').forEach(li=>li.classList.toggle('on',!!on[li.dataset.k]));
   $('#bStart').textContent=s.on?'시동 끄기':'시동 걸기';$('#bStart').setAttribute('aria-pressed',s.on);$('#bCam').textContent=s.chase?'카메라: 뒤에서':'카메라: 자유';$('#bCam').setAttribute('aria-pressed',s.chase);$('#bFF').setAttribute('aria-pressed',s.ff>1)}
@@ -991,6 +992,24 @@ function build(){
    // 동쪽 태양광 주차장
    {const [a,b,c,d]=FLD.sol,st2=M(0x8a8f94,.6,.4);[[a+.5,b+.5],[c-.5,b+.5],[a+.5,d-.5],[c-.5,d-.5]].forEach(([px,pz])=>field.add(rod([px,0,pz],[px,2.6,pz],.08,st2,8)));
     const t=solT.clone();t.needsUpdate=true;t.repeat.set((c-a)/3,(d-b)/3);const pn=new THREE.Mesh(new THREE.BoxGeometry(c-a,.08,d-b),new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.2}));pn.position.set((a+c)/2,2.7,(b+d)/2);pn.rotation.x=.12;field.add(pn)}
+   // 주변 모습 (구글 지도 위성사진에서 위치·크기 측정, 높이는 로드뷰로 어림: 아파트 약 20층)
+   {const SUR={apt:[[65.2,-50,39.6,13.9,3.384],[-16.5,-55.9,43.6,13.9,3.471],[-80.6,-48.3,23.8,11.9,3.471],[-146.7,-51.2,31.7,11.9,3.471],[61.9,-115.3,35.7,13.9,3.471],[-15.1,-114.2,35.7,13.9,3.471],[-116.9,-110,31.7,11.9,3.471],[140.9,17.4,39.6,13.9,2.599],[119.3,75.8,39.6,13.9,2.599],[159.3,-55.8,31.7,13.9,2.599],[47.2,124.2,43.6,13.9,2.424],[-77.9,164.3,35.7,13.9,2.599],[-126.1,163,31.7,11.9,2.599],[-176.7,153,31.7,11.9,2.599],[-207.4,134.9,31.7,11.9,2.599]],
+      hs:[[5,71.5,39.6,29.7,3.14,15.3],[-44.9,47.6,43.6,33.7,3.14,15.3]],
+      low:[[-120.1,50.2,71.4,15.9,3.157,13.6,'초등'],[-82.7,61.6,25.8,23.8,3.157,10.2,'체육관'],[-170.4,39.1,47.6,27.8,1.552,8.5,'흰지붕']],
+      efld:[-125.8,13.5,61.4,37.7,3.157],
+      road:[[[101.9,-10.5],[84.5,26.5],[60.9,54.2],[27.9,78],[-7,91.4],[-44.3,96.2],[-101,97.2],[-165.6,96.6],[-238.3,96.5]],[[98.4,-3.1],[107.9,-65.8],[123.3,-156.5]]]};
+    const aptT=canvasTex(128,256,(x)=>{x.fillStyle='#ece6d8';x.fillRect(0,0,128,256);x.fillStyle='#5f6d7c';for(let j=0;j<8;j++){x.fillRect(10,8+j*32,40,16);x.fillRect(66,8+j*32,40,16)}x.fillStyle='#d9ad5f';x.fillRect(112,0,16,256)});aptT.wrapS=aptT.wrapT=THREE.RepeatWrapping;
+    const FLR=2.8/1.178,apM=(w,h)=>{const t=aptT.clone();t.needsUpdate=true;t.repeat.set(w/9,h/(FLR*8));return new THREE.MeshStandardMaterial({map:t,roughness:.85})},rf=M(0x8c8f93,0,.9);
+    const box=([x,z,l,d,r],h,mats)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(l,h,d),mats);b.position.set(x,h/2,z);b.rotation.y=r;field.add(b)};
+    SUR.apt.forEach(a=>{const h=20*FLR;box(a,h,[apM(a[3],h),apM(a[3],h),rf,rf,apM(a[2],h),apM(a[2],h)])});
+    const ws=(w,h)=>{const t=winT.clone();t.needsUpdate=true;t.repeat.set(w/3.2,h/3.4);return new THREE.MeshStandardMaterial({map:t,roughness:.8})},sr=(()=>{const t=solT.clone();t.needsUpdate=true;t.repeat.set(10,10);return new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.2,color:0x9a9a9a})})();
+    SUR.hs.forEach(a=>box(a,a[5],[ws(a[3],a[5]),ws(a[3],a[5]),sr,sr,ws(a[2],a[5]),ws(a[2],a[5])]));
+    SUR.low.forEach(a=>{const top=a[6]==='초등'?M(0x7d8a6a,0,.9):M(0xf0f0ec,0,.7);box(a,a[5],[ws(a[3],a[5]),ws(a[3],a[5]),top,top,ws(a[2],a[5]),ws(a[2],a[5])])});
+    {const [x,z,l,d,r]=SUR.efld,f=new THREE.Mesh(new THREE.PlaneGeometry(l,d),M(0xb89c74,0,1));f.rotation.set(-Math.PI/2,0,r);f.position.set(x,.01,z);field.add(f)}
+    const am=M(0x4a4d52,0,.95),lm=M(0xf2f2f2,0,.8);SUR.road.forEach(pts=>{for(let i=1;i<pts.length;i++){const [a0,a1]=pts[i-1],[b0,b1]=pts[i],L=Math.hypot(b0-a0,b1-a1),r=-Math.atan2(b1-a1,b0-a0);
+      const rd=new THREE.Mesh(new THREE.PlaneGeometry(L+5,10.2),am);rd.rotation.set(-Math.PI/2,0,r);rd.position.set((a0+b0)/2,.015,(a1+b1)/2);field.add(rd);
+      const cl=new THREE.Mesh(new THREE.PlaneGeometry(L,.13),lm);cl.rotation.set(-Math.PI/2,0,r);cl.position.set((a0+b0)/2,.02,(a1+b1)/2);field.add(cl)}});
+    FLD.sur=SUR}
    // 나무
    const trees=[];for(let v=-64;v<28;v+=3.4)trees.push([v+Math.random(),-17.8-Math.random()*1.2]);for(let v=-15;v<14;v+=3.2)trees.push([27.2+Math.random()*.6,v]);for(let v=-64;v<-30;v+=3.6)trees.push([v,8.4+Math.random()*.6]);
    const tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.16,1.4,7),M(0x6b4a2f,0,.9),trees.length),cr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.5,1),M(0x3d6a2c,0,.9),trees.length);
@@ -1036,7 +1055,7 @@ function build(){
   function terrazzo(d){const t=canvasTex(256,256,(x)=>{x.fillStyle=d?'#292827':'#e7e5e0';x.fillRect(0,0,256,256);const cols=d?['#111','#4a4946','#3b3a37','#5c5a56']:['#3b3b3b','#9a9893','#c9c6bf','#6d6b66'];for(let i=0;i<1000;i++){x.fillStyle=cols[i%4];x.beginPath();x.arc(Math.random()*256,Math.random()*256,Math.random()*1.7+.4,0,7);x.fill()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(34,34);return t}
   function theme(){const t=document.documentElement.dataset.theme,d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
     if(floorMat.map)floorMat.map.dispose();floorMat.map=terrazzo(d);floorMat.needsUpdate=true;const c=new THREE.Color(getComputedStyle(document.body).backgroundColor);
-    Sa.fog=garageOn&&mode==='asm'?new THREE.Fog(0x15171b,4,10):new THREE.Fog(c,mode==='drive'?30:2.6,mode==='drive'?120:6.2);Se.fog=new THREE.Fog(c,2.6,6.4)}
+    Sa.fog=garageOn&&mode==='asm'?new THREE.Fog(0x15171b,4,10):new THREE.Fog(c,mode==='drive'?90:2.6,mode==='drive'?400:6.2);Se.fog=new THREE.Fog(c,2.6,6.4)}
   theme();
   const tmo=new MutationObserver(theme);tmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
@@ -1081,7 +1100,7 @@ function build(){
     inner.visible=on;if(on){hiPart('');clB.visible=true;camTo(...CUTV());engLabels()}else{clB.visible=false;hiPart(sel);camTo(...CTLV);relabel()}}
 
   /* ---- 모의 주행 ---- */
-  const DR={x:0,z:0,psi:0,phi:0,v:0,we:0,rpm:0,on:false,th:0,br:0,st:0,wd:0,spin:0,e:0,chase:true,t:0,ui:0,Th:20,To:20,dTh:0,oil:.6,fuel:3,fr:0,orr:0,P:0,dist:0,hits:0,ay:0,beta:0,lock:false,under:false,slip:false,crashT:0,ff:1,trail:[]};
+  const DR={x:0,z:0,psi:0,phi:0,v:0,we:0,rpm:0,on:false,th:0,br:0,st:0,wd:0,spin:0,e:0,chase:true,t:0,ui:0,Th:20,To:20,dTh:0,oil:.6,fuel:3,fr:0,orr:0,P:0,run:0,dist:0,hits:0,ay:0,beta:0,lock:false,under:false,slip:false,crashT:0,ff:1,trail:[]};
   const KM_={m:130,g:9.81,r:.165,G:4.8,eta:.9,Ie:.025,mu:.6,L:1.18,crr:.05,cda:.6,rearN:.62};
   const qz=new THREE.Quaternion(),zA=V(0,0,1);
   const Tq=rpm=>rpm<2500?8.6+2.9*Math.max(0,rpm)/2500:11.5-.9*(rpm-2500)/1100;
@@ -1101,6 +1120,7 @@ function build(){
     c.save();c.beginPath();c.roundRect?c.roundRect(0,0,w,h,13):c.rect(0,0,w,h);c.clip();
     RR([-64,-19,30,16.2],'rgba(150,150,145,.35)');RR(FLD.big,'rgba(200,167,123,.9)');RR(FLD.small,'rgba(200,167,123,.9)');RR(FLD.gate,'rgba(200,167,123,.9)');
     FLD.bld.forEach(b=>RR(b,'rgba(70,80,100,.55)'));
+    if(FLD.sur){const RB=([x,z,l,d,r],f)=>{c.save();c.translate(X(x),Z(z));c.rotate(-r);c.fillStyle=f;c.fillRect(-l/2*S,-d/2*S,l*S,d*S);c.restore()};FLD.sur.apt.forEach(a=>RB(a,'rgba(200,190,170,.75)'));FLD.sur.hs.concat(FLD.sur.low).forEach(a=>RB(a,'rgba(70,80,100,.55)'))}
     c.strokeStyle='#fff';c.lineWidth=1.2;[FLD.ri,FLD.ro].forEach(r=>{c.beginPath();c.moveTo(X(-FLD.ox),Z(-r));c.lineTo(X(FLD.ox),Z(-r));c.arc(X(FLD.ox),Z(0),r*S,-Math.PI/2,Math.PI/2);c.lineTo(X(-FLD.ox),Z(r));c.arc(X(-FLD.ox),Z(0),r*S,Math.PI/2,Math.PI*1.5);c.stroke()});
     c.strokeStyle='#2f7a48';c.lineWidth=1.5;[FLD.big,FLD.small].forEach(r=>c.strokeRect(X(r[0]),Z(r[1]),(r[2]-r[0])*S,(r[3]-r[1])*S));
     c.fillStyle='#555';BAR.forEach(b=>{c.beginPath();c.arc(X(b.x),Z(b.z),2.2,0,7);c.fill()});
@@ -1108,10 +1128,10 @@ function build(){
     c.strokeStyle='rgba(120,120,120,.7)';c.lineWidth=1;c.beginPath();DR.trail.forEach((p,i)=>i?c.lineTo(X(p[0]),Z(p[1])):c.moveTo(X(p[0]),Z(p[1])));c.stroke();
     c.save();c.translate(X(DR.x),Z(DR.z));c.rotate(-DR.psi);c.fillStyle='#d42a1f';c.strokeStyle='#fff';c.lineWidth=1.2;c.beginPath();c.moveTo(7,0);c.lineTo(-5,4.5);c.lineTo(-5,-4.5);c.closePath();c.fill();c.stroke();c.restore();c.restore()}
   function resetDrive(full){Object.assign(DR,{x:-4,z:10.5,psi:0,phi:0,v:0,we:0,rpm:0,on:false,th:0,br:0,st:0,wd:0,spin:0,fspin:0,cspin:0,e:0,P:0,ay:0,beta:0,lock:false,under:false,slip:false,crashT:0,trail:[]});
-    if(full)Object.assign(DR,{Th:20,To:20,dTh:0,oil:.6,fuel:FL.fill0,dist:0,hits:0});
+    if(full)Object.assign(DR,{Th:20,To:20,dTh:0,oil:.6,fuel:FL.fill0,run:0,dist:0,hits:0});
     CN.forEach(c=>{const u=c.userData;c.position.set(u.x0,0,u.z0);c.rotation.set(0,0,0);u.vx=u.vz=0;u.tip=0});poseKart()}
   function enterDrive(){mk.visible=false;mkS=null;for(const key in G){const gg=G[key],u=gg.userData;gg.visible=true;u.f=0;u.tgt=0;u.delay=0;gg.position.set(0,0,0)}
-    mv=null;resetDrive(false);cones.visible=field.visible=true;Sa.userData.floor.visible=false;cam.near=.08;cam.far=170;cam.updateProjectionMatrix();setLabels([]);ctl.autoRotate=false;ctl.enabled=!DR.chase;theme();
+    mv=null;resetDrive(false);cones.visible=field.visible=true;Sa.userData.floor.visible=false;cam.near=.08;cam.far=420;cam.updateProjectionMatrix();setLabels([]);ctl.autoRotate=false;ctl.enabled=!DR.chase;theme();
     cam.position.set(-6.2,1.1,11.1);ctl.target.set(-3.7,.3,10.5);driveUI(DR);drawMini()}
   function exitDrive(){resetDrive(false);kartRoot.position.set(0,0,0);kartRoot.rotation.set(0,0,0);G.engine.position.y=0;cones.visible=field.visible=false;Sa.userData.floor.visible=true;cam.near=.03;cam.far=50;cam.updateProjectionMatrix();ctl.enabled=true;
     sunA.position.set(2,3.5,1.5);sunA.target.position.set(0,0,0);sunA.target.updateMatrixWorld();theme()}
@@ -1158,9 +1178,10 @@ function build(){
     if(DR.on){DR.fuel=Math.max(0,DR.fuel-fr/3600*dt*ff);DR.oil=Math.max(0,DR.oil-orr/1e3/3600*dt*ff)}
     // 온도: 헤드(점화플러그 근처)는 빨리, 오일은 천천히 따라감 (1차 지연)
     const lo=Math.max(0,FL.oLow-DR.oil),Th0=DR.Th;
-    if(DR.on){DR.Th+=(FL.amb+75+27*DR.P+lo*600-.8*v-DR.Th)*dt/FL.tH;DR.To+=(FL.amb+35+14*DR.P+lo*300-DR.To)*dt/FL.tO}
-    else{DR.Th+=(FL.amb-DR.Th)*dt/(FL.tHoff/(1+v*.15));DR.To+=(FL.amb-DR.To)*dt/FL.tOoff}
-    DR.dTh+=((DR.Th-Th0)/dt*60-DR.dTh)*Math.min(1,dt*1.5);
+    const st=dt*ff,ex=t=>1-Math.exp(-st/t);if(DR.on)DR.run+=st;
+    if(DR.on){DR.Th+=(FL.amb+75+27*DR.P+lo*600-.8*v-DR.Th)*ex(FL.tH);DR.To+=(FL.amb+35+14*DR.P+lo*300-DR.To)*ex(FL.tO)}
+    else{DR.Th+=(FL.amb-DR.Th)*ex(FL.tHoff/(1+v*.15));DR.To+=(FL.amb-DR.To)*ex(FL.tOoff)}
+    DR.dTh+=((DR.Th-Th0)/st*60-DR.dTh)*Math.min(1,dt*1.5);
     if(DR.on&&DR.fuel<=0){DR.on=false;dmsg('휘발유가 떨어져서 꺼졌어요. [초기화]하면 다시 채워요',3)}
     if(DR.on&&DR.oil<FL.oLow){DR.on=false;dmsg('오일이 게이지 하한선 아래로 내려가 꺼졌어요(오일 경고 장치가 있다면). 없으면 계속 돌다 엔진이 망가져요',4)}
     if(DR.Th>FL.hot&&!DR.hotW){DR.hotW=1;dmsg('헤드 온도가 너무 높아요! 오일을 확인하고 식혀요',3)}if(DR.Th<FL.hot-20)DR.hotW=0;
@@ -1168,13 +1189,13 @@ function build(){
     DR.spin+=(lock?0:v/K.r)*dt;DR.fspin=(DR.fspin||0)+v/K.r*dt;DR.cspin=(DR.cspin||0)+DR.we*(DR.e>.05?1:.15)*dt*.2;DR.t+=dt;
     poseKart();G.engine.position.y=DR.on?Math.sin(DR.t*DR.rpm*.05)*.0012:0;
     sunA.position.set(DR.x+2,3.5,DR.z+1.5);sunA.target.position.set(DR.x,0,DR.z);sunA.target.updateMatrixWorld();
-    const kp=V(DR.x,.3,DR.z);
+    const kp=V(DR.x,.5,DR.z);
     if(DR.chase){const back=V(DR.x-Math.cos(DR.psi)*2.1,1.0,DR.z+Math.sin(DR.psi)*2.1);cam.position.lerp(back,1-Math.exp(-dt*3));ctl.target.lerp(kp,1-Math.exp(-dt*6))}
     else{const dv=V(DR.x-px,0,DR.z-pz);cam.position.add(dv);ctl.target.add(dv)}
     DR.ui+=dt;if(DR.ui>.1){DR.ui=0;const l=DR.trail[DR.trail.length-1];if(!l||Math.hypot(l[0]-DR.x,l[1]-DR.z)>.25){DR.trail.push([DR.x,DR.z]);if(DR.trail.length>260)DR.trail.shift()}driveUI(DR);drawMini()}}
   function drv(cmd){if(cmd==='start'){if(DR.on){DR.on=false;dmsg('엔진 스위치 OFF',1.2)}else{if(DR.fuel<=0)return dmsg('휘발유가 없어요. [초기화]로 채워요',2);if(DR.oil<FL.oLow)return dmsg('오일이 하한선보다 적어 시동이 안 걸려요',2);DR.on=true;DR.t=0;DR.we=1300*2*Math.PI/60;if(INP.g)dmsg('가속 페달을 밟은 채 시동! 클러치가 붙어 튀어나가요',2.5)}}
     if(cmd==='cam'){DR.chase=!DR.chase;ctl.enabled=!DR.chase}if(cmd==='reset'){resetDrive(true);cam.position.set(-6.2,1.1,11.1);ctl.target.set(-3.7,.3,10.5);dmsg('처음 위치로 · 콘 세움 · 오일 0.6 L(상한) · 휘발유 3.0 L',1.8)}
-    if(cmd==='ff'){DR.ff=DR.ff>1?1:60;dmsg(DR.ff>1?'연료·오일 소모를 60배 빠르게 보여줘요':'소모 속도 실제로',1.6)}driveUI(DR);drawMini()}
+    if(cmd==='ff'){DR.ff=DR.ff>1?1:60;dmsg(DR.ff>1?'시간 60배: 온도·휘발유·오일·주행 시간이 60배 빨리 흘러요 (카트 움직임은 그대로)':'시간 실제 속도로',2.4)}driveUI(DR);drawMini()}
 
 
   /* ---- 치수선 ---- */
