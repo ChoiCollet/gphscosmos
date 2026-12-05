@@ -155,8 +155,11 @@ body.gm #view{height:clamp(460px,74vh,780px)}
 .glv{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ga)}.glv i,.gbar{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.glv i{width:64px}
 .glv s,.gbar s{display:block;height:100%;width:0;background:var(--ga);border-radius:9px;transition:width .35s}.gbar{margin-top:4px}.gbar s{background:var(--gg)}
 #gTask{font-size:16px;line-height:1.3}#gDo{font-size:14px;line-height:1.45;color:#ffe3a3}
-.gbtns{display:flex;gap:6px;margin-top:4px}.gbtns button{border:1px solid var(--gl);background:rgba(255,255,255,.06);color:var(--gt);border-radius:8px;padding:4px 10px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.gbtns button[aria-expanded=true]{background:var(--gt);color:#17151c}
+.gbtns{display:flex;gap:6px;margin-top:4px;align-items:center;flex-wrap:wrap}.gbtns button{border:1px solid var(--gl);background:rgba(255,255,255,.06);color:var(--gt);border-radius:8px;padding:4px 10px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.gbtns button[aria-expanded=true]{background:var(--gt);color:#17151c}
 #gOrders{margin:4px 0 0;padding-left:20px;display:grid;gap:2px;font-size:13px;max-height:30vh;overflow:auto}#gOrders li{color:var(--gm)}#gOrders li.on{color:var(--gt);font-weight:700}#gOrders li.ok{color:var(--gg);text-decoration:line-through}#gOrders[hidden],#gTip[hidden]{display:none}
+.gnav{display:flex;gap:4px;margin-left:auto}.gbtns .gnav button{width:32px;height:28px;padding:0;display:grid;place-items:center}.gnav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gbtns #gAuto{background:rgba(242,182,48,.16);border-color:rgba(242,182,48,.55);color:#f6cf6a}.gbtns #gAuto[aria-pressed=true]{background:#f2b630;color:#17151c}
+.gautom{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--gm)}.gautom[hidden]{display:none}.gautom span{width:100%}.gautom button{flex:1;min-height:32px;border:1px solid rgba(242,182,48,.55);background:rgba(242,182,48,.1);color:#f6cf6a;border-radius:8px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 #gTip{margin:4px 0 0;font-size:13px;line-height:1.55;white-space:pre-line;color:#d9dce2;max-height:28vh;overflow:auto}
 .gdock{position:absolute;left:12px;right:12px;bottom:12px;background:var(--gp);border:1px solid var(--gl);border-radius:14px;padding:6px;box-shadow:0 8px 26px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .gtabs{display:flex;gap:4px;margin-bottom:6px}.gtabs button{flex:1;border:0;border-radius:9px;padding:6px 4px;background:rgba(255,255,255,.06);color:var(--gm);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.gtabs button[aria-selected=true]{background:var(--ga);color:#17151c}
@@ -183,7 +186,7 @@ body.gm #view{height:clamp(460px,74vh,780px)}
 .steps-g{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;line-height:1.6}
 @media(max-width:600px){#vTools{right:8px;top:8px}#vTools button{width:36px;height:36px}#view[data-mode=drive] #vTools{top:106px}
   body.gm #view{height:calc(100svh - 120px);min-height:480px}
-  .gjob{left:8px;top:8px;width:calc(100% - 60px);padding:8px 10px;gap:2px}#gTask{font-size:14.5px}#gDo{font-size:13px}.gjob small,.glv{font-size:11.5px}.glv i{width:44px}
+  .gjob{left:8px;top:8px;width:calc(100% - 60px);padding:8px 10px;gap:2px}.gbtns{gap:4px;flex-wrap:nowrap}.gbtns button{padding:4px 7px;font-size:12px}.gbtns .gnav{gap:3px}.gbtns .gnav button{width:27px;height:28px}.gnav svg{width:14px;height:14px}#gTask{font-size:14.5px}#gDo{font-size:13px}.gjob small,.glv{font-size:11.5px}.glv i{width:44px}
   .gdock{left:6px;right:6px;bottom:6px;padding:5px}.gtabs button{font-size:12.5px;padding:5px 2px}.gtray{min-height:66px}
   #gT_parts button{width:84px}#gT_parts img{width:46px;height:46px}#gT_bolts button{width:92px}#gT_tools button{width:62px;min-width:62px}.gtray button small{font-size:10px}
   #gToast{bottom:128px;font-size:13px}#vNav span{max-width:38vw}}
