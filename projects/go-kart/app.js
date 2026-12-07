@@ -869,7 +869,7 @@ function build(){
   const sw=new THREE.Group();
   sw.add(mesh(new THREE.TorusGeometry(.118,.017,14,64),blk));
   for(let i=0;i<20;i++){const a=i/20*Math.PI*2;if(Math.abs(Math.sin(a))<.25)continue;sw.add(mesh(gc('bump',()=>new THREE.SphereGeometry(.006,8,6)),blk,[Math.cos(a)*.118,Math.sin(a)*.118,.015]))}
-  const spk=mesh(ext(circleShape(.108),[circ(0,0,.0095),arcHole(.22,Math.PI-.22,.03,.104),arcHole(Math.PI+.3,1.5*Math.PI-.26,.03,.104),arcHole(1.5*Math.PI+.26,2*Math.PI-.3,.03,.104),circ(.02,.0,.003),circ(-.02,0,.003)],.004),M(0xc7ccd2,.75,.4));sw.add(spk);
+  const spk=mesh(ext(circleShape(.108),[circ(0,0,.0095),arcHole(.22,Math.PI-.22,.03,.104),arcHole(Math.PI+.3,1.5*Math.PI-.26,.03,.104),arcHole(1.5*Math.PI+.26,2*Math.PI-.3,.03,.104),...Array.from({length:6},(_,i)=>circ(Math.cos(i*Math.PI/3+.5)*.021,Math.sin(i*Math.PI/3+.5)*.021,.0028))],.004),M(0xc7ccd2,.75,.4));sw.add(spk);
   [0,1,2].forEach(i=>sw.add(bx([.024,.03,.012],[i===0?-.106:i===1?.106:0,i===2?-.106:0,.0],blk)));
   sw.add(lnut([0,0,.002],[0,0,1],.0042,'nyloc',{nw:2.3,k:'4-11'}));
   const cap=new THREE.Group();sw.add(cap);vk(cap,'4-11+');
