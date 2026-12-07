@@ -124,7 +124,7 @@ const SUB=[
   {t:'오른쪽 앞 허브·고정 너트',a:[.55,.14,.396],g:'steer',u:'앞 허브 + 와셔 + 나일론 너트 (M12 예상)',w:'17~19 mm',h:'베어링이 비어 있으면 왼쪽처럼 고무망치로 먼저 넣고, 너트는 꽉 조였다가 1/8바퀴 풀어요.'},
   {t:'오른쪽 앞바퀴',a:[.55,.14,.37],g:'fwL',u:'M8 볼트 3 + 나일론 너트 3',w:'12~13 mm',h:'휠 구멍 3개를 허브 귀에 맞추고 3개를 번갈아 조금씩.'},
   {t:'조향축 아래 끝',a:[.585,.18,0],g:'column',h:'굵은 끝(둥근 판·귀 2개)을 앞 가로 파이프 가운데 탭 구멍에 끼워요. 귀 2개는 탭 아래, 오른쪽을 보게.'},
-  {t:'조향축 지지대 달기',a:[.405,.188,.087],g:'colsup',u:'검은 U자 지지대 + M8 볼트 2 + 와셔 + 나일론 너트',w:'12~13 mm',h:'다리 끝 고리 2개를 바닥 프레임 탭에 볼트로, 꼭대기 집게 탭이 조향축 쪽을 보게.'},
+  {t:'조향축 지지대 달기',a:[.094,.2,.111],g:'colsup',u:'검은 U자 지지대 + M8 볼트 2 + 와셔 + 나일론 너트',w:'12~13 mm',h:'다리 끝 짧은 가로 관(슬리브) 2개를 바닥 X자 파이프 위 네모 브래킷 사이에 넣고 앞에서 뒤로 볼트. 꼭대기 귀 2장(집게)이 조향축 쪽을 보게.'},
   {t:'U볼트로 위 고정',a:[.39,.31,0],g:'column',u:'가는 U볼트 1 + 플랜지 너트 2',w:'10 mm',h:'조향축을 지지대 집게 탭에 얹고 U볼트로 감싸요. 두 너트를 번갈아 조여 축이 손으로 부드럽게 돌 정도로.'},
   {t:'핸들 달기',a:[.1,.492,0],g:'column',u:'와셔 + 나일론 너트',w:'13~14 mm',h:'핸들 살이 T자로 보이게 맞추고 조인 뒤 가운데 캡을 눌러 끼워요.'},
   {t:'짧은 타이로드',a:[.615,.15,.235],g:'steer',u:'로드엔드 볼트 M8 2 + 나일론 너트 2',w:'12~13 mm 2개',h:'조향축 아래 위쪽 귀 → 가까운 쪽(오른쪽) 너클 팔. 로드엔드 눈은 귀·팔 아래에 대고 위에서 볼트.'},
@@ -462,6 +462,7 @@ function build(){
   function bent(pts,r,m,closed){const c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)),!!closed,'catmullrom',.15);return mesh(new THREE.TubeGeometry(c,Math.max(40,pts.length*18),r,12,!!closed),m)}
   function bx(s,p,m,rot){const o=mesh(new THREE.BoxGeometry(s[0],s[1],s[2]),m,p);if(rot)o.rotation.set(rot[0],rot[1],rot[2],rot[3]||'XYZ');return o}
   function cylZ(r,len,p,m,seg){const o=mesh(new THREE.CylinderGeometry(r,r,len,seg||28),m,p);o.rotation.x=Math.PI/2;return o}
+  function cylX(r,len,p,m,seg){const o=mesh(new THREE.CylinderGeometry(r,r,len,seg||28),m,p);o.rotation.z=Math.PI/2;return o}
   function cylY(r,len,p,m,seg){return mesh(new THREE.CylinderGeometry(r,r,len,seg||20),m,p)}
   function helix(r,len,turns,tr,m){const pts=[];for(let i=0;i<=turns*16;i++){const t=i/(turns*16),q=t*turns*Math.PI*2;pts.push(V(Math.cos(q)*r,t*len,Math.sin(q)*r))}return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),turns*32,tr,6),m)}
   const circ=(x,y,r)=>{const p=new THREE.Path();p.absarc(x,y,r,0,Math.PI*2,true);return p};
@@ -725,7 +726,8 @@ function build(){
     [.2,.14].forEach(y=>hole(g,[.55,y,.255*s],[0,1,0],D10*1.25,.01));
     g.add(bent([[.36,.17,.11*s],[.25,.172,.03*s],[.17,.172,.03*s],[.02,.17,.19*s]],.012,red));
     g.add(bx([.13,.006,.09],[.46,.168,.165*s],red));
-    g.add(bx([.03,.006,.03],[.405,.177,.087*s],red));hole(g,[.405,.177,.087*s],[0,1,0],D8*1.25,.006);
+    /* 조향축 지지대 받침: X자 파이프 위 네모 U 브래킷(사진 132808), 구멍은 앞뒤 방향 */
+    g.add(bx([.032,.004,.03],[.094,.212,.111*s],red));[1,-1].forEach(o=>{g.add(bx([.004,.034,.03],[.094+.014*o,.195,.111*s],red));hole(g,[.094+.014*o,.2,.111*s],[1,0,0],D8*1.25,.004)});
     g.add(rod([-.36,.45,.235*s],[-.12,.17,.25*s],.014,red));g.add(bx([.045,.03,.006],[-.38,.5,.198*s],red));hole(g,[-.395,.5,.198*s],[0,0,1],D10*1.25,.006);
     /* 뒤 프레임 피벗: 옆 파이프 안쪽에 붙은 짧은 파이프 슬리브(사진) — 뒤 프레임 팔 끝 슬리브 바로 바깥 */
     g.add(cylZ(.017,.03,[-.335,.13,.218*s],red));hole(g,[-.335,.13,.2335*s],[0,0,1],D10*1.25,.002);g.add(bx([.03,.03,.012],[-.335,.156,.226*s],red));
@@ -794,7 +796,8 @@ function build(){
   /* 3. 뒤 차축 (스프로킷 왼쪽 -z, 디스크 오른쪽 +z) */
   g=grp('axle');
   g.add(cylZ(.013,.95,[AX,.14,0],steel));
-  for(let i=0;i<10;i++)g.add(bx([.0022,.027,.82],[AX,.14,0],M(0x6f747b,.8,.45),[0,0,i*Math.PI/5]));
+  /* 사진 133206: 축 끝 → 나사 → 바퀴 허브용 톱니 → 매끈한 틈 → 스프로킷·디스크 허브용 톱니 → 가운데는 매끈 */
+  {const spM=M(0x6f747b,.8,.45);[[.366,.44,1],[.366,.44,-1],[.255,.3,1],[.272,.317,-1]].forEach(([a,b,sd])=>{for(let i=0;i<10;i++)g.add(bx([.0022,.027,b-a],[AX,.14,(a+b)/2*sd],spM,[0,0,i*Math.PI/5]))})}
   both(s=>{g.add(mesh(new THREE.TorusGeometry(.02,.004,8,24),dark,[AX,.14,.247*s]));
     for(let i=0;i<7;i++)g.add(mesh(gc('axt',()=>new THREE.TorusGeometry(.0132,.0009,4,16)),steel,[AX,.14,(.443+i*.0045)*s]));
     /* 바퀴 허브(귀 3개): 플랜지 바깥면 = 휠 가운데 판 안쪽면(|z| .452) */
@@ -825,7 +828,7 @@ function build(){
   g=grp('steer');
   /* 너클: 프레임 귀 위(.195~.205)·아래(.135~.145) 사이 원통, 킹핀은 위 귀 윗면에서 아래 귀 아랫면까지 */
   both(s=>{const kn=new THREE.Group();g.add(kn);if(s>0)vk(kn,'4-5');
-    kn.add(cylY(.019,.046,[.55,.17,.255*s],blk,24));kn.add(mesh(new THREE.TorusGeometry(.013,.004,8,20),steel,[.55,.194,.255*s]).rotateX(Math.PI/2));
+    kn.add(cylY(.019,.046,[.55,.17,.255*s],blk,24));[.1935,.1465].forEach(y=>{kn.add(cylY(.0145,.002,[.55,y,.255*s],dark,20));kn.add(cylY(.0085,.0024,[.55,y,.255*s],steel,16))});kn.add(mesh(new THREE.TorusGeometry(.013,.004,8,20),steel,[.55,.194,.255*s]).rotateX(Math.PI/2));
     kn.add(bx([.026,.04,.03],[.55,.15,.278*s],blk));kn.add(cylZ(.01,.135,[.55,.14,.3375*s],steel));
     for(let i=0;i<6;i++)kn.add(mesh(gc('kt',()=>new THREE.TorusGeometry(.0101,.0007,4,14)),steel,[.55,.14,(.393+i*.002)*s]));
     kn.add(slab([.55,.15,.24*s],[.626,.15,.234*s],.018,.008,blk));hole(kn,[.615,.15,.235*s],[0,1,0],D8*1.25,.008);
@@ -838,18 +841,18 @@ function build(){
   /* 타이로드: 조향축 아래 귀(짧은 것 → 오른쪽 너클, 긴 것 → 왼쪽 너클). 로드엔드 눈은 귀·팔 아래 */
   [[[.597,.144,.055],[.615,.141,.235],'4-12'],[[.602,.132,.022],[.615,.141,-.235],'4-13']].forEach(([a,b,k])=>{const t=new THREE.Group();g.add(t);vk(t,k);
     const A=V(...a),B=V(...b),d=B.clone().sub(A).normalize();t.add(rod(A.clone().addScaledVector(d,.009).toArray(),B.clone().addScaledVector(d,-.009).toArray(),.0065,chrome));[a,b].forEach(p=>t.add(cylY(.009,.01,p,steel,16)));
-    const jn=nut(.0045,'jam');jn.position.copy(A.clone().lerp(B,.3));jn.quaternion.setFromUnitVectors(V(0,1,0),d);t.add(jn)});
+    [.12,.88].forEach(f=>{const jn=nut(.0045,'jam');jn.position.copy(A.clone().lerp(B,f));jn.quaternion.setFromUnitVectors(V(0,1,0),d);t.add(jn)})});
   // 조향축: 굵은 끝(둥근 판·칼라·귀 2개) 아래, 가는 나사 끝 위
   /* 조향축 아래 끝 = 앞 가로 파이프 가운데 탭(사진), 위 끝(핸들)은 시트 앞 */
   const SB=V(.585,.18,0),STP=V(.12,.49,0),CL=STP.distanceTo(SB),dn=STP.clone().sub(SB).normalize(),sp=(t)=>SB.clone().addScaledVector(dn,t).toArray(),UP=V(-dn.y,dn.x,0).multiplyScalar(-1),US=V(...sp(.234));
   if(UP.y<0)UP.negate();
   g=grp('colsup');
-  /* 다리 끝 고리 → 프레임 탭(위에서 볼트), 꼭대기 받침판 → U볼트 두 다리가 지나는 구멍 2개 */
-  {const ft=[[.405,.18,-.087],[.405,.18,.087]],ap=US.clone().addScaledVector(UP,-.0145).toArray(),sc=US.clone().addScaledVector(UP,-.0125);
-   g.add(bent([ft[0],[.402,.235,-.06],[.39,.275,-.025],ap,[.39,.275,.025],[.402,.235,.06],ft[1]],.0085,blk));
+  /* 다리 끝 가로 슬리브(사진 133112) → X자 파이프 네모 브래킷 사이(앞뒤 볼트), 꼭대기 받침판 → U볼트 두 다리가 지나는 구멍 2개 */
+  {const ft=[[.094,.2,-.111],[.094,.2,.111]],ap=US.clone().addScaledVector(UP,-.0145).toArray(),sc=US.clone().addScaledVector(UP,-.0125);
+   g.add(bent([[.094,.2,-.111],[.2,.24,-.08],[.33,.29,-.03],ap,[.33,.29,.03],[.2,.24,.08],[.094,.2,.111]],.0085,blk));
    const sad=new THREE.Mesh(new THREE.BoxGeometry(.026,.004,.05),blk);sad.position.copy(sc);sad.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(dn,UP,V(0,0,1)));sad.castShadow=true;g.add(sad);
    [.017,-.017].forEach(b=>hole(g,sc.clone().add(V(0,0,b)).toArray(),UP.toArray(),.0034,.004));
-   ft.forEach(f=>{const e=mesh(new THREE.TorusGeometry(.011,.004,8,20),blk,[f[0],f[1]+.004,f[2]]);e.rotation.x=Math.PI/2;g.add(e);g.add(jt([f[0],f[1]+.008,f[2]],[0,-1,0],.014,D8,{washer:2.2,nut:'nyloc',pro:.002,k:'4-9'}))})}
+   ft.forEach(f=>{g.add(cylX(.0095,.023,f,blk));hole(g,f,[1,0,0],D8*1.25,.0235);g.add(jt([f[0]+.016,f[1],f[2]],[-1,0,0],.032,D8,{washer:2.2,nut:'nyloc',k:'4-9'}))})}
   g=grp('column');
   g.add(rod(sp(0),sp(CL),.0085,chrome));
   g.add(rod(sp(-.003),sp(.003),.03,chrome,28));
@@ -951,7 +954,7 @@ function build(){
       const wg=new THREE.ExtrudeGeometry(ws,{depth:.014,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2,curveSegments:4});wg.translate(0,0,s>0?.165:-.179);g.add(mesh(wg,blk))});
     /* 시트 바닥(두께 .012 + 둥근 모서리 .006×2 = .024) + 프레임 시트 브래킷(.005) 관통, 큰 와셔는 시트 안쪽 */
     SBX.forEach((x,i)=>[1,-1].forEach(o=>{const z=SBZ[i]*o,y=seatY(x);hole(g,[x,y,z],[0,1,0],D8*1.25,.025);g.add(jt([x,y+.012,z],[0,-1,0],.029,D8,{washer:3.2,nut:'nyloc',k:'8-1'}))}));
-    both(s=>{g.add(bx([.006,.03,.018],[-.27,.27,.12*s],dark,[0,0,.4]));g.add(cylY(.006,.003,[-.12,.222,.06*s],dark,6))});}
+    both(s=>{const q=cp[44];g.add(bx([.008,.022,.014],[q.x+.004,q.y,.075*s],holeM,[0,0,1.25]));g.add(bx([.006,.03,.018],[-.27,.27,.12*s],dark,[0,0,.4]));g.add(cylY(.006,.003,[-.12,.222,.06*s],dark,6))});}
   g=grp('belt');
   {const bu=[-.05,.3,0];both(s=>{g.add(slab([-.24,.1755,.18*s],[-.265,.27,.12*s],.035,.003,strap));g.add(slab([-.265,.27,.12*s],[-.2,.25,.1*s],.035,.003,strap));g.add(slab([-.2,.25,.1*s],bu,.035,.003,strap));g.add(bx([.025,.003,.03],[-.24,.174,.18*s],blk));hole(g,[-.24,.174,.18*s],[0,1,0],D8*1.25,.003)});
     g.add(bx([.035,.012,.05],bu,sil));g.add(bx([.02,.013,.03],[bu[0]+.01,bu[1]+.001,0],M(0xd42a1f,.1,.5)));
