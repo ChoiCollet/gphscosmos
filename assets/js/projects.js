@@ -7,7 +7,7 @@ window.GPHS_PROJECTS = [
     title: '엔진 고카트 3D 조립 가이드',
     desc: '설명서 없는 212cc 고카트 키트를 볼트 하나까지 3D로 조립하고, 엔진을 열어 보고, 물리 법칙대로 몰아 봐요.',
     href: 'projects/go-kart/',
-    img: 'assets/img/og-go-kart.png',
+    img: 'assets/img/card-go-kart.webp',
     date: '2026-12'
   }
 ];

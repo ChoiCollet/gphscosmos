@@ -1,9 +1,11 @@
 /* GPHScosmos 공통 스타일 — 모든 페이지가 먼저 불러와요.
    색: 종이 바탕 + 잉크 + 코스모스 분홍(꽃잎) + 노랑(꽃 가운데). 고카트 페이지는 여기에 빨강을 더해요. */
+/* 밝은 색을 기본으로 두고 어두운 모드는 아래에서 덮어써요. light-dark()를 모르는 예전 브라우저(iOS 17.4 이하 등)에서도 색이 깨지지 않게요. */
 :root{color-scheme:light dark;
-  --c-bg:light-dark(#f6f4f1,#121116);--c-ink:light-dark(#17151c,#eeeaf2);--c-mute:light-dark(#615b66,#a7a1ad);
-  --c-card:light-dark(#ffffff,#1c1a22);--c-line:light-dark(#e3ddd8,#2e2b35);
-  --c-pink:#d23369;--c-pinksoft:light-dark(#fbe4ec,#3a1726);--c-sun:#f2b630}
+  --c-bg:#f6f4f1;--c-ink:#17151c;--c-mute:#615b66;--c-card:#ffffff;--c-line:#e3ddd8;
+  --c-pink:#d23369;--c-pinksoft:#fbe4ec;--c-sun:#f2b630}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c-bg:#121116;--c-ink:#eeeaf2;--c-mute:#a7a1ad;--c-card:#1c1a22;--c-line:#2e2b35;--c-pinksoft:#3a1726}}
+:root[data-theme=dark]{--c-bg:#121116;--c-ink:#eeeaf2;--c-mute:#a7a1ad;--c-card:#1c1a22;--c-line:#2e2b35;--c-pinksoft:#3a1726}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -14,7 +16,8 @@ img{max-width:100%;height:auto}
 .skip{position:absolute;left:-999px;top:0;background:var(--c-ink);color:var(--c-bg);padding:8px 12px;z-index:50}.skip:focus{left:8px}
 
 /* 머리말 */
-.site-h{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--c-bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--c-line)}
+.site-h{position:sticky;top:0;z-index:40;background:var(--c-bg);border-bottom:1px solid var(--c-line)}
+@supports(background:color-mix(in srgb,red 50%,blue)){.site-h{background:color-mix(in srgb,var(--c-bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
 .site-h .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk","IBM Plex Sans KR",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em}
 .brand img{width:34px;height:34px}
@@ -24,6 +27,8 @@ img{max-width:100%;height:auto}
 .site-nav a:hover,.site-nav a[aria-current=page]{background:var(--c-pinksoft)}
 .crumb{font-size:14px;color:var(--c-mute);padding:10px 0 0}.crumb a{color:var(--c-mute)}
 @media(max-width:560px){.brand{font-size:18px}.brand img{width:30px;height:30px}.site-nav a{padding:8px 9px;font-size:14px}}
+@media(max-width:400px){.site-h .wrap{gap:8px}.brand{gap:6px;font-size:17px}.brand img{width:28px;height:28px}.site-nav{gap:0}.site-nav a{padding:8px 7px}}
+@media(max-width:350px){.site-h .brand img{display:none}}
 
 /* 공통 본문 */
 .sec{padding:clamp(36px,6vw,72px) 0}

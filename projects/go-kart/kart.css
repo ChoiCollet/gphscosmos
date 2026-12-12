@@ -3,7 +3,9 @@
    PICTURE: 첫 화면을 채우는 돌려볼 수 있는 3D 카트·엔진, 부품 이름표와 4행정 애니메이션
    COLOUR and TYPE: 테라초 바닥 회백 + 프레임 빨강 + 검정 + 금색 허브 / IBM Plex Sans KR
    LAYOUT: 제목 → 3D 뷰(조립/엔진 탭) → 단계·부품 카드 → 오일·연료 → 볼트 가이드 → 균열 안내 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121116);--ink:light-dark(#17151c,#eeeaf2);--mute:light-dark(#615b66,#a7a1ad);--card:light-dark(#ffffff,#1c1a22);--line:light-dark(#e3ddd8,#2e2b35);--red:#d42a1f;--redsoft:light-dark(#fbe7e5,#3a1714)}
+:root{color-scheme:light dark;--bg:#f6f4f1;--ink:#17151c;--mute:#615b66;--card:#ffffff;--line:#e3ddd8;--red:#d42a1f;--redsoft:#fbe7e5;--view0:#fbfaf8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121116;--ink:#eeeaf2;--mute:#a7a1ad;--card:#1c1a22;--line:#2e2b35;--redsoft:#3a1714;--view0:#1d1d1d}}
+:root[data-theme=dark]{--bg:#121116;--ink:#eeeaf2;--mute:#a7a1ad;--card:#1c1a22;--line:#2e2b35;--redsoft:#3a1714;--view0:#1d1d1d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -20,7 +22,7 @@ h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:2px 0 10px;text-wrap
 h3{font-size:17px;margin:18px 0 8px}
 .lede{margin:0;color:var(--mute);max-width:66ch}
 .top{padding-bottom:16px}
-#view{position:relative;height:clamp(400px,62vh,680px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,light-dark(#fbfaf8,#1d1d1d),var(--bg));border:1px solid var(--line);touch-action:none}
+#view{position:relative;height:clamp(400px,62vh,680px);height:clamp(400px,62svh,680px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,var(--view0),var(--bg));border:1px solid var(--line);touch-action:none}
 #view canvas{display:block;width:100%;height:100%}
 #msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute)}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -147,7 +149,7 @@ details.more{margin:8px 0}details.more summary{cursor:pointer;font-weight:600;mi
 .log li.warn{border-color:#e8a23a}.log li.bad{border-color:var(--red);background:var(--redsoft)}.log li:first-child{font-weight:600}
 #csteps li.on::before{content:"✓ ";font-weight:700;color:var(--red)}.flow#csteps li.on{color:var(--ink)}
 
-@media(max-width:600px){#swUI{width:104px;height:104px;left:8px;bottom:8px}#view #mini{width:92px;height:92px;right:8px;top:8px}#dctl .pd{right:8px;bottom:8px}#dctl .big{min-width:64px;min-height:72px}#dmsg{top:auto;bottom:122px;max-width:80%}.wl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wl b{font-size:15px}#cg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#cg div{padding:8px}#cg b{font-size:15px}#cg span{font-size:12px}.cbtns button{min-height:48px}#view{border-radius:14px;height:clamp(340px,56vh,520px)}.tbar button{flex:1 1 auto;padding:0 12px;font-size:14px}.mtabs button{font-size:15px}#hud{bottom:8px;left:8px;font-size:17px}#dhud{top:8px;left:8px}#dfl{left:8px;padding:5px 4px 3px}#dfl .c{width:34px}#dfl .tu{height:48px;width:12px}#dhud{padding:5px 9px;min-width:0;max-width:calc(100% - 120px)}#dhud b{font-size:21px}#dhud small{font-size:11px;white-space:nowrap}#dctl .big{min-width:62px;min-height:62px}.lb{font-size:12px;padding:2px 7px}
+@media(max-width:600px){#swUI{width:104px;height:104px;left:8px;bottom:8px}#view #mini{width:92px;height:92px;right:8px;top:8px}#dctl .pd{right:8px;bottom:8px}#dctl .big{min-width:64px;min-height:72px}#dmsg{top:auto;bottom:122px;max-width:80%}.wl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wl b{font-size:15px}#cg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#cg div{padding:8px}#cg b{font-size:15px}#cg span{font-size:12px}.cbtns button{min-height:48px}#view{border-radius:14px;height:clamp(340px,56vh,520px);height:clamp(340px,56svh,520px)}.tbar button{flex:1 1 auto;padding:0 12px;font-size:14px}.mtabs button{font-size:15px}#hud{bottom:8px;left:8px;font-size:17px}#dhud{top:8px;left:8px}#dfl{left:8px;padding:5px 4px 3px}#dfl .c{width:34px}#dfl .tu{height:48px;width:12px}#dhud{padding:5px 9px;min-width:0;max-width:calc(100% - 120px)}#dhud b{font-size:21px}#dhud small{font-size:11px;white-space:nowrap}#dctl .big{min-width:62px;min-height:62px}.lb{font-size:12px;padding:2px 7px}
  .crack dl,dl.inner{grid-template-columns:minmax(0,1fr);gap:2px}.crack dd,dl.inner dd{margin-bottom:10px}
  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:600;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.lb{transition:none}}
@@ -172,7 +174,7 @@ body.fsOn #view[data-mode=asm].garage #vModes{display:none}
 /* 직접 조립(정비소) */
 #view.garage{background:radial-gradient(120% 90% at 50% 15%,#30343b,#121317)}
 #view.garage #vTools button{background:rgba(24,26,31,.85);color:#eef0f3;border-color:rgba(255,255,255,.12)}#view.garage #vRot[aria-pressed=true]{background:#f2b630;color:#17151c}
-body.gm #view{height:clamp(460px,74vh,780px)}
+body.gm #view{height:clamp(460px,74vh,780px);height:clamp(460px,74svh,780px)}
 #gHud{position:absolute;inset:0;z-index:3;pointer-events:none;--gp:rgba(22,24,29,.88);--gl:rgba(255,255,255,.12);--gt:#eef0f3;--gm:#a9aeb7;--ga:#f2b630;--gg:#3ddc84;color:var(--gt)}#gHud[hidden]{display:none}
 #gHud .gjob,#gHud .gdock{pointer-events:auto}
 .gjob{position:absolute;left:12px;top:12px;width:min(380px,calc(100% - 76px));background:var(--gp);border:1px solid var(--gl);border-radius:14px;padding:10px 12px;display:grid;gap:3px;box-shadow:0 8px 26px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -215,3 +217,8 @@ body.gm #view{height:clamp(460px,74vh,780px)}
   .gdock{left:6px;right:6px;bottom:6px;padding:5px}.gtabs button{font-size:12.5px;padding:5px 2px}.gtray{min-height:66px}
   #gT_parts button{width:84px}#gT_parts img{width:46px;height:46px}#gT_bolts button{width:92px}#gT_tools button{width:62px;min-width:62px}.gtray button small{font-size:10px}
   #gToast{bottom:128px;font-size:13px}#vNav span{max-width:38vw}}
+
+/* 3D를 못 그릴 때: 빈 상자를 줄이고 3D 전용 버튼을 숨겨요 */
+body.no3d #view{height:auto;min-height:0;touch-action:auto}
+body.no3d #msg{position:static;display:block;padding:22px 18px;text-align:center;line-height:1.55}
+body.no3d #vTools,body.no3d #tbar,body.no3d #hint,body.no3d #view>:not(#msg){display:none}

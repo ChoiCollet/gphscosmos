@@ -433,8 +433,12 @@ new MutationObserver(()=>{$('#vSn').textContent=$('#sn').textContent}).observe($
 card();ecard();view.dataset.mode=mode;
 if(reduce){paused=true;$('#pause').setAttribute('aria-pressed',true);$('#pause').textContent='재생'}
 
-if(!window.THREE||!THREE.OrbitControls){$('#msg').textContent='3D 라이브러리를 불러오지 못했어요. 새로고침해 주세요.'}
-else{try{api=build();$('#msg').remove();api.apply()}catch(err){$('#msg').textContent='3D 화면을 그리지 못했어요. 다른 브라우저에서 열어 보세요.';console.error(err)}}
+/* 3D를 못 그리는 기기에서는 큰 빈 상자 대신 짧은 안내만 남기고, 3D 전용 버튼은 숨겨요. 단계 설명·사진·표는 그대로 볼 수 있어요. */
+function no3d(t){const m=$('#msg');if(m)m.textContent=t;document.body.classList.add('no3d')}
+const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}})();
+if(!window.THREE||!THREE.OrbitControls){no3d('3D 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요. 아래 단계 설명과 사진은 그대로 볼 수 있어요.')}
+else if(!hasGL){no3d('이 기기·브라우저에서는 3D(WebGL)를 쓸 수 없어요. 브라우저 설정에서 하드웨어 가속을 켜거나 다른 브라우저로 열어 보세요. 아래 단계 설명과 사진은 그대로 볼 수 있어요.')}
+else{try{api=build();$('#msg').remove();api.apply()}catch(err){no3d('3D 화면을 그리지 못했어요. 다른 브라우저로 열어 보세요. 아래 단계 설명과 사진은 그대로 볼 수 있어요.');console.error(err)}}
 
 function build(){
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true});

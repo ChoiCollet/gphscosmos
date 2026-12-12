@@ -13,7 +13,7 @@
     a.className = 'card-p';
     a.href = base + p.href;
     var img = document.createElement('img');
-    img.src = base + p.img; img.alt = p.title + ' 미리보기'; img.loading = 'lazy'; img.width = 1200; img.height = 630;
+    img.src = base + p.img; img.alt = p.title + ' 미리보기'; img.loading = 'lazy'; img.decoding = 'async'; img.width = 720; img.height = 378;
     var inr = document.createElement('div'); inr.className = 'in';
     var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = p.tag;
     var h = document.createElement('h3'); h.textContent = p.title;
