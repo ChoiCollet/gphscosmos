@@ -203,6 +203,10 @@ body.gm #view{height:clamp(460px,74vh,780px);height:clamp(460px,74svh,780px)}
 .gpop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:14px;color:var(--ga);text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;animation:gpop 1.1s ease-out forwards;white-space:nowrap}@keyframes gpop{to{transform:translate(-50%,-180%);opacity:0}}
 #gToast{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;width:max-content;max-width:min(460px,88%);background:rgba(240,242,245,.97);color:#17151c;padding:9px 14px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.45;text-align:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #gToast.bad{background:#d42a1f;color:#fff}#gToast.lv,#gToast.ach{background:var(--ga);color:#17151c}#gToast[hidden]{display:none}
+/* 끼우기·조이기 동안 보관함은 탭만 남기고, 자동 조립 중엔 보관함과 이동 버튼을 숨겨 화면을 비움 */
+#gHud.dmin .gtray{display:none}#gHud.dmin .gtabs{margin-bottom:0}#gHud.dmin .gtabs button{padding:5px 4px}#gHud.dmin #gToast{bottom:66px}
+#gHud.auto .gdock,#gHud.auto #gList,#gHud.auto #gInfo,#gHud.auto .gnav,#gHud.auto #gOrders,#gHud.auto #gTip,#gHud.auto .gautom{display:none}
+#gHud.auto .gjob{width:min(300px,calc(100% - 76px))}#gHud.auto .gbtns{margin-top:2px}#gHud.auto #gToast{bottom:20px}
 #gDone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,12,.5);pointer-events:auto;z-index:2;padding:12px}#gDone[hidden]{display:none}
 .gcard{background:#1c1e24;color:#eef0f3;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 20px;width:min(380px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .gcard small{color:#f2b630;font-weight:700}.gcard h3{margin:6px 0 4px;font-size:20px;line-height:1.35}.gcard .stars{font-size:30px;color:#f2b630;letter-spacing:4px;margin:2px 0 8px}
@@ -216,7 +220,7 @@ body.gm #view{height:clamp(460px,74vh,780px);height:clamp(460px,74svh,780px)}
   .gjob{left:8px;top:8px;width:calc(100% - 60px);padding:8px 10px;gap:2px}.gbtns{gap:4px;flex-wrap:nowrap}.gbtns button{padding:4px 7px;font-size:12px}.gbtns .gnav{gap:3px}.gbtns .gnav button{width:27px;height:28px}.gnav svg{width:14px;height:14px}#gTask{font-size:14.5px}#gDo{font-size:13px}.gjob small,.glv{font-size:11.5px}.glv i{width:44px}
   .gdock{left:6px;right:6px;bottom:6px;padding:5px}.gtabs button{font-size:12.5px;padding:5px 2px}.gtray{min-height:66px}
   #gT_parts button{width:84px}#gT_parts img{width:46px;height:46px}#gT_bolts button{width:92px}#gT_tools button{width:62px;min-width:62px}.gtray button small{font-size:10px}
-  #gToast{bottom:128px;font-size:13px}#vNav span{max-width:38vw}}
+  #gToast{bottom:128px;font-size:13px}#gHud.dmin #gToast{bottom:54px}#gHud.dmin .gtabs button{padding:4px 2px}#gHud.auto #gToast{bottom:14px}#gHud.auto #gDo{font-size:12.5px}#vNav span{max-width:38vw}}
 
 /* 3D를 못 그릴 때: 빈 상자를 줄이고 3D 전용 버튼을 숨겨요 */
 body.no3d #view{height:auto;min-height:0;touch-action:auto}
